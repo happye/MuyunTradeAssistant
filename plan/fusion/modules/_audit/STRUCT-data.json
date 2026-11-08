@@ -1,0 +1,5051 @@
+{
+  "head": "dbbca69",
+  "machine": "448e1e2e-e48c-4514-8685-d3f3b112b360",
+  "repo": "G:\\Tools\\暮云思辨投资助手",
+  "file_count_py": 37,
+  "file_count_yaml": 2,
+  "total_lines_py": 18688,
+  "py": [
+    {
+      "pack": "data",
+      "path": "src/data/__init__.py",
+      "lines": 1,
+      "bytes": 23,
+      "sha256_16": "95d63a812efa423d",
+      "docstring_head": [
+        "数据层模块"
+      ],
+      "imports_raw": [],
+      "imports_mod": [],
+      "deferred_imports": [],
+      "functions": [],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/account_service.py",
+      "lines": 695,
+      "bytes": 40658,
+      "sha256_16": "c591db019b141e50",
+      "docstring_head": [
+        "账户确认提交协议（plan/fusion iteration3 J2，DELIVERY_PLAN「成交提交协议」）。",
+        "",
+        "一个账户事件日志 = 已确认成交的唯一事实源；portfolio/proposals/today 读模型为",
+        "可重建投影。复用 JSONL，暂不引入数据库服务：",
+        "",
+        "1. `confirm_fill(fill_id, expected_account_version, payload)` 在**同账户文件锁内**执行",
+        "   （Windows msvcrt.locking + 进程内 threading 键锁——跨进程/同进程争写都串行）",
+        "2. 相同 fill_id + 相同规范化 payload → 返回原回执（幂等）；同 ID 不同内容 →"
+      ],
+      "imports_raw": [
+        "import hashlib",
+        "import json",
+        "import logging",
+        "import math",
+        "import threading",
+        "from dataclasses import dataclass",
+        "from datetime import datetime",
+        "from pathlib import Path",
+        "from typing import Literal, Optional",
+        "from pydantic import BaseModel, ConfigDict, Field",
+        "from src.data.account_snapshot import (\n    AccountEvent,\n    AccountEventLog,\n    AccountSnapshot,\n    AccountLedgerCorruptError,\n    EventType,\n)"
+      ],
+      "imports_mod": [
+        "hashlib",
+        "json",
+        "logging",
+        "math",
+        "threading",
+        "dataclasses",
+        "datetime",
+        "pathlib",
+        "typing",
+        "pydantic",
+        "src.data.account_snapshot"
+      ],
+      "deferred_imports": [
+        "fcntl",
+        "hashlib",
+        "msvcrt",
+        "os",
+        "pydantic",
+        "src.data.account_snapshot",
+        "src.data.horizon_plans"
+      ],
+      "functions": [
+        {
+          "name": "_fill_seq",
+          "lineno": 501,
+          "args": [
+            "related_fill_id"
+          ]
+        },
+        {
+          "name": "pick_reusable_fill_id",
+          "lineno": 514,
+          "args": [
+            "events",
+            "prefix",
+            "payload_fingerprint"
+          ]
+        },
+        {
+          "name": "confirm_quantity_from_proposal",
+          "lineno": 563,
+          "args": [
+            "pm",
+            "target",
+            "stock_code",
+            "fill_action",
+            "qty",
+            "price"
+          ]
+        },
+        {
+          "name": "_event_fingerprint",
+          "lineno": 659,
+          "args": [
+            "event"
+          ]
+        },
+        {
+          "name": "_fsync_ledger",
+          "lineno": 682,
+          "args": [
+            "path"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "_AccountFileLock",
+          "lineno": 56,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "__enter__",
+            "__exit__"
+          ]
+        },
+        {
+          "name": "FillInput",
+          "lineno": 92,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "normalized",
+            "fingerprint",
+            "core_fingerprint"
+          ]
+        },
+        {
+          "name": "FillReceipt",
+          "lineno": 135,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "AccountService",
+          "lineno": 151,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "snapshot",
+            "account_version",
+            "confirm_fill",
+            "_confirm_locked",
+            "_validate",
+            "opening_import",
+            "_append_opening",
+            "_append_opening_locked"
+          ]
+        },
+        {
+          "name": "QuantityConfirmOutcome",
+          "lineno": 532,
+          "bases": [],
+          "methods": []
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/account_snapshot.py",
+      "lines": 593,
+      "bytes": 34952,
+      "sha256_16": "0ffb7780f4bd9816",
+      "docstring_head": [
+        "账户事实快照、事件账本与离散数量分配（plan/fusion iteration2 R5，RESEARCH_LOOP §5）。",
+        "",
+        "三件事：",
+        "1. **AccountSnapshot**：账户事实（account_id/as_of/cash_available/cash_reserved/",
+        "   holdings(数量/成本/批次)/NAV 及定价时点/data_completeness/version）。",
+        "   百分比仓位旧数据只能构造**权重假设视图**（RATIO_ONLY）——不能悄悄推成确切",
+        "   数量/可用现金（缺什么如实标 data_completeness）。",
+        "2. **AccountEventLog**：账户事件追加账本（BUY/SELL/费用/分红/存取款各自独立事件，"
+      ],
+      "imports_raw": [
+        "import hashlib",
+        "import json",
+        "import logging",
+        "import math",
+        "from datetime import datetime",
+        "from enum import Enum",
+        "from pathlib import Path",
+        "from typing import Callable, Literal, Optional",
+        "from pydantic import BaseModel, ConfigDict, Field"
+      ],
+      "imports_mod": [
+        "hashlib",
+        "json",
+        "logging",
+        "math",
+        "datetime",
+        "enum",
+        "pathlib",
+        "typing",
+        "pydantic"
+      ],
+      "deferred_imports": [
+        "hashlib",
+        "pydantic"
+      ],
+      "functions": [
+        {
+          "name": "allocate_tradeable_budget",
+          "lineno": 462,
+          "args": [
+            "lines",
+            "snapshot",
+            "rules"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AccountLedgerCorruptError",
+          "lineno": 41,
+          "bases": [
+            "RuntimeError"
+          ],
+          "methods": []
+        },
+        {
+          "name": "HoldingLot",
+          "lineno": 49,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "AccountHolding",
+          "lineno": 58,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "AccountSnapshot",
+          "lineno": 71,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "cash_deployable"
+          ]
+        },
+        {
+          "name": "EventType",
+          "lineno": 114,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "AccountEvent",
+          "lineno": 124,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "AccountEventLog",
+          "lineno": 141,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "_load_detailed",
+            "_load",
+            "append",
+            "events",
+            "content_version",
+            "replay"
+          ]
+        },
+        {
+          "name": "LotRules",
+          "lineno": 398,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "TradeRulesAdapter",
+          "lineno": 411,
+          "bases": [],
+          "methods": [
+            "lot_rules",
+            "fee_model"
+          ]
+        },
+        {
+          "name": "FeeModel",
+          "lineno": 422,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "buy_fee",
+            "sell_fee"
+          ]
+        },
+        {
+          "name": "AllocationState",
+          "lineno": 437,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "TradeAllocation",
+          "lineno": 443,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/account_valuation.py",
+      "lines": 113,
+      "bytes": 5255,
+      "sha256_16": "856e8bebde14f42f",
+      "docstring_head": [
+        "账户 NAV 估值（AccountSnapshot.nav / nav_priced_at 的唯一生产者）。",
+        "",
+        "此前 AccountService.snapshot() 只做纯文件重放，没有任何代码给 nav 赋值，导致数量账户",
+        "的 _qualified_weight 永远\"缺价格或NAV\"、所有持仓都显示\"权重待核\"，加仓也被冻结。",
+        "",
+        "口径：",
+        "- NAV = 账本现金（cash_available + cash_reserved）+ Σ(数量 × 同日行情价)",
+        "- 行情来源和 l/la 定价相同：AKShareClient 批量实时行情，并写入 _QUOTE_PREFETCH，"
+      ],
+      "imports_raw": [
+        "from __future__ import annotations",
+        "import logging",
+        "import math",
+        "import os",
+        "from datetime import datetime",
+        "from typing import Callable, Optional",
+        "from src.core.source_time import parse_source_time"
+      ],
+      "imports_mod": [
+        "__future__",
+        "logging",
+        "math",
+        "os",
+        "datetime",
+        "typing",
+        "src.core.source_time"
+      ],
+      "deferred_imports": [
+        "logging",
+        "src.core.source_time",
+        "src.data.akshare_client",
+        "zoneinfo"
+      ],
+      "functions": [
+        {
+          "name": "default_quote_fn",
+          "lineno": 31,
+          "args": [
+            "codes"
+          ]
+        },
+        {
+          "name": "nav_quotes_enabled",
+          "lineno": 43,
+          "args": []
+        },
+        {
+          "name": "compute_nav",
+          "lineno": 47,
+          "args": [
+            "snapshot",
+            "quote_fn"
+          ]
+        },
+        {
+          "name": "priced_snapshot",
+          "lineno": 101,
+          "args": [
+            "snapshot",
+            "quote_fn"
+          ]
+        }
+      ],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/akshare_client.py",
+      "lines": 2000,
+      "bytes": 97581,
+      "sha256_16": "68828d8be1808b28",
+      "docstring_head": [
+        "AKShare数据获取模块 - Phase 2",
+        "",
+        "支持多数据源：",
+        "1. AKShare (东方财富/新浪) - 实时行情",
+        "2. Baostock - 历史K线备用"
+      ],
+      "imports_raw": [
+        "import json",
+        "import pandas as pd",
+        "import akshare as ak",
+        "import baostock as bs",
+        "from datetime import datetime, timedelta",
+        "from pathlib import Path",
+        "from typing import Optional",
+        "import logging",
+        "import time",
+        "import random",
+        "from src.data.models import StockData",
+        "from src.data.net_guard import circuit_breaker, rate_limiter",
+        "from src.data.timeout_call import call_with_timeout",
+        "from src.data import baostock_session",
+        "from concurrent.futures import TimeoutError as FuturesTimeout"
+      ],
+      "imports_mod": [
+        "json",
+        "pandas",
+        "akshare",
+        "baostock",
+        "datetime",
+        "pathlib",
+        "typing",
+        "logging",
+        "time",
+        "random",
+        "src.data.models",
+        "src.data.net_guard",
+        "src.data.timeout_call",
+        "src.data",
+        "concurrent.futures"
+      ],
+      "deferred_imports": [
+        "concurrent.futures",
+        "json",
+        "os",
+        "pandas",
+        "requests",
+        "src.core.benzong.data_provider",
+        "src.data.models",
+        "src.data.timeout_call",
+        "traceback"
+      ],
+      "functions": [
+        {
+          "name": "_call_with_timeout",
+          "lineno": 36,
+          "args": [
+            "fn"
+          ]
+        },
+        {
+          "name": "_ensure_baostock_login",
+          "lineno": 48,
+          "args": []
+        },
+        {
+          "name": "_baostock_ping",
+          "lineno": 65,
+          "args": []
+        },
+        {
+          "name": "_baostock_logout",
+          "lineno": 81,
+          "args": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "AKShareClient",
+          "lineno": 93,
+          "bases": [],
+          "methods": [
+            "_get_random_ua",
+            "_retry_with_backoff",
+            "_extract_pure_code",
+            "_normalize_stock_code",
+            "get_realtime_quote",
+            "_em_volume_to_shares",
+            "_fetch_sina_batch",
+            "_parse_sina_batch",
+            "get_realtime_quotes",
+            "prefetch_realtime_quotes",
+            "get_historical_kline",
+            "_kline_cache_dir",
+            "_kline_disk_load",
+            "_kline_disk_save",
+            "_get_historical_kline_uncached",
+            "get_stock_basic_name",
+            "get_latest_forecast",
+            "_fetch_baostock_realtime",
+            "_baostock_quote_from_row",
+            "_fetch_baostock_kline",
+            "_baostock_adjust_code",
+            "_format_date_for_baostock",
+            "_calculate_indicators_uncached",
+            "_build_timeframe_snapshot",
+            "_calculate_macd",
+            "_calculate_atr",
+            "_calculate_rsi",
+            "_calculate_boll",
+            "_get_index_trend_uncached",
+            "_get_index_trend",
+            "_calculate_kdj",
+            "calculate_indicators"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/baostock_session.py",
+      "lines": 317,
+      "bytes": 10932,
+      "sha256_16": "52d03cd28b630d8f",
+      "docstring_head": [
+        "Process-wide non-blocking coordinator for the Baostock shared session.",
+        "",
+        "The supplier keeps one socket in module globals.  All login, heartbeat, query",
+        "creation, pagination and logout work for one process must therefore run on one",
+        "leased daemon worker.  A new caller either gets that lease immediately or",
+        "degrades with ``BaostockBusy``; it never starts a second session.",
+        "",
+        "The only object that releases the lease is the worker's ``finally`` block.  A"
+      ],
+      "imports_raw": [
+        "from __future__ import annotations",
+        "import contextlib",
+        "import importlib",
+        "import logging",
+        "import math",
+        "import threading",
+        "import time",
+        "from typing import Any, Callable",
+        "from src.data.timeout_call import call_with_timeout, is_call_abandoned"
+      ],
+      "imports_mod": [
+        "__future__",
+        "contextlib",
+        "importlib",
+        "logging",
+        "math",
+        "threading",
+        "time",
+        "typing",
+        "src.data.timeout_call"
+      ],
+      "deferred_imports": [
+        "__future__",
+        "baostock",
+        "contextlib",
+        "src.data.timeout_call"
+      ],
+      "functions": [
+        {
+          "name": "current",
+          "lineno": 75,
+          "args": []
+        },
+        {
+          "name": "check",
+          "lineno": 80,
+          "args": []
+        },
+        {
+          "name": "is_logged_in",
+          "lineno": 87,
+          "args": []
+        },
+        {
+          "name": "_quiet_loginout",
+          "lineno": 92,
+          "args": []
+        },
+        {
+          "name": "_login_impl",
+          "lineno": 122,
+          "args": []
+        },
+        {
+          "name": "_logout_impl",
+          "lineno": 157,
+          "args": []
+        },
+        {
+          "name": "result_is_healthy",
+          "lineno": 172,
+          "args": [
+            "rs"
+          ]
+        },
+        {
+          "name": "reset_connection",
+          "lineno": 213,
+          "args": []
+        },
+        {
+          "name": "ensure_login",
+          "lineno": 221,
+          "args": []
+        },
+        {
+          "name": "logout",
+          "lineno": 231,
+          "args": []
+        },
+        {
+          "name": "run",
+          "lineno": 243,
+          "args": [
+            "fn"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "BaostockBusy",
+          "lineno": 40,
+          "bases": [
+            "RuntimeError"
+          ],
+          "methods": []
+        },
+        {
+          "name": "BaostockTimeout",
+          "lineno": 44,
+          "bases": [
+            "TimeoutError"
+          ],
+          "methods": []
+        },
+        {
+          "name": "BaostockAbandoned",
+          "lineno": 48,
+          "bases": [
+            "BaostockTimeout"
+          ],
+          "methods": []
+        },
+        {
+          "name": "SessionCall",
+          "lineno": 52,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "check",
+            "is_abandoned"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/board_members_alt.py",
+      "lines": 102,
+      "bytes": 4230,
+      "sha256_16": "78f4455ed1ada180",
+      "docstring_head": [
+        "板块成分股替代源（THS/东财概念板块接口失败时使用）。",
+        "",
+        "只用真实数据：新浪行情中心的申万行业节点（sw1_/sw2_/sw3_）成分股。",
+        "- 常用主题词 → 申万行业节点的静态映射（军工/电力/煤炭/石油油气/电网设备/银行/半导体…）",
+        "- 未命中静态映射时，按新浪节点名模糊匹配（节点表 getHQNodes 走磁盘缓存）",
+        "- 成分股列表经 robust_fetch.robust_call 磁盘缓存（ttl 1 天，过期兜底 30 天）"
+      ],
+      "imports_raw": [
+        "from __future__ import annotations",
+        "import json",
+        "import logging",
+        "from typing import Callable, Optional",
+        "from src.data import robust_fetch as rf"
+      ],
+      "imports_mod": [
+        "__future__",
+        "json",
+        "logging",
+        "typing",
+        "src.data"
+      ],
+      "deferred_imports": [
+        "json",
+        "src.data"
+      ],
+      "functions": [
+        {
+          "name": "_fetch_nodes",
+          "lineno": 40,
+          "args": []
+        },
+        {
+          "name": "_fetch_members",
+          "lineno": 55,
+          "args": [
+            "node"
+          ]
+        },
+        {
+          "name": "resolve_nodes",
+          "lineno": 66,
+          "args": [
+            "keywords",
+            "node_fetcher"
+          ]
+        },
+        {
+          "name": "alt_theme_members",
+          "lineno": 88,
+          "args": [
+            "keywords",
+            "member_fetcher",
+            "node_fetcher"
+          ]
+        }
+      ],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/bs_shim.py",
+      "lines": 403,
+      "bytes": 16987,
+      "sha256_16": "226f334c58bbf52b",
+      "docstring_head": [
+        "Baostock 兼容垫片（本地原型，仅在 MUYUN_DATA_SHIM=tencent 时启用）。",
+        "",
+        "背景：部分网络环境（如海外云主机）无法连通 Baostock TCP 10030 与东方财富 push2his，",
+        "但腾讯 web.ifzq.gtimg.cn K线与新浪 hq.sinajs.cn 可达。本模块在**不改动调用方**的前提下，",
+        "把 baostock 模块的常用查询函数替换为基于腾讯/新浪的等价实现，返回同构的 ResultData",
+        "（error_code / error_msg / fields / next() / get_row_data() / get_data()）。",
+        "",
+        "已知差异（务必知悉）："
+      ],
+      "imports_raw": [
+        "from __future__ import annotations",
+        "import logging",
+        "import os",
+        "import threading",
+        "import time",
+        "from datetime import datetime, timedelta",
+        "from functools import lru_cache",
+        "import pandas as pd",
+        "import requests"
+      ],
+      "imports_mod": [
+        "__future__",
+        "logging",
+        "os",
+        "threading",
+        "time",
+        "datetime",
+        "functools",
+        "pandas",
+        "requests"
+      ],
+      "deferred_imports": [
+        "akshare",
+        "baostock",
+        "logging",
+        "pandas",
+        "src.data"
+      ],
+      "functions": [
+        {
+          "name": "_is_broken",
+          "lineno": 61,
+          "args": [
+            "url"
+          ]
+        },
+        {
+          "name": "_mark_broken",
+          "lineno": 71,
+          "args": [
+            "url"
+          ]
+        },
+        {
+          "name": "reset_breakers",
+          "lineno": 75,
+          "args": []
+        },
+        {
+          "name": "_throttle",
+          "lineno": 103,
+          "args": []
+        },
+        {
+          "name": "_retries",
+          "lineno": 111,
+          "args": []
+        },
+        {
+          "name": "_get",
+          "lineno": 115,
+          "args": [
+            "url",
+            "params",
+            "headers"
+          ]
+        },
+        {
+          "name": "_tx_code",
+          "lineno": 139,
+          "args": [
+            "bs_code"
+          ]
+        },
+        {
+          "name": "_tx_fetch",
+          "lineno": 143,
+          "args": [
+            "url",
+            "tx_code",
+            "period",
+            "adj",
+            "s",
+            "e"
+          ]
+        },
+        {
+          "name": "_sina_daily",
+          "lineno": 165,
+          "args": [
+            "tx_code",
+            "s",
+            "e"
+          ]
+        },
+        {
+          "name": "_resample",
+          "lineno": 182,
+          "args": [
+            "daily",
+            "freq"
+          ]
+        },
+        {
+          "name": "_is_index",
+          "lineno": 198,
+          "args": [
+            "tx"
+          ]
+        },
+        {
+          "name": "_fetch_kline",
+          "lineno": 202,
+          "args": [
+            "tx_code",
+            "freq",
+            "adj",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "_disk_cache_on",
+          "lineno": 239,
+          "args": []
+        },
+        {
+          "name": "_tx_kline",
+          "lineno": 244,
+          "args": [
+            "tx_code",
+            "freq",
+            "adj",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "_fmt",
+          "lineno": 262,
+          "args": [
+            "x"
+          ]
+        },
+        {
+          "name": "query_history_k_data_plus",
+          "lineno": 268,
+          "args": [
+            "code",
+            "fields",
+            "start_date",
+            "end_date",
+            "frequency",
+            "adjustflag"
+          ]
+        },
+        {
+          "name": "_sina_name",
+          "lineno": 306,
+          "args": [
+            "sina_code"
+          ]
+        },
+        {
+          "name": "query_stock_basic",
+          "lineno": 316,
+          "args": [
+            "code",
+            "code_name"
+          ]
+        },
+        {
+          "name": "query_trade_dates",
+          "lineno": 328,
+          "args": [
+            "start_date",
+            "end_date"
+          ]
+        },
+        {
+          "name": "_empty",
+          "lineno": 359,
+          "args": []
+        },
+        {
+          "name": "_empty_with",
+          "lineno": 371,
+          "args": [
+            "name"
+          ]
+        },
+        {
+          "name": "install",
+          "lineno": 376,
+          "args": [
+            "force"
+          ]
+        },
+        {
+          "name": "maybe_install_from_env",
+          "lineno": 399,
+          "args": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "WafBlocked",
+          "lineno": 57,
+          "bases": [
+            "ConnectionError"
+          ],
+          "methods": []
+        },
+        {
+          "name": "ShimResult",
+          "lineno": 79,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "next",
+            "get_row_data",
+            "get_data"
+          ]
+        },
+        {
+          "name": "_LoginResult",
+          "lineno": 98,
+          "bases": [],
+          "methods": []
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/calendar_client.py",
+      "lines": 237,
+      "bytes": 10083,
+      "sha256_16": "787d1e59c460c0b2",
+      "docstring_head": [
+        "预期事件日历数据源客户端（v0.8.7 预期管理 Phase 1）",
+        "",
+        "数据源：",
+        "1. AKShare bond_zh_us_rate(start_date) - 中美国债收益率历史（东方财富，含中国10年期）",
+        "2. AKShare stock_report_disclosure(market, period) - 财报预约披露日历（巨潮资讯）",
+        "3. Baostock sh.000300 日K - 沪深300历史 close（point-in-time 安全）",
+        "",
+        "缓存机制（TTL 差异化）："
+      ],
+      "imports_raw": [
+        "import time",
+        "import logging",
+        "from typing import Optional",
+        "from datetime import datetime, timedelta"
+      ],
+      "imports_mod": [
+        "time",
+        "logging",
+        "typing",
+        "datetime"
+      ],
+      "deferred_imports": [
+        "akshare",
+        "baostock",
+        "pandas",
+        "src.core.benzong.data_provider",
+        "src.data",
+        "src.data.akshare_client",
+        "time"
+      ],
+      "functions": [
+        {
+          "name": "_is_disclosure_season",
+          "lineno": 27,
+          "args": []
+        },
+        {
+          "name": "current_disclosure_periods",
+          "lineno": 32,
+          "args": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "CalendarClient",
+          "lineno": 51,
+          "bases": [],
+          "methods": [
+            "get_bond_yield_history",
+            "get_cn_10y_rate_series",
+            "get_index_close_history",
+            "get_stock_disclosure",
+            "clear_cache"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/data_feeder.py",
+      "lines": 839,
+      "bytes": 37187,
+      "sha256_16": "cb79aa8493f34139",
+      "docstring_head": [
+        "历史数据回放器 - 回测框架专用",
+        "",
+        "从Baostock获取历史K线，对每个交易日重建完整的StockData（含技术指标+大盘数据）。",
+        "与akshare_client.calculate_indicators不同，本模块可以\"回到过去\"：",
+        "  - 输入截止日期 → 返回该日期的完整技术指标",
+        "  - 均线/RSI/MACD等基于截止日期前的历史数据计算",
+        "  - 大盘趋势也基于截止日期的指数数据判断"
+      ],
+      "imports_raw": [
+        "import bisect as _bisect",
+        "import numpy as np",
+        "import pandas as pd",
+        "import baostock as bs",
+        "import logging",
+        "from datetime import datetime, timedelta",
+        "from typing import Optional",
+        "from src.data.models import StockData",
+        "from src.data import baostock_session"
+      ],
+      "imports_mod": [
+        "bisect",
+        "numpy",
+        "pandas",
+        "baostock",
+        "logging",
+        "datetime",
+        "typing",
+        "src.data.models",
+        "src.data"
+      ],
+      "deferred_imports": [
+        "bisect",
+        "numpy",
+        "os",
+        "src.data.akshare_client",
+        "src.data.models"
+      ],
+      "functions": [
+        {
+          "name": "_use_legacy_sma_indicators",
+          "lineno": 23,
+          "args": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "DataFeeder",
+          "lineno": 32,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "load",
+            "iterate",
+            "get_date_count",
+            "get_kline_until",
+            "get_next_trading_day",
+            "get_open_price",
+            "_ensure_precomputed",
+            "_precompute_stock_columns",
+            "_precompute_index_columns",
+            "_precompute_timeframe_buckets",
+            "_build_timeframe_snapshot",
+            "_timeframe_snapshot_at",
+            "_build_stock_data",
+            "_get_index_at_date",
+            "_fetch_stock_kline",
+            "_fetch_index_kline",
+            "_safe_rolling",
+            "_calc_macd",
+            "_calc_rsi",
+            "_calc_boll",
+            "_calc_kdj",
+            "_calc_atr",
+            "_shift_date"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/financial_data.py",
+      "lines": 624,
+      "bytes": 39563,
+      "sha256_16": "e03306a4825572aa",
+      "docstring_head": [
+        "baostock 季频财务接口 → 研究证据层窄适配（plan/fusion 影子批后续 + iteration2 R1）。",
+        "",
+        "探查锚定（2026-09-26，tests/data_sources/probe_fin_pubdate.py + 贵州茅台 2023Q4/2024Q1 实测）：",
+        "- 五接口（query_profit/balance/cash_flow/operation/growth_data）均带 pubDate 官方公布日",
+        "  （2023Q4→2024-04-03；2024Q1→2024-04-27）——PIT 判据成立",
+        "- **数值口径实测**：货币字段为元（netProfit≈775 亿量级 ✓）；比例字段为**小数比值**",
+        "  （roeAvg 0.3618 = 36.18%——baostock 文档标 % 但实测非百分数，unit 一律登记\"倍\"，",
+        "  不做二次换算）；缺失值是空串 \"\"，映射 None（绝不补 0 假装存在）"
+      ],
+      "imports_raw": [
+        "import logging",
+        "import re",
+        "from calendar import monthrange",
+        "from datetime import datetime",
+        "from typing import Literal, Optional",
+        "from pydantic import BaseModel, Field",
+        "from src.data.akshare_client import _ensure_baostock_login"
+      ],
+      "imports_mod": [
+        "logging",
+        "re",
+        "calendar",
+        "datetime",
+        "typing",
+        "pydantic",
+        "src.data.akshare_client"
+      ],
+      "deferred_imports": [
+        "baostock",
+        "datetime",
+        "hashlib",
+        "logging",
+        "pydantic",
+        "src.data",
+        "src.data.akshare_client",
+        "src.data.research_snapshot"
+      ],
+      "functions": [
+        {
+          "name": "field_definition",
+          "lineno": 229,
+          "args": [
+            "metric"
+          ]
+        },
+        {
+          "name": "_hash_evidence",
+          "lineno": 264,
+          "args": [
+            "evidence"
+          ]
+        },
+        {
+          "name": "_mapping_scope_state",
+          "lineno": 309,
+          "args": [
+            "m",
+            "fin"
+          ]
+        },
+        {
+          "name": "apply_unit_drift_mapping",
+          "lineno": 328,
+          "args": [
+            "fin"
+          ]
+        },
+        {
+          "name": "select_ended_quarters",
+          "lineno": 384,
+          "args": [
+            "as_of",
+            "n"
+          ]
+        },
+        {
+          "name": "register_mapping_affected",
+          "lineno": 399,
+          "args": [
+            "store",
+            "mapping",
+            "affected_refs"
+          ]
+        },
+        {
+          "name": "_to_baostock_code",
+          "lineno": 414,
+          "args": [
+            "stock_code"
+          ]
+        },
+        {
+          "name": "_query_one",
+          "lineno": 423,
+          "args": [
+            "fn_name",
+            "bs_code",
+            "year",
+            "quarter",
+            "timeout"
+          ]
+        },
+        {
+          "name": "_response_security_id",
+          "lineno": 464,
+          "args": [
+            "value",
+            "bs_code"
+          ]
+        },
+        {
+          "name": "get_financial_quarterly",
+          "lineno": 480,
+          "args": [
+            "stock_code",
+            "year",
+            "quarter"
+          ]
+        },
+        {
+          "name": "capture_quarterly_evidence",
+          "lineno": 564,
+          "args": [
+            "stock_code",
+            "year",
+            "quarter"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "FinancialFieldDefinition",
+          "lineno": 74,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "UnitDriftMapping",
+          "lineno": 234,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/horizon_plans.py",
+      "lines": 372,
+      "bytes": 18774,
+      "sha256_16": "3766d00e28fa0072",
+      "docstring_head": [
+        "PlanV2 持久化存储（plan/fusion F5/F7 登记项：HorizonPlan 侧挂对象落盘 + 用户确认流）。",
+        "",
+        "设计（与 proposals.json 同款纪律）：",
+        "- ~/.muyun/horizon_plans.json：{version, plans: {\"<code>:<HORIZON>\": HorizonPlan}}——",
+        "  **每股每周期一份**（mid/long 正交，F5 硬约束：同股两套计划并存）；revision 递增；",
+        "  历史不删（ADR-F09）",
+        "- M5 同款指纹冲突拒绝：判据是**加载态快照** vs 磁盘（保存前内存已含本次修改，",
+        "  对比内存态永远失配——2026-09-26 审查修正）；写入被拒后 self._data 置 None 强制重读"
+      ],
+      "imports_raw": [
+        "import json",
+        "import logging",
+        "import os",
+        "from datetime import datetime",
+        "from pathlib import Path",
+        "from typing import Optional",
+        "from pydantic import ValidationError"
+      ],
+      "imports_mod": [
+        "json",
+        "logging",
+        "os",
+        "datetime",
+        "pathlib",
+        "typing",
+        "pydantic"
+      ],
+      "deferred_imports": [
+        "hashlib",
+        "json",
+        "pydantic",
+        "src.core.decision_policy"
+      ],
+      "functions": [
+        {
+          "name": "_fingerprint",
+          "lineno": 32,
+          "args": [
+            "data"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "HorizonPlanStore",
+          "lineno": 38,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "_load",
+            "_save",
+            "corrupted",
+            "_key",
+            "read_snapshot",
+            "_parse",
+            "get",
+            "save",
+            "save_candidate",
+            "get_candidate",
+            "list_candidates",
+            "accept",
+            "is_accepted_version",
+            "get_accepted_ref",
+            "set_active_ref",
+            "get_active_ref",
+            "clear_active_ref",
+            "remove",
+            "list_plans"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/industry_data.py",
+      "lines": 966,
+      "bytes": 42801,
+      "sha256_16": "3ca738420db3f829",
+      "docstring_head": [
+        "行业数据层 (v1, ISS-061) - chat 行业分析的结构化数据供给。",
+        "",
+        "三层职责：",
+        "1. 产业链图谱（configs/industry_chains.yaml）：环节-公司-关键变量静态知识 + 持仓交叉定位",
+        "2. 动态数据（akshare 实测接口）：商品价格/现货基差/仓单/需求月度数据",
+        "3. 组装：build_industry_report 拼接\"行业数据包\"给 chat analyze_industry 工具",
+        "",
+        "设计约束："
+      ],
+      "imports_raw": [
+        "import logging",
+        "import re",
+        "import threading",
+        "import time",
+        "from datetime import datetime, timedelta",
+        "from pathlib import Path",
+        "import yaml"
+      ],
+      "imports_mod": [
+        "logging",
+        "re",
+        "threading",
+        "time",
+        "datetime",
+        "pathlib",
+        "yaml"
+      ],
+      "deferred_imports": [
+        "akshare",
+        "copy",
+        "pandas",
+        "yaml"
+      ],
+      "functions": [
+        {
+          "name": "_clean_query",
+          "lineno": 100,
+          "args": [
+            "query"
+          ]
+        },
+        {
+          "name": "_fetch_with_timeout",
+          "lineno": 107,
+          "args": [
+            "fn",
+            "timeout"
+          ]
+        },
+        {
+          "name": "_cached",
+          "lineno": 127,
+          "args": [
+            "key",
+            "fn"
+          ]
+        },
+        {
+          "name": "load_chains",
+          "lineno": 155,
+          "args": []
+        },
+        {
+          "name": "save_auto_chain",
+          "lineno": 177,
+          "args": [
+            "name",
+            "graph"
+          ]
+        },
+        {
+          "name": "graph_source",
+          "lineno": 222,
+          "args": [
+            "name"
+          ]
+        },
+        {
+          "name": "_auto_graph_age_note",
+          "lineno": 228,
+          "args": [
+            "cfg"
+          ]
+        },
+        {
+          "name": "list_graphs",
+          "lineno": 243,
+          "args": []
+        },
+        {
+          "name": "delete_auto_graph",
+          "lineno": 259,
+          "args": [
+            "name"
+          ]
+        },
+        {
+          "name": "match_chain",
+          "lineno": 281,
+          "args": [
+            "query",
+            "chains"
+          ]
+        },
+        {
+          "name": "_company_codes",
+          "lineno": 307,
+          "args": [
+            "chain_cfg"
+          ]
+        },
+        {
+          "name": "match_commodity",
+          "lineno": 320,
+          "args": [
+            "query"
+          ]
+        },
+        {
+          "name": "get_generic_commodity_section",
+          "lineno": 336,
+          "args": [
+            "query"
+          ]
+        },
+        {
+          "name": "fetch_main_business",
+          "lineno": 370,
+          "args": [
+            "stock_code"
+          ]
+        },
+        {
+          "name": "_lcs_len",
+          "lineno": 427,
+          "args": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "_resolve_board",
+          "lineno": 439,
+          "args": [
+            "query",
+            "scanner_engine"
+          ]
+        },
+        {
+          "name": "_board_section",
+          "lineno": 488,
+          "args": [
+            "query",
+            "positions",
+            "scanner_engine"
+          ]
+        },
+        {
+          "name": "build_generic_report",
+          "lineno": 558,
+          "args": [
+            "query",
+            "positions",
+            "scanner_engine",
+            "board"
+          ]
+        },
+        {
+          "name": "_to_float",
+          "lineno": 609,
+          "args": [
+            "series"
+          ]
+        },
+        {
+          "name": "format_daily",
+          "lineno": 616,
+          "args": [
+            "df",
+            "var"
+          ]
+        },
+        {
+          "name": "format_spot",
+          "lineno": 653,
+          "args": [
+            "df",
+            "vars_needed"
+          ]
+        },
+        {
+          "name": "format_inventory",
+          "lineno": 679,
+          "args": [
+            "df"
+          ]
+        },
+        {
+          "name": "format_demand",
+          "lineno": 696,
+          "args": [
+            "dfs"
+          ]
+        },
+        {
+          "name": "format_macro",
+          "lineno": 747,
+          "args": []
+        },
+        {
+          "name": "_spot_dates",
+          "lineno": 771,
+          "args": [
+            "n"
+          ]
+        },
+        {
+          "name": "get_commodity_section",
+          "lineno": 779,
+          "args": [
+            "chain_cfg"
+          ]
+        },
+        {
+          "name": "get_demand_section",
+          "lineno": 816,
+          "args": [
+            "chain_cfg",
+            "cache_key"
+          ]
+        },
+        {
+          "name": "generic_demand_section",
+          "lineno": 851,
+          "args": [
+            "query"
+          ]
+        },
+        {
+          "name": "format_chain_graph",
+          "lineno": 865,
+          "args": [
+            "name",
+            "chain_cfg",
+            "positions"
+          ]
+        },
+        {
+          "name": "build_industry_report",
+          "lineno": 905,
+          "args": [
+            "query",
+            "positions",
+            "scanner_engine"
+          ]
+        },
+        {
+          "name": "clear_cache",
+          "lineno": 964,
+          "args": []
+        }
+      ],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/models.py",
+      "lines": 738,
+      "bytes": 46937,
+      "sha256_16": "b6a15c8013657c6f",
+      "docstring_head": [
+        "数据模型定义 - Pydantic"
+      ],
+      "imports_raw": [
+        "from typing import Optional, Literal",
+        "from pydantic import BaseModel, ConfigDict, Field",
+        "from enum import Enum"
+      ],
+      "imports_mod": [
+        "typing",
+        "pydantic",
+        "enum"
+      ],
+      "deferred_imports": [
+        "typing"
+      ],
+      "functions": [
+        {
+          "name": "infer_action_semantic",
+          "lineno": 34,
+          "args": [
+            "position_action",
+            "decision",
+            "reasons",
+            "trade_action"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "SignalType",
+          "lineno": 8,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "MarketState",
+          "lineno": 16,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "PositionAction",
+          "lineno": 24,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "TradeLifecycle",
+          "lineno": 68,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "TradePlan",
+          "lineno": 85,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "StockData",
+          "lineno": 167,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "StrategyState",
+          "lineno": 269,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "push_signal",
+            "update_stability",
+            "tick_cooldown",
+            "tick_reduce_protection",
+            "tick_min_hold",
+            "tick_add_protection"
+          ]
+        },
+        {
+          "name": "ExecutionConstraint",
+          "lineno": 371,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "StrategyDecision",
+          "lineno": 392,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "AIModifierResult",
+          "lineno": 442,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "SkillSignal",
+          "lineno": 481,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "DecisionTrace",
+          "lineno": 501,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "DecisionResult",
+          "lineno": 508,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "TradeRecord",
+          "lineno": 542,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "DailySnapshot",
+          "lineno": 557,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "BacktestResult",
+          "lineno": 568,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "ScanCandidate",
+          "lineno": 613,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "MarketEvent",
+          "lineno": 631,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "DimensionScore",
+          "lineno": 657,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "RankingResult",
+          "lineno": 666,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "CalendarEvent",
+          "lineno": 677,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "ExpectationOverdraw",
+          "lineno": 696,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "SignalFinding",
+          "lineno": 713,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/net_guard.py",
+      "lines": 130,
+      "bytes": 5089,
+      "sha256_16": "ea8e668fef241c3b",
+      "docstring_head": [
+        "全局网络防护层（v0.8.9.1，ISS-088）：按源节流 + 失败熔断。",
+        "",
+        "背景：项目此前各数据模块独立请求，无全局节奏控制——批量场景（l 多代码/la/",
+        "bz scan）对同一数据源的突发连发是触发反爬限流的主要形态。本模块提供两个",
+        "进程级原语，供数据调用点按\"数据源 key\"使用：",
+        "",
+        "- RateLimiter：同 key 两次调用之间的最小间隔 + ±JITTER 随机抖动，",
+        "  打散请求节奏（固定 2^n 退避已有，这里补\"请求前节流\"）。"
+      ],
+      "imports_raw": [
+        "import random",
+        "import threading",
+        "import time",
+        "from typing import Callable, Dict, Optional"
+      ],
+      "imports_mod": [
+        "random",
+        "threading",
+        "time",
+        "typing"
+      ],
+      "deferred_imports": [
+        "random",
+        "src.data.net_guard"
+      ],
+      "functions": [],
+      "classes": [
+        {
+          "name": "RateLimiter",
+          "lineno": 38,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "wait"
+          ]
+        },
+        {
+          "name": "CircuitBreaker",
+          "lineno": 78,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "allow",
+            "record_success",
+            "record_failure"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/news_client.py",
+      "lines": 282,
+      "bytes": 11316,
+      "sha256_16": "7537feca86d6aaf1",
+      "docstring_head": [
+        "新闻数据获取客户端 - v0.8.0 AI Modifier配套",
+        "",
+        "数据源：",
+        "1. AKShare stock_news_em(symbol) — 个股新闻（标题+内容+时间+来源）",
+        "2. AKShare stock_info_global_em() — 全球宏观快讯（标题+摘要+时间）",
+        "",
+        "缓存机制：",
+        "- 个股新闻：同会话同一股票只抓一次（内存缓存）"
+      ],
+      "imports_raw": [
+        "import time",
+        "import logging",
+        "from typing import Optional",
+        "from datetime import datetime, date",
+        "import akshare as ak"
+      ],
+      "imports_mod": [
+        "time",
+        "logging",
+        "typing",
+        "datetime",
+        "akshare"
+      ],
+      "deferred_imports": [
+        "akshare",
+        "json",
+        "pathlib",
+        "src.data.source_check",
+        "time"
+      ],
+      "functions": [],
+      "classes": [
+        {
+          "name": "NewsClient",
+          "lineno": 22,
+          "bases": [],
+          "methods": [
+            "configure",
+            "_news_disk_path",
+            "_news_disk_load",
+            "_news_disk_save",
+            "get_stock_news",
+            "get_macro_news",
+            "gather_news_for_analysis",
+            "format_news_for_ai",
+            "clear_cache"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/portfolio.py",
+      "lines": 1979,
+      "bytes": 106120,
+      "sha256_16": "c9375331a8e6327d",
+      "docstring_head": [
+        "持仓记录管理器 - 方案B（自动+手动混合）",
+        "",
+        "功能：",
+        "1. 读取 portfolio.yaml → 初始化 StrategyState",
+        "2. 分析后记录观察量与建议（F1：不再把建议当持仓事实回写）",
+        "3. 用户确认实际成交（confirm_fill）才改变持仓",
+        "4. 支持手动添加/删除/列出持仓",
+        ""
+      ],
+      "imports_raw": [
+        "import hashlib",
+        "import math",
+        "import os",
+        "import logging",
+        "import uuid",
+        "from copy import deepcopy",
+        "from dataclasses import dataclass, field",
+        "from pathlib import Path",
+        "from datetime import datetime",
+        "from typing import NamedTuple, Optional",
+        "import yaml",
+        "from src.core.source_time import parse_source_time as _source_time_parse",
+        "from src.data.models import (\n    StrategyState, TradeLifecycle, SignalType, TradePlan\n)",
+        "from src.data.proposals import (\n    FillRecord, FillResult, Proposal, ProposalStore,\n)"
+      ],
+      "imports_mod": [
+        "hashlib",
+        "math",
+        "os",
+        "logging",
+        "uuid",
+        "copy",
+        "dataclasses",
+        "pathlib",
+        "datetime",
+        "typing",
+        "yaml",
+        "src.core.source_time",
+        "src.data.models",
+        "src.data.proposals"
+      ],
+      "deferred_imports": [
+        "datetime",
+        "hashlib",
+        "shutil",
+        "src.core.source_time",
+        "src.data.account_service",
+        "src.data.account_snapshot",
+        "src.data.account_valuation",
+        "src.data.akshare_client",
+        "yaml",
+        "zoneinfo"
+      ],
+      "functions": [
+        {
+          "name": "_file_fingerprint",
+          "lineno": 89,
+          "args": [
+            "path"
+          ]
+        },
+        {
+          "name": "_validate_ratio",
+          "lineno": 98,
+          "args": [
+            "value",
+            "field"
+          ]
+        },
+        {
+          "name": "_validate_price",
+          "lineno": 112,
+          "args": [
+            "value",
+            "field"
+          ]
+        },
+        {
+          "name": "_notice_legacy_unverified_once",
+          "lineno": 121,
+          "args": [
+            "stock_code"
+          ]
+        },
+        {
+          "name": "_validate_projection_metadata",
+          "lineno": 272,
+          "args": [
+            "pos",
+            "raw"
+          ]
+        },
+        {
+          "name": "_validate_trade_plan_metadata",
+          "lineno": 315,
+          "args": [
+            "plan"
+          ]
+        },
+        {
+          "name": "_parse_source_time",
+          "lineno": 334,
+          "args": [
+            "raw"
+          ]
+        },
+        {
+          "name": "_qualified_weight",
+          "lineno": 340,
+          "args": [
+            "quantity",
+            "price",
+            "price_as_of",
+            "nav",
+            "nav_as_of"
+          ]
+        },
+        {
+          "name": "_normalize_stock_code",
+          "lineno": 405,
+          "args": [
+            "raw"
+          ]
+        },
+        {
+          "name": "add_position_checked",
+          "lineno": 1839,
+          "args": [
+            "pm",
+            "stock_code",
+            "name",
+            "price",
+            "ratio"
+          ]
+        },
+        {
+          "name": "remove_position_checked",
+          "lineno": 1878,
+          "args": [
+            "pm",
+            "stock_code"
+          ]
+        },
+        {
+          "name": "activate_overweight_checked",
+          "lineno": 1921,
+          "args": [
+            "pm",
+            "stock_code",
+            "basis"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "SaveResult",
+          "lineno": 78,
+          "bases": [
+            "NamedTuple"
+          ],
+          "methods": []
+        },
+        {
+          "name": "PositionRecord",
+          "lineno": 131,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "quantity_held",
+            "weight_unknown",
+            "to_dict",
+            "from_dict"
+          ]
+        },
+        {
+          "name": "HoldingEntry",
+          "lineno": 387,
+          "bases": [],
+          "methods": []
+        },
+        {
+          "name": "AccountContext",
+          "lineno": 418,
+          "bases": [],
+          "methods": []
+        },
+        {
+          "name": "RequestAccountFacts",
+          "lineno": 437,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "read_failed",
+            "_ledger_quantity",
+            "projection_for",
+            "storage_key_for",
+            "trade_plan_for",
+            "_weight_for",
+            "context_for",
+            "holding_entries"
+          ]
+        },
+        {
+          "name": "PortfolioManager",
+          "lineno": 718,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "_load",
+            "_save",
+            "get_position",
+            "has_position",
+            "list_positions",
+            "get_total_position_ratio",
+            "account_nav",
+            "strategy_state_for",
+            "request_account_facts",
+            "to_strategy_state",
+            "add_position",
+            "remove_position",
+            "update_position_fields",
+            "attach_plan",
+            "_fresh_strategy_state",
+            "verify_holding",
+            "record_analysis_observation",
+            "record_proposal",
+            "_applied_fills",
+            "_has_applied_fill",
+            "has_applied_fill",
+            "confirm_fill",
+            "apply_quantity_fill",
+            "_mark_proposal_after_quantity",
+            "_match_proposal",
+            "pending_proposals",
+            "reject_pending_proposal"
+          ]
+        },
+        {
+          "name": "PositionOpOutcome",
+          "lineno": 1819,
+          "bases": [],
+          "methods": []
+        },
+        {
+          "name": "OverweightOpOutcome",
+          "lineno": 1906,
+          "bases": [],
+          "methods": []
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/proposals.py",
+      "lines": 321,
+      "bytes": 15687,
+      "sha256_16": "da919aa1acc2a04d",
+      "docstring_head": [
+        "分析建议与成交确认记录（plan/fusion F1，DESIGN ADR-F03）：分析不写成交。",
+        "",
+        "背景：旧 `PortfolioManager.update_from_strategy_decision` 把策略建议（目标仓位、",
+        "生命周期、清仓）整包当真实持仓回写——\"建议已卖被当成实际已卖\"（用户根本没卖，",
+        "系统却记成仓位 0 + 进入冷却期，还把 EXIT 意图吞掉 5 天）。F1 拆成三层：",
+        "",
+        "1. 观察量（PortfolioManager.record_analysis_observation）：研究观察与信号历史；",
+        "   不动已确认数量/成本/开仓日期/lifecycle/冷却"
+      ],
+      "imports_raw": [
+        "import hashlib",
+        "import json",
+        "import logging",
+        "import os",
+        "import tempfile",
+        "import uuid",
+        "from datetime import datetime, timedelta",
+        "from enum import Enum",
+        "from pathlib import Path",
+        "from typing import NamedTuple, Optional",
+        "from pydantic import BaseModel, Field"
+      ],
+      "imports_mod": [
+        "hashlib",
+        "json",
+        "logging",
+        "os",
+        "tempfile",
+        "uuid",
+        "datetime",
+        "enum",
+        "pathlib",
+        "typing",
+        "pydantic"
+      ],
+      "deferred_imports": [
+        "hashlib",
+        "pydantic"
+      ],
+      "functions": [
+        {
+          "name": "_file_fingerprint",
+          "lineno": 38,
+          "args": [
+            "path"
+          ]
+        },
+        {
+          "name": "_atomic_write_json",
+          "lineno": 117,
+          "args": [
+            "path",
+            "data",
+            "indent"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProposalStatus",
+          "lineno": 58,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Proposal",
+          "lineno": 68,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "FillRecord",
+          "lineno": 89,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "FillResult",
+          "lineno": 106,
+          "bases": [
+            "NamedTuple"
+          ],
+          "methods": [
+            "__bool__"
+          ]
+        },
+        {
+          "name": "ProposalStore",
+          "lineno": 148,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "_load",
+            "refresh",
+            "_save",
+            "_expire_stale",
+            "add_proposal",
+            "expire_pending",
+            "get_pending",
+            "list_pending",
+            "mark_confirmed",
+            "mark_rejected",
+            "record_fill",
+            "has_fill",
+            "count_recently_expired"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/research_snapshot.py",
+      "lines": 1047,
+      "bytes": 59881,
+      "sha256_16": "85974924063b6b93",
+      "docstring_head": [
+        "研究证据快照与时点（PIT）数据资格（plan/fusion F3 + iteration2 R1，DESIGN ADR-F05 + DATA_TRUST §1/§3）。",
+        "",
+        "三件事：",
+        "1. **EvidenceRecord**：带完整时点语义的证据记录——published_at（来源公布）/available_at",
+        "   （系统可用）/fetched_at（本次抓取）三分立；period_end ≠ available；元/万元/亿元",
+        "   与累计/单季口径显式字段；来源 hash 与 revision 支持后发重述。R1 版本化扩展：",
+        "   knowledge_basis（历史版本可得性四级）/document_version_id/first_seen_at/",
+        "   version_available_at/timestamp_precision/provenance_evidence_ids +"
+      ],
+      "imports_raw": [
+        "import hashlib",
+        "import json",
+        "import logging",
+        "import uuid",
+        "from datetime import datetime, timedelta, timezone",
+        "from typing import Literal, Optional, Union",
+        "from pydantic import BaseModel, ConfigDict, Field, field_validator",
+        "from src.core.decision_contract import FactStatus, ResearchStatus"
+      ],
+      "imports_mod": [
+        "hashlib",
+        "json",
+        "logging",
+        "uuid",
+        "datetime",
+        "typing",
+        "pydantic",
+        "src.core.decision_contract"
+      ],
+      "deferred_imports": [
+        "hashlib",
+        "pydantic",
+        "src.core.benzong.data_provider",
+        "src.core.decision_contract",
+        "src.data.akshare_client"
+      ],
+      "functions": [
+        {
+          "name": "assess_evidence_eligibility",
+          "lineno": 186,
+          "args": [
+            "record"
+          ]
+        },
+        {
+          "name": "normalize_amount",
+          "lineno": 497,
+          "args": [
+            "value",
+            "unit",
+            "target"
+          ]
+        },
+        {
+          "name": "_quarter_index",
+          "lineno": 509,
+          "args": [
+            "period_end"
+          ]
+        },
+        {
+          "name": "_derivation_lineage_guard",
+          "lineno": 522,
+          "args": [
+            "records",
+            "op"
+          ]
+        },
+        {
+          "name": "_derive_version_provenance",
+          "lineno": 546,
+          "args": [
+            "records"
+          ]
+        },
+        {
+          "name": "derive_single_quarter_from_cumulative",
+          "lineno": 565,
+          "args": [
+            "prev",
+            "curr"
+          ]
+        },
+        {
+          "name": "derive_ttm_from_single_quarters",
+          "lineno": 640,
+          "args": [
+            "records"
+          ]
+        },
+        {
+          "name": "screen_semantic_anomalies",
+          "lineno": 711,
+          "args": [
+            "records"
+          ]
+        },
+        {
+          "name": "_now_aware",
+          "lineno": 762,
+          "args": []
+        },
+        {
+          "name": "_hash_content",
+          "lineno": 766,
+          "args": [
+            "content"
+          ]
+        },
+        {
+          "name": "market_bar_record",
+          "lineno": 774,
+          "args": [
+            "security_id",
+            "bar",
+            "source_uri",
+            "adjust"
+          ]
+        },
+        {
+          "name": "forecast_record",
+          "lineno": 819,
+          "args": [
+            "security_id",
+            "forecast"
+          ]
+        },
+        {
+          "name": "announcement_record",
+          "lineno": 851,
+          "args": [
+            "security_id",
+            "ann",
+            "official_date"
+          ]
+        },
+        {
+          "name": "financial_record",
+          "lineno": 888,
+          "args": [
+            "security_id",
+            "fin"
+          ]
+        },
+        {
+          "name": "user_asserted_record",
+          "lineno": 959,
+          "args": [
+            "security_id",
+            "metric",
+            "value"
+          ]
+        },
+        {
+          "name": "rag_method_record",
+          "lineno": 991,
+          "args": [
+            "doc_uri",
+            "excerpt",
+            "available_at"
+          ]
+        },
+        {
+          "name": "fetch_announcement_evidence_live",
+          "lineno": 1015,
+          "args": [
+            "security_id",
+            "official_only"
+          ]
+        },
+        {
+          "name": "fetch_forecast_evidence_live",
+          "lineno": 1032,
+          "args": [
+            "security_id"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "EvidenceRecord",
+          "lineno": 48,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "_norm_security_id",
+            "_aware_datetimes",
+            "pit_confident",
+            "content_fingerprint"
+          ]
+        },
+        {
+          "name": "RequiredEvidence",
+          "lineno": 151,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "EvidenceEligibility",
+          "lineno": 178,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": []
+        },
+        {
+          "name": "EvidenceSnapshot",
+          "lineno": 246,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "_aware_as_of",
+            "build",
+            "_content_hash",
+            "_avail_key",
+            "latest",
+            "revisions_of",
+            "qualify",
+            "_normalized_value_key",
+            "_has_true_conflict",
+            "_is_stale"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/research_store.py",
+      "lines": 476,
+      "bytes": 24180,
+      "sha256_16": "065b36e4e7f0cbfb",
+      "docstring_head": [
+        "研究数据最小存储（plan/fusion iteration2 R1，DATA_TRUST §5）。",
+        "",
+        "复用现有 JSON/JSONL + 原子写纪律，首版不引入消息队列/图数据库/分布式工作流：",
+        "",
+        "    <research_dir>/raw/<sha256>.json                 原始响应/正文与采集元数据；写入一次不可覆盖",
+        "    <research_dir>/observations/<YYYY-MM-DD>.jsonl   观测索引；引用原件 hash 而非重复大正文",
+        "    <research_dir>/snapshots/<snapshot_id>.json      截止时点清单、版本、拒收原因；写一次",
+        "    <research_dir>/invalidations.jsonl               数据纠错/源撤销与受影响对象（追加式）"
+      ],
+      "imports_raw": [
+        "import hashlib",
+        "import json",
+        "import logging",
+        "import os",
+        "from datetime import date as _date",
+        "from datetime import datetime",
+        "from pathlib import Path",
+        "from typing import Optional",
+        "from pydantic import BaseModel, Field"
+      ],
+      "imports_mod": [
+        "hashlib",
+        "json",
+        "logging",
+        "os",
+        "datetime",
+        "datetime",
+        "pathlib",
+        "typing",
+        "pydantic"
+      ],
+      "deferred_imports": [
+        "hashlib",
+        "pydantic",
+        "re",
+        "src.core.research",
+        "stat",
+        "tempfile",
+        "uuid"
+      ],
+      "functions": [
+        {
+          "name": "_atomic_write_jsonl_append",
+          "lineno": 39,
+          "args": [
+            "path",
+            "record"
+          ]
+        },
+        {
+          "name": "_atomic_write_json",
+          "lineno": 47,
+          "args": [
+            "path",
+            "payload"
+          ]
+        },
+        {
+          "name": "industry_membership_from_current",
+          "lineno": 468,
+          "args": [
+            "security_id",
+            "industry_id"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ResearchStore",
+          "lineno": 61,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "save_cash_material_bytes",
+            "load_cash_material_bytes",
+            "list_cash_material_receipts",
+            "list_cash_numeric_proofs",
+            "list_cash_source_checks",
+            "archive_raw",
+            "raw_path",
+            "load_raw",
+            "append_observation",
+            "query_observations",
+            "has_quarter_evidence",
+            "save_original_verification",
+            "list_original_verifications",
+            "save_snapshot_manifest",
+            "append_invalidation",
+            "list_invalidations"
+          ]
+        },
+        {
+          "name": "AssessmentStore",
+          "lineno": 331,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "assessment_id_of",
+            "save",
+            "load"
+          ]
+        },
+        {
+          "name": "IndustryMembership",
+          "lineno": 434,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "strict_eligible_at"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/robust_fetch.py",
+      "lines": 212,
+      "bytes": 7691,
+      "sha256_16": "3f97eb950b4f328e",
+      "docstring_head": [
+        "免费第三方数据源的稳健调用层：短超时 + 有限重试退避 + 磁盘「最近一次成功」缓存（TTL + 过期兜底）。",
+        "",
+        "背景：同花顺概念板块 / stock_zyjs_ths / stock_individual_info_em 等免费接口夜间常超时或",
+        "返回非 JSON（JSONDecodeError），导致笨总评分维度全部降级。本模块：",
+        "- fresh：缓存未过 TTL 直接返回（不打网络）",
+        "- 否则调用 fn（每次硬超时 timeout 秒，失败按 backoff 退避重试 retries 次）",
+        "- 成功 → 写盘（pickle）；失败 → 返回过期但未超 stale_max 的旧值，并标 stale",
+        "- 都没有 → None（不编造数据）"
+      ],
+      "imports_raw": [
+        "from __future__ import annotations",
+        "import hashlib",
+        "import logging",
+        "import math",
+        "import os",
+        "import pickle",
+        "import re",
+        "import tempfile",
+        "import time",
+        "from pathlib import Path",
+        "from typing import Any, Callable, Optional",
+        "from src.data.timeout_call import call_with_timeout"
+      ],
+      "imports_mod": [
+        "__future__",
+        "hashlib",
+        "logging",
+        "math",
+        "os",
+        "pickle",
+        "re",
+        "tempfile",
+        "time",
+        "pathlib",
+        "typing",
+        "src.data.timeout_call"
+      ],
+      "deferred_imports": [
+        "hashlib",
+        "requests",
+        "src.data.timeout_call"
+      ],
+      "functions": [
+        {
+          "name": "cache_dir",
+          "lineno": 34,
+          "args": []
+        },
+        {
+          "name": "_path",
+          "lineno": 41,
+          "args": [
+            "name",
+            "key"
+          ]
+        },
+        {
+          "name": "_load",
+          "lineno": 47,
+          "args": [
+            "name",
+            "key"
+          ]
+        },
+        {
+          "name": "_save",
+          "lineno": 69,
+          "args": [
+            "name",
+            "key",
+            "value"
+          ]
+        },
+        {
+          "name": "_is_empty",
+          "lineno": 91,
+          "args": [
+            "v"
+          ]
+        },
+        {
+          "name": "_call_timeout",
+          "lineno": 103,
+          "args": [
+            "fn",
+            "timeout"
+          ]
+        },
+        {
+          "name": "robust_call",
+          "lineno": 107,
+          "args": [
+            "name",
+            "key",
+            "fn"
+          ]
+        },
+        {
+          "name": "_http_get",
+          "lineno": 147,
+          "args": [
+            "url",
+            "timeout"
+          ]
+        },
+        {
+          "name": "_mkt",
+          "lineno": 154,
+          "args": [
+            "code"
+          ]
+        },
+        {
+          "name": "_num",
+          "lineno": 158,
+          "args": [
+            "x"
+          ]
+        },
+        {
+          "name": "tencent_quote_fundamentals",
+          "lineno": 166,
+          "args": [
+            "code"
+          ]
+        },
+        {
+          "name": "_strip_html",
+          "lineno": 181,
+          "args": [
+            "h"
+          ]
+        },
+        {
+          "name": "sina_corp_info",
+          "lineno": 186,
+          "args": [
+            "code"
+          ]
+        },
+        {
+          "name": "sina_industry_concepts",
+          "lineno": 200,
+          "args": [
+            "code"
+          ]
+        }
+      ],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/source_check.py",
+      "lines": 454,
+      "bytes": 20476,
+      "sha256_16": "1fb5e9019d31c64c",
+      "docstring_head": [
+        "数据源连通性体检工具（ISS-043）",
+        "",
+        "一键批量测试所有金融数据源 + AI 接口的连通性，输出结构化结果。",
+        "用途：",
+        "1. 开发时调任何数据源前先 `check_all_sources()` 验证前提（落实 LRN-20260619-001）",
+        "2. 用户网络异常时自检定位「哪个源挂了」",
+        "3. REPL/CLI 命令 `bz --check` / `check sources` 调用展示",
+        ""
+      ],
+      "imports_raw": [
+        "import base64",
+        "import logging",
+        "import os",
+        "import sys",
+        "import time",
+        "from pathlib import Path",
+        "from typing import Optional",
+        "from src.core.ai_model import thinking_disabled_body",
+        "from src.data.timeout_call import call_with_timeout"
+      ],
+      "imports_mod": [
+        "base64",
+        "logging",
+        "os",
+        "sys",
+        "time",
+        "pathlib",
+        "typing",
+        "src.core.ai_model",
+        "src.data.timeout_call"
+      ],
+      "deferred_imports": [
+        "akshare",
+        "baostock",
+        "base64",
+        "certifi",
+        "datetime",
+        "openai",
+        "src.config",
+        "src.core.ai_model",
+        "src.core.exit_signals.macro",
+        "src.core.exit_signals.sector",
+        "src.core.fear_index.history",
+        "src.data",
+        "src.data.akshare_client",
+        "src.data.calendar_client",
+        "src.scanner.market_cache",
+        "ssl"
+      ],
+      "functions": [
+        {
+          "name": "_windows_cert_trusted_for_tls_server_auth",
+          "lineno": 49,
+          "args": [
+            "trust"
+          ]
+        },
+        {
+          "name": "_der_to_pem",
+          "lineno": 63,
+          "args": [
+            "der_bytes"
+          ]
+        },
+        {
+          "name": "_load_windows_cert_pems",
+          "lineno": 69,
+          "args": [
+            "enum_certificates"
+          ]
+        },
+        {
+          "name": "fix_curl_ssl_paths",
+          "lineno": 89,
+          "args": []
+        },
+        {
+          "name": "_disable_proxy",
+          "lineno": 127,
+          "args": []
+        },
+        {
+          "name": "_classify_error",
+          "lineno": 133,
+          "args": [
+            "err_str"
+          ]
+        },
+        {
+          "name": "_probe",
+          "lineno": 153,
+          "args": [
+            "label",
+            "fn"
+          ]
+        },
+        {
+          "name": "_probe_t",
+          "lineno": 168,
+          "args": [
+            "label",
+            "fn",
+            "timeout"
+          ]
+        },
+        {
+          "name": "check_all_sources",
+          "lineno": 194,
+          "args": [
+            "code"
+          ]
+        },
+        {
+          "name": "format_report",
+          "lineno": 434,
+          "args": [
+            "result"
+          ]
+        }
+      ],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "data",
+      "path": "src/data/timeout_call.py",
+      "lines": 179,
+      "bytes": 7358,
+      "sha256_16": "21e1dbf394b761b6",
+      "docstring_head": [
+        "单次超时调用：三个数据源包装器共用（T05-B）；并行版见 run_parallel_with_deadline（T05-D）。",
+        "",
+        "契约：",
+        "- `fn` 在独立 daemon 线程执行；调用方最多等待 `timeout` 秒。",
+        "- `timeout` 为 None 时无限等待；负数或 NaN 预算按 0 处理，立即抛",
+        "  `TimeoutError`（与旧 `Future.result` 行为一致）；正常正数预算不变。",
+        "- 到点抛 `TimeoutError`；worker 可能继续运行，迟到结果只进本次调用的队列并被丢弃。",
+        "- 正常完成时原样返回 `fn` 的返回值，`None` 是合法值，不是哨兵。"
+      ],
+      "imports_raw": [
+        "import queue",
+        "import threading",
+        "import time"
+      ],
+      "imports_mod": [
+        "queue",
+        "threading",
+        "time"
+      ],
+      "deferred_imports": [],
+      "functions": [
+        {
+          "name": "is_call_abandoned",
+          "lineno": 52,
+          "args": []
+        },
+        {
+          "name": "call_with_timeout",
+          "lineno": 61,
+          "args": [
+            "fn"
+          ]
+        },
+        {
+          "name": "run_parallel_with_deadline",
+          "lineno": 112,
+          "args": [
+            "fns"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "_AbandonStack",
+          "lineno": 29,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "snapshot",
+            "install",
+            "clear",
+            "is_abandoned"
+          ]
+        },
+        {
+          "name": "ParallelTimeout",
+          "lineno": 103,
+          "bases": [
+            "TimeoutError"
+          ],
+          "methods": [
+            "__init__"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "scanner",
+      "path": "src/scanner/__init__.py",
+      "lines": 7,
+      "bytes": 264,
+      "sha256_16": "00eb3ea032d384a1",
+      "docstring_head": [
+        "Scanner模块 - 全市场技术面扫描"
+      ],
+      "imports_raw": [
+        "from src.scanner.market_cache import MarketCache",
+        "from src.scanner.scanner_filter import ScannerFilter",
+        "from src.scanner.scanner_engine import ScannerEngine"
+      ],
+      "imports_mod": [
+        "src.scanner.market_cache",
+        "src.scanner.scanner_filter",
+        "src.scanner.scanner_engine"
+      ],
+      "deferred_imports": [
+        "src.scanner.market_cache"
+      ],
+      "functions": [],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "scanner",
+      "path": "src/scanner/market_cache.py",
+      "lines": 1113,
+      "bytes": 52611,
+      "sha256_16": "d9e8b4e1d8a5344c",
+      "docstring_head": [
+        "全市场行情数据缓存 - Scanner基础设施",
+        "",
+        "核心职责：",
+        "1. 获取全市场A股/ETF行情数据（efinance批量接口）",
+        "2. 内存缓存 + TTL过期策略",
+        "3. 行业板块 / 概念板块数据缓存",
+        "4. 盘中/盘后/非交易日区分",
+        ""
+      ],
+      "imports_raw": [
+        "import logging",
+        "import math",
+        "import os",
+        "import tempfile",
+        "import time",
+        "from datetime import datetime, timedelta, time as dtime",
+        "from pathlib import Path",
+        "from numbers import Real",
+        "from typing import Optional",
+        "import pandas as pd"
+      ],
+      "imports_mod": [
+        "logging",
+        "math",
+        "os",
+        "tempfile",
+        "time",
+        "datetime",
+        "pathlib",
+        "numbers",
+        "typing",
+        "pandas"
+      ],
+      "deferred_imports": [
+        "akshare",
+        "akshare.datasets",
+        "bs4",
+        "contextlib",
+        "efinance",
+        "io",
+        "logging",
+        "os",
+        "pandas",
+        "py_mini_racer",
+        "random",
+        "re",
+        "requests",
+        "src.data.robust_fetch",
+        "src.data.timeout_call",
+        "threading",
+        "time",
+        "yaml"
+      ],
+      "functions": [
+        {
+          "name": "_disk_key",
+          "lineno": 50,
+          "args": [
+            "key"
+          ]
+        },
+        {
+          "name": "_disk_enabled",
+          "lineno": 56,
+          "args": []
+        },
+        {
+          "name": "_cache_age",
+          "lineno": 68,
+          "args": [
+            "timestamp"
+          ]
+        },
+        {
+          "name": "_within_ttl",
+          "lineno": 85,
+          "args": [
+            "timestamp",
+            "ttl"
+          ]
+        },
+        {
+          "name": "_disk_load",
+          "lineno": 90,
+          "args": [
+            "key"
+          ]
+        },
+        {
+          "name": "_disk_save",
+          "lineno": 106,
+          "args": [
+            "key",
+            "data"
+          ]
+        },
+        {
+          "name": "_live_cache_write_allowed",
+          "lineno": 141,
+          "args": []
+        },
+        {
+          "name": "_get_sina_market_url",
+          "lineno": 147,
+          "args": []
+        },
+        {
+          "name": "_retry_akshare",
+          "lineno": 169,
+          "args": [
+            "func",
+            "max_retries",
+            "base_delay"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MarketCache",
+          "lineno": 229,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "_without_proxy",
+            "_snapshot_quality_ok",
+            "_accept_snapshot",
+            "get_all_stocks",
+            "_fetch_sina_market",
+            "_normalize_sina_columns",
+            "_fetch_efinance_market",
+            "_normalize_efinance_columns",
+            "get_all_etfs",
+            "_get_ths_board_stocks_by_name",
+            "get_industry_boards",
+            "_board_stocks_fallback",
+            "get_stocks_by_industry",
+            "get_concept_boards",
+            "get_stocks_by_concept",
+            "is_trading_hours",
+            "_is_expired",
+            "refresh",
+            "get_cache_status"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "scanner",
+      "path": "src/scanner/scanner_engine.py",
+      "lines": 1426,
+      "bytes": 61956,
+      "sha256_16": "6b81e9500ad6fe70",
+      "docstring_head": [
+        "Scanner引擎 - 全市场技术面初筛 + 深度分析调度",
+        "",
+        "工作流程：",
+        "1. 加载 scan_rules.yaml（YAML声明式规则）",
+        "2. 通过 MarketCache 获取全市场行情数据",
+        "3. 执行全局排除（ST/停牌/北交所等）",
+        "4. 执行行业板块过滤（可选）",
+        "5. 执行技术面初筛（ScannerFilter，基于行情数据）"
+      ],
+      "imports_raw": [
+        "import os",
+        "import json",
+        "import logging",
+        "import time",
+        "from difflib import SequenceMatcher",
+        "from typing import Optional, Callable",
+        "import yaml",
+        "import pandas as pd",
+        "from src.scanner.market_cache import MarketCache",
+        "from src.scanner.scanner_filter import ScannerFilter",
+        "from src.data.models import ScanCandidate",
+        "from src.data import baostock_session",
+        "from src.core.ai_model import thinking_disabled_body",
+        "from src.core.orchestrator import Orchestrator",
+        "from src.data.akshare_client import AKShareClient"
+      ],
+      "imports_mod": [
+        "os",
+        "json",
+        "logging",
+        "time",
+        "difflib",
+        "typing",
+        "yaml",
+        "pandas",
+        "src.scanner.market_cache",
+        "src.scanner.scanner_filter",
+        "src.data.models",
+        "src.data",
+        "src.core.ai_model",
+        "src.core.orchestrator",
+        "src.data.akshare_client"
+      ],
+      "deferred_imports": [
+        "baostock",
+        "datetime",
+        "math",
+        "openai",
+        "os",
+        "pandas",
+        "re",
+        "src.core.ranking_layer",
+        "src.core.runtime",
+        "src.data.akshare_client",
+        "src.data.board_members_alt",
+        "src.data.portfolio",
+        "src.rag.service",
+        "src.scanner.market_cache",
+        "src.scanner.scanner_filter",
+        "time",
+        "yaml"
+      ],
+      "functions": [],
+      "classes": [
+        {
+          "name": "_KlineBudgetExceeded",
+          "lineno": 38,
+          "bases": [
+            "RuntimeError"
+          ],
+          "methods": []
+        },
+        {
+          "name": "ScannerEngine",
+          "lineno": 42,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "_get_orchestrator",
+            "_init_match_client",
+            "quick_scan",
+            "deep_analyze",
+            "get_available_rules",
+            "resolve_rule_name",
+            "get_industry_list",
+            "get_concept_list",
+            "resolve_market_theme",
+            "_resolve_market_theme_direct",
+            "_split_market_query",
+            "_find_board_candidates",
+            "_resolve_market_theme_with_ai",
+            "_load_rules",
+            "_apply_market_theme_filter",
+            "_alt_theme_filter",
+            "_resolve_industry_names",
+            "_resolve_concept_names",
+            "_resolve_board_names",
+            "_apply_filters_with_kline_enrich",
+            "kline_metrics_from_rows",
+            "_kline_metrics",
+            "_enrich_trend_data",
+            "_df_to_candidates",
+            "_safe_float"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "scanner",
+      "path": "src/scanner/scanner_filter.py",
+      "lines": 335,
+      "bytes": 12737,
+      "sha256_16": "cd683e439f774927",
+      "docstring_head": [
+        "声明式扫描过滤器 - Scanner初筛",
+        "",
+        "与Skill Engine的CONDITION_REGISTRY独立：",
+        "- Skill Engine: 作用于StockData（含技术指标），52个条件",
+        "- ScannerFilter: 作用于DataFrame行情行（仅实时行情字段），field/op/value三元组",
+        "",
+        "原因：Scanner初筛只有行情数据，没有K线和技术指标。"
+      ],
+      "imports_raw": [
+        "import logging",
+        "from typing import Any",
+        "import pandas as pd"
+      ],
+      "imports_mod": [
+        "logging",
+        "typing",
+        "pandas"
+      ],
+      "deferred_imports": [
+        "logging",
+        "pandas"
+      ],
+      "functions": [],
+      "classes": [
+        {
+          "name": "ScannerFilter",
+          "lineno": 18,
+          "bases": [],
+          "methods": [
+            "apply",
+            "_apply_single",
+            "validate_filters",
+            "validate_excludes",
+            "apply_global_exclude"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/__init__.py",
+      "lines": 27,
+      "bytes": 693,
+      "sha256_16": "c37d1f0474b33b88",
+      "docstring_head": [
+        "RAG子系统 - 检索增强生成 (v0.8.1)",
+        "",
+        "核心原则：RAG是信息增强组件，不参与交易决策。",
+        "",
+        "架构：",
+        "  用户查询/新闻/事件",
+        "        ↓",
+        "   Embedding模块（BGE中文模型）"
+      ],
+      "imports_raw": [
+        "from src.rag.service import RAGService",
+        "from src.rag.models import RAGDocument, RetrievalResult"
+      ],
+      "imports_mod": [
+        "src.rag.service",
+        "src.rag.models"
+      ],
+      "deferred_imports": [
+        "src.rag.service"
+      ],
+      "functions": [],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/context.py",
+      "lines": 120,
+      "bytes": 3072,
+      "sha256_16": "cacc232e14c3dfe0",
+      "docstring_head": [
+        "RAG上下文构建 - 检索结果→结构化上下文 (v0.8.1)",
+        "",
+        "将检索到的策略文档格式化为AI可用的上下文文本，",
+        "注入到不同接入点的prompt中。"
+      ],
+      "imports_raw": [
+        "import logging",
+        "from typing import Optional",
+        "from src.rag.models import RetrievalResult, RAGDocument"
+      ],
+      "imports_mod": [
+        "logging",
+        "typing",
+        "src.rag.models"
+      ],
+      "deferred_imports": [
+        "logging",
+        "src.rag.models"
+      ],
+      "functions": [
+        {
+          "name": "build_chat_context",
+          "lineno": 15,
+          "args": [
+            "retrieval_result",
+            "max_length"
+          ]
+        },
+        {
+          "name": "build_event_context",
+          "lineno": 30,
+          "args": [
+            "retrieval_result",
+            "event_type",
+            "max_length"
+          ]
+        },
+        {
+          "name": "build_modifier_context",
+          "lineno": 79,
+          "args": [
+            "retrieval_result",
+            "stock_name",
+            "max_length"
+          ]
+        }
+      ],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/embedding.py",
+      "lines": 420,
+      "bytes": 16932,
+      "sha256_16": "9be533010f14cd27",
+      "docstring_head": [
+        "RAG嵌入层 - 文本向量化 (v0.8.1)",
+        "",
+        "主力：SentenceEmbedder (BAAI/bge-small-zh-v1.5, 512维)",
+        "降级：TFIDFEmbedder (jieba + TF-IDF)",
+        "",
+        "BGE模型使用说明：",
+        "- bge-small-zh-v1.5: 33MB, 512维向量, 中文优化",
+        "- 首次使用自动下载模型到 ~/.cache/huggingface/"
+      ],
+      "imports_raw": [
+        "import logging",
+        "import os",
+        "import time",
+        "from abc import ABC, abstractmethod",
+        "from pathlib import Path",
+        "from typing import Optional",
+        "import numpy as np",
+        "from src.rag.models import DEFAULT_EMBEDDING_MODEL"
+      ],
+      "imports_mod": [
+        "logging",
+        "os",
+        "time",
+        "abc",
+        "pathlib",
+        "typing",
+        "numpy",
+        "src.rag.models"
+      ],
+      "deferred_imports": [
+        "huggingface_hub.constants",
+        "jieba",
+        "logging",
+        "numpy",
+        "sentence_transformers",
+        "sklearn.feature_extraction.text",
+        "src.rag.models",
+        "src.rag.userdict",
+        "torch"
+      ],
+      "functions": [
+        {
+          "name": "_resolve_local_snapshot",
+          "lineno": 46,
+          "args": [
+            "model_name"
+          ]
+        },
+        {
+          "name": "_apply_thread_cap",
+          "lineno": 78,
+          "args": []
+        },
+        {
+          "name": "create_embedder",
+          "lineno": 399,
+          "args": [
+            "provider",
+            "model_name"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "Embedder",
+          "lineno": 103,
+          "bases": [
+            "ABC"
+          ],
+          "methods": [
+            "embed",
+            "embed_query",
+            "dimension"
+          ]
+        },
+        {
+          "name": "SentenceEmbedder",
+          "lineno": 137,
+          "bases": [
+            "Embedder"
+          ],
+          "methods": [
+            "_set_hf_endpoint",
+            "__init__",
+            "_ensure_model",
+            "embed",
+            "embed_query",
+            "dimension"
+          ]
+        },
+        {
+          "name": "TFIDFEmbedder",
+          "lineno": 302,
+          "bases": [
+            "Embedder"
+          ],
+          "methods": [
+            "__init__",
+            "_ensure_vectorizer",
+            "embed",
+            "embed_query",
+            "dimension"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/ingestion.py",
+      "lines": 508,
+      "bytes": 17233,
+      "sha256_16": "ece9e60d055f5667",
+      "docstring_head": [
+        "RAG数据摄入 - 加载策略txt文件并分块 (v0.8.1)",
+        "",
+        "数据流：原始txt → 清洗分块 → 元数据标注 → RAGDocument列表",
+        "",
+        "分块策略：",
+        "- 每个txt文件按自然段落切分",
+        "- 段落长度300-800字",
+        "- 超长段落按句号二次切分"
+      ],
+      "imports_raw": [
+        "import re",
+        "import logging",
+        "from collections import defaultdict",
+        "from pathlib import Path",
+        "from typing import Optional",
+        "from src.rag.models import RAGDocument"
+      ],
+      "imports_mod": [
+        "re",
+        "logging",
+        "collections",
+        "pathlib",
+        "typing",
+        "src.rag.models"
+      ],
+      "deferred_imports": [
+        "re",
+        "src.rag.models"
+      ],
+      "functions": [
+        {
+          "name": "_detect_series",
+          "lineno": 103,
+          "args": [
+            "filename"
+          ]
+        },
+        {
+          "name": "_get_series_number",
+          "lineno": 123,
+          "args": [
+            "filename",
+            "series"
+          ]
+        },
+        {
+          "name": "_get_chapter_number",
+          "lineno": 142,
+          "args": [
+            "filename"
+          ]
+        },
+        {
+          "name": "_get_category",
+          "lineno": 157,
+          "args": [
+            "chapter"
+          ]
+        },
+        {
+          "name": "_get_quantifiability",
+          "lineno": 167,
+          "args": [
+            "chapter"
+          ]
+        },
+        {
+          "name": "_get_applicable_layers",
+          "lineno": 177,
+          "args": [
+            "chapter"
+          ]
+        },
+        {
+          "name": "_lookup_range",
+          "lineno": 187,
+          "args": [
+            "mapping",
+            "num",
+            "default"
+          ]
+        },
+        {
+          "name": "_resolve_metadata",
+          "lineno": 197,
+          "args": [
+            "filename",
+            "series",
+            "num",
+            "fallback_stem"
+          ]
+        },
+        {
+          "name": "_is_flow_state_content",
+          "lineno": 239,
+          "args": [
+            "text"
+          ]
+        },
+        {
+          "name": "_split_into_chunks",
+          "lineno": 247,
+          "args": [
+            "text",
+            "chunk_size",
+            "chunk_overlap",
+            "min_chunk_size"
+          ]
+        },
+        {
+          "name": "_split_by_sentences",
+          "lineno": 324,
+          "args": [
+            "text",
+            "chunk_size",
+            "min_chunk_size",
+            "chunk_overlap"
+          ]
+        },
+        {
+          "name": "load_strategy_files",
+          "lineno": 380,
+          "args": [
+            "knowledge_dir",
+            "chunk_size",
+            "chunk_overlap"
+          ]
+        },
+        {
+          "name": "_process_single_file",
+          "lineno": 442,
+          "args": [
+            "file_path",
+            "chunk_size",
+            "chunk_overlap"
+          ]
+        }
+      ],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/models.py",
+      "lines": 98,
+      "bytes": 3763,
+      "sha256_16": "ef98250e3fe58546",
+      "docstring_head": [
+        "RAG数据模型 - Pydantic定义 (v0.8.1)"
+      ],
+      "imports_raw": [
+        "from typing import Optional",
+        "from pydantic import BaseModel, Field",
+        "from enum import Enum"
+      ],
+      "imports_mod": [
+        "typing",
+        "pydantic",
+        "enum"
+      ],
+      "deferred_imports": [
+        "typing"
+      ],
+      "functions": [],
+      "classes": [
+        {
+          "name": "StrategyCategory",
+          "lineno": 14,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Quantifiability",
+          "lineno": 22,
+          "bases": [
+            "str",
+            "Enum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "RAGDocument",
+          "lineno": 29,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "chapter",
+            "category",
+            "quantifiability"
+          ]
+        },
+        {
+          "name": "RetrievalResult",
+          "lineno": 61,
+          "bases": [
+            "BaseModel"
+          ],
+          "methods": [
+            "format_context"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/reranker.py",
+      "lines": 101,
+      "bytes": 3492,
+      "sha256_16": "97f26d273b3ec64f",
+      "docstring_head": [
+        "RAG 二阶段重排器（P3-C，v0.8.9.0）",
+        "",
+        "为什么需要：双塔向量检索（BGE bi-encoder）把 query 和 doc 各自独立编码成向量，",
+        "只比余弦相似度，query 与 doc 之间没有交互，精度有天花板。",
+        "交叉编码器（CrossEncoder）把 (query, doc) 拼成一个序列喂给模型逐对打分，",
+        "query-doc 全交互，排序质量显著更高。",
+        "",
+        "代价：不能像向量那样预先算好 doc 侧，检索时必须对每对实时推理。"
+      ],
+      "imports_raw": [
+        "import logging",
+        "from typing import Sequence",
+        "from src.rag.models import DEFAULT_RERANKER_MODEL"
+      ],
+      "imports_mod": [
+        "logging",
+        "typing",
+        "src.rag.models"
+      ],
+      "deferred_imports": [
+        "logging",
+        "sentence_transformers",
+        "src.rag.models"
+      ],
+      "functions": [],
+      "classes": [
+        {
+          "name": "Reranker",
+          "lineno": 24,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "is_available",
+            "_ensure_model",
+            "rerank"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/retrieval.py",
+      "lines": 423,
+      "bytes": 15260,
+      "sha256_16": "55dbbf3cff5715e7",
+      "docstring_head": [
+        "RAG检索层 - 混合检索（关键词+语义）(v0.8.1)",
+        "",
+        "检索策略：",
+        "1. 语义检索：向量相似度（BGE模型），对自然语言查询效果好",
+        "2. 关键词检索：BM25/jieba分词匹配，对专业术语精准",
+        "3. 混合检索：RRF(Reciprocal Rank Fusion)融合两种得分",
+        "",
+        "权重配置："
+      ],
+      "imports_raw": [
+        "import logging",
+        "from typing import Optional",
+        "from collections import defaultdict",
+        "import numpy as np",
+        "import jieba",
+        "from src.rag.models import RAGDocument, RetrievalResult",
+        "from src.rag.embedding import Embedder",
+        "from src.rag.store import VectorStore",
+        "from src.rag.reranker import Reranker",
+        "from src.rag.userdict import load_userdict"
+      ],
+      "imports_mod": [
+        "logging",
+        "typing",
+        "collections",
+        "numpy",
+        "jieba",
+        "src.rag.models",
+        "src.rag.embedding",
+        "src.rag.store",
+        "src.rag.reranker",
+        "src.rag.userdict"
+      ],
+      "deferred_imports": [
+        "logging",
+        "numpy",
+        "src.rag.models"
+      ],
+      "functions": [],
+      "classes": [
+        {
+          "name": "KeywordRetriever",
+          "lineno": 33,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "index",
+            "search",
+            "_bm25_score"
+          ]
+        },
+        {
+          "name": "HybridRetriever",
+          "lineno": 140,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "index_documents",
+            "retrieve",
+            "_dispatch",
+            "_dispatch_raw",
+            "_rerank_result",
+            "_apply_diversity",
+            "_filter_by_layer",
+            "_keyword_retrieve",
+            "_semantic_retrieve",
+            "_hybrid_retrieve"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/service.py",
+      "lines": 533,
+      "bytes": 21401,
+      "sha256_16": "820994901f3e6304",
+      "docstring_head": [
+        "RAG Service - 统一入口 (v0.8.1)",
+        "",
+        "整合 ingestion → embedding → store → retrieval → context 的完整流程。",
+        "",
+        "使用方式：",
+        "  service = RAGService(config)",
+        "  service.initialize()  # 加载/构建索引",
+        "  result = service.retrieve(\"止损怎么设\")"
+      ],
+      "imports_raw": [
+        "import json",
+        "import logging",
+        "import os",
+        "from pathlib import Path",
+        "from typing import Optional",
+        "from src.rag.models import (\n    DEFAULT_EMBEDDING_MODEL, DEFAULT_RERANKER_MODEL,\n    RAGDocument, RetrievalResult,\n)",
+        "from src.rag.ingestion import load_strategy_files",
+        "from src.rag.embedding import create_embedder, Embedder",
+        "from src.rag.store import create_vector_store, VectorStore",
+        "from src.rag.retrieval import HybridRetriever",
+        "from src.rag.context import build_chat_context, build_event_context, build_modifier_context"
+      ],
+      "imports_mod": [
+        "json",
+        "logging",
+        "os",
+        "pathlib",
+        "typing",
+        "src.rag.models",
+        "src.rag.ingestion",
+        "src.rag.embedding",
+        "src.rag.store",
+        "src.rag.retrieval",
+        "src.rag.context"
+      ],
+      "deferred_imports": [
+        "json",
+        "src.config",
+        "src.rag.models",
+        "src.rag.reranker"
+      ],
+      "functions": [
+        {
+          "name": "get_rag_service",
+          "lineno": 474,
+          "args": [
+            "config",
+            "auto_initialize"
+          ]
+        },
+        {
+          "name": "get_cli_rag_service",
+          "lineno": 516,
+          "args": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "RAGService",
+          "lineno": 46,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "initialize",
+            "_prepare_embedder",
+            "_get_embedder_metadata",
+            "_embedder_metadata_path",
+            "_save_embedder_metadata",
+            "_is_index_embedder_compatible",
+            "_try_load_index",
+            "_get_reranker",
+            "_create_retriever",
+            "retrieve",
+            "get_context",
+            "is_available",
+            "doc_count",
+            "_get_knowledge_fingerprint",
+            "_save_knowledge_fingerprint",
+            "_check_knowledge_changed"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/store.py",
+      "lines": 449,
+      "bytes": 15941,
+      "sha256_16": "06033c7825452ea3",
+      "docstring_head": [
+        "RAG向量存储层 - FAISS + numpy (v0.8.1)",
+        "",
+        "主力：FAISSVectorStore (IndexFlatIP, 内积搜索)",
+        "降级：NumpyVectorStore (numpy余弦相似度)",
+        "",
+        "L2归一化后的内积等价于余弦相似度，因此使用IndexFlatIP。"
+      ],
+      "imports_raw": [
+        "import json",
+        "import logging",
+        "import os",
+        "from abc import ABC, abstractmethod",
+        "from pathlib import Path",
+        "from typing import Optional",
+        "import numpy as np",
+        "from src.rag.models import RAGDocument"
+      ],
+      "imports_mod": [
+        "json",
+        "logging",
+        "os",
+        "abc",
+        "pathlib",
+        "typing",
+        "numpy",
+        "src.rag.models"
+      ],
+      "deferred_imports": [
+        "faiss",
+        "json",
+        "numpy",
+        "src.rag.models"
+      ],
+      "functions": [
+        {
+          "name": "_faiss_path_call",
+          "lineno": 23,
+          "args": [
+            "file_path",
+            "fn"
+          ]
+        },
+        {
+          "name": "create_vector_store",
+          "lineno": 433,
+          "args": [
+            "prefer_faiss"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "VectorStore",
+          "lineno": 45,
+          "bases": [
+            "ABC"
+          ],
+          "methods": [
+            "add",
+            "query",
+            "save",
+            "load",
+            "size"
+          ]
+        },
+        {
+          "name": "FAISSVectorStore",
+          "lineno": 92,
+          "bases": [
+            "VectorStore"
+          ],
+          "methods": [
+            "__init__",
+            "add",
+            "_drop_docs_by_ids",
+            "query",
+            "save",
+            "load",
+            "get_doc_by_id",
+            "size"
+          ]
+        },
+        {
+          "name": "NumpyVectorStore",
+          "lineno": 311,
+          "bases": [
+            "VectorStore"
+          ],
+          "methods": [
+            "__init__",
+            "add",
+            "query",
+            "save",
+            "load",
+            "get_doc_by_id",
+            "size"
+          ]
+        }
+      ],
+      "read": true,
+      "full_read": true
+    },
+    {
+      "pack": "rag",
+      "path": "src/rag/userdict.py",
+      "lines": 48,
+      "bytes": 1560,
+      "sha256_16": "ac95d212b56eae9c",
+      "docstring_head": [
+        "jieba 自定义词典统一加载（v0.8.9.0，修复 P2-C）",
+        "",
+        "背景：此前全 src 无任何 load_userdict/add_word 调用，jieba 用默认词典分词，",
+        "\"打板/低吸/气宗/剑宗/笨总\"等领域词会被切碎，导致：",
+        "- KeywordRetriever 关键词召回对领域术语失灵",
+        "- TFIDFEmbedder 的 TF-IDF 特征被切碎稀释",
+        "",
+        "本模块提供幂等的 load_userdict()，所有使用 jieba 分词的入口（检索层/嵌入层）"
+      ],
+      "imports_raw": [
+        "import logging",
+        "from pathlib import Path"
+      ],
+      "imports_mod": [
+        "logging",
+        "pathlib"
+      ],
+      "deferred_imports": [
+        "jieba",
+        "logging",
+        "src.rag.userdict"
+      ],
+      "functions": [
+        {
+          "name": "load_userdict",
+          "lineno": 27,
+          "args": []
+        }
+      ],
+      "classes": [],
+      "read": true,
+      "full_read": true
+    }
+  ],
+  "yaml": [
+    {
+      "path": "src/scanner/event_rules.yaml",
+      "lines": 194,
+      "bytes": 4649,
+      "sha256_16": "8ffd76cb53e4284a",
+      "text": "# 事件触发规则 - Event Layer (v0.8.0 Phase 3)\n# 定义市场事件的自动检测规则\n# 规则类型: keyword(关键词匹配) / market_index(大盘指标) / stock_price(个股价格)\n\nrules:\n  # ===== 市场指数规则 =====\n\n  - name: \"market_crash\"\n    display_name: \"市场暴跌\"\n    description: \"沪深300单日跌幅超过3%\"\n    trigger:\n      type: \"market_index\"\n      conditions:\n        - field: \"index_change_pct\"\n          op: \"<\"\n          value: -3.0\n    event:\n      event_type: \"black_swan\"\n      sentiment: \"bearish\"\n      impact_level: 5\n      scope: \"market\"\n      duration: \"medium\"\n\n  - name: \"market_slump\"\n    display_name: \"市场大跌\"\n    description: \"沪深300单日跌幅超过1.5%\"\n    trigger:\n      type: \"market_index\"\n      conditions:\n        - field: \"index_change_pct\"\n          op: \"<\"\n          value: -1.5\n    event:\n      event_type: \"macro\"\n      sentiment: \"bearish\"\n      impact_level: 3\n      scope: \"market\"\n      duration: \"short\"\n\n  # ===== 个股价格规则 =====\n\n  - name: \"stock_plunge\"\n    display_name: \"持仓股暴跌\"\n    description: \"持仓股单日跌幅超过5%\"\n    trigger:\n      type: \"stock_price\"\n      conditions:\n        - field: \"change_pct\"\n          op: \"<\"\n          value: -5.0\n    event:\n      event_type: \"market_crash\"\n      sentiment: \"bearish\"\n      impact_level: 4\n      scope: \"stock\"\n      duration: \"short\"\n\n  - name: \"stock_limit_down\"\n    display_name: \"持仓股跌停\"\n    description: \"持仓股触及跌停板\"\n    trigger:\n      type: \"stock_price\"\n      conditions:\n        - field: \"change_pct\"\n          op: \"<=\"\n          value: -9.5\n    event:\n      event_type: \"black_swan\"\n      sentiment: \"bearish\"\n      impact_level: 5\n      scope: \"stock\"\n      duration: \"medium\"\n\n  # ===== 关键词规则 =====\n\n  - name: \"policy_bullish\"\n    display_name: \"政策利好\"\n    description: \"新闻包含重大政策利好关键词\"\n    trigger:\n      type: \"keyword\"\n      keywords:\n        bullish:\n          - \"降息\"\n          - \"降准\"\n          - \"刺激经济\"\n          - \"利好\"\n          - \"扶持\"\n          - \"减税\"\n          - \"放松监管\"\n          - \"扩大内需\"\n          - \"产业政策\"\n          - \"补贴\"\n    event:\n      event_type: \"policy\"\n      sentiment: \"bullish\"\n      impact_level: 3\n      scope: \"market\"\n      duration: \"medium\"\n\n  - name: \"policy_bearish\"\n    display_name: \"政策利空\"\n    description: \"新闻包含政策利空关键词\"\n    trigger:\n      type: \"keyword\"\n      keywords:\n        bearish:\n          - \"加息\"\n          - \"收紧\"\n          - \"监管\"\n          - \"限制\"\n          - \"整顿\"\n          - \"利空\"\n          - \"制裁\"\n          - \"反垄断\"\n          - \"去杠杆\"\n    event:\n      event_type: \"policy\"\n      sentiment: \"bearish\"\n      impact_level: 3\n      scope: \"market\"\n      duration: \"medium\"\n\n  - name: \"geopolitical_risk\"\n    display_name: \"地缘风险\"\n    description: \"新闻包含地缘冲突关键词\"\n    trigger:\n      type: \"keyword\"\n      keywords:\n        bearish:\n          - \"战争\"\n          - \"军事冲突\"\n          - \"入侵\"\n          - \"导弹\"\n          - \"制裁\"\n          - \"断交\"\n          - \"军事演习\"\n          - \"边境冲突\"\n    event:\n      event_type: \"war\"\n      sentiment: \"bearish\"\n      impact_level: 4\n      scope: \"market\"\n      duration: \"medium\"\n\n  - name: \"earnings_surprise\"\n    display_name: \"财报超预期\"\n    description: \"新闻包含财报利好关键词\"\n    trigger:\n      type: \"keyword\"\n      keywords:\n        bullish:\n          - \"超预期\"\n          - \"业绩大增\"\n          - \"净利翻倍\"\n          - \"分红\"\n        bearish:\n          - \"暴雷\"\n          - \"业绩亏损\"\n          - \"商誉减值\"\n          - \"财务造假\"\n    event:\n      event_type: \"earnings\"\n      impact_level: 3\n      scope: \"stock\"\n      duration: \"short\"\n\n  - name: \"black_swan_keyword\"\n    display_name: \"黑天鹅关键词\"\n    description: \"新闻包含极端风险关键词\"\n    trigger:\n      type: \"keyword\"\n      keywords:\n        bearish:\n          - \"熔断\"\n          - \"暴跌\"\n          - \"崩盘\"\n          - \"系统性风险\"\n          - \"流动性危机\"\n          - \"违约潮\"\n    event:\n      event_type: \"black_swan\"\n      sentiment: \"bearish\"\n      impact_level: 5\n      scope: \"market\"\n      duration: \"long\"\n\n# 全局配置\nglobal:\n  # 关键词匹配时的最小匹配数（1=任一关键词匹配即触发）\n  min_keyword_matches: 1\n  # AI二次分类的impact_level阈值（>=此值才触发AI确认）\n  ai_classify_threshold: 3\n  # 事件缓存时间（秒）\n  event_cache_ttl: 300\n",
+      "read": true,
+      "full_read": true
+    },
+    {
+      "path": "src/scanner/scan_rules.yaml",
+      "lines": 158,
+      "bytes": 5070,
+      "sha256_16": "42fd4e8937b57c6e",
+      "text": "﻿# ============================================================\n# 暮云思辨投资助手 - 全市场扫描规则 (v0.8.4)\n# ============================================================\n#\n# 设计理念：\n#   初筛只看当日快照数据（涨跌幅/量比/换手率/振幅/成交额等）\n#   趋势判断由深度分析的 Weinstein 阶段(S2/S4)完成\n#   不做追涨 — 删除放量突破/强势动量/超跌反弹\n#\n# 数据源说明：\n#   主数据源: 新浪 (无 量比/60日涨跌幅)\n#   备用: eFinance (有 量比，无 60日涨跌幅)\n#   缺失字段的过滤器会被静默跳过(scanner_filter.py L118)\n#\n# 可用字段: change_pct, turnover_rate, volume_ratio, amplitude,\n#           price, volume, amount, pe_ratio, pb_ratio, total_mv,\n#           circ_mv, code, name\n# ============================================================\n\nglobal_exclude:\n  - field: \"volume\"\n    op: \"lte\"\n    value: 0\n  - field: \"code\"\n    op: \"starts_with\"\n    value: \"8\"\n  - field: \"code\"\n    op: \"starts_with\"\n    value: \"920\"\n  - field: \"code\"\n    op: \"starts_with\"\n    value: \"4\"   # v0.8.7.5 审计修复 A26：430xxx 北交所老代码段，此前漏网\n  - field: \"name\"\n    op: \"contains\"\n    value: \"退\"\n\nrules:\n  # ===== 健康回调（推荐，默认规则） =====\n  healthy_pullback:\n    name: \"健康回调\"\n    description: \"今日缩量小幅回调(-3%~-0.1)、振幅不大、流动性正常 → 深度分析确认趋势阶段。排除0(平收股非回调，主力控盘做盘，易误选)\"\n    filters:\n      - field: \"change_pct\"\n        op: \"between\"\n        value: [-3.0, -0.1]\n      - field: \"volume_ratio\"\n        op: \"lt\"\n        value: 1.0\n      - field: \"turnover_rate\"\n        op: \"between\"\n        value: [1.0, 10.0]\n      - field: \"amplitude\"\n        op: \"lt\"\n        value: 6.0\n      - field: \"amount\"\n        op: \"gt\"\n        value: 100000000\n    max_candidates: 30\n    sort_by: \"change_60d\"\n    sort_desc: true\n\n  # ===== 温和上涨（趋势蓄势） =====\n  steady_advance:\n    name: \"温和上涨\"\n    description: \"今日温和放量上涨(0.1%~5%)、不追涨停、流动性好 → 深度分析确认是S2延续还是S3顶部。排除0(平收股非上涨)\"\n    filters:\n      - field: \"change_pct\"\n        op: \"between\"\n        value: [0.1, 5.0]\n      - field: \"volume_ratio\"\n        op: \"between\"\n        value: [1.1, 3.0]\n      - field: \"turnover_rate\"\n        op: \"between\"\n        value: [1.0, 12.0]\n      - field: \"amplitude\"\n        op: \"lt\"\n        value: 7.0\n      - field: \"amount\"\n        op: \"gt\"\n        value: 100000000\n    max_candidates: 20\n    sort_by: \"volume_ratio\"\n    sort_desc: true\n\n  # ===== 缩量回调 =====\n  shrink_pullback:\n    name: \"缩量回调\"\n    description: \"缩量下跌(量比<0.8)、可能企稳 → 需深度分析确认是否在S2上升趋势中。排除0(平收股非回调)\"\n    filters:\n      - field: \"change_pct\"\n        op: \"between\"\n        value: [-5.0, -0.1]\n      - field: \"turnover_rate\"\n        op: \"between\"\n        value: [0.5, 5.0]\n      - field: \"volume_ratio\"\n        op: \"lt\"\n        value: 0.8\n      - field: \"amplitude\"\n        op: \"lt\"\n        value: 5.0\n      - field: \"amount\"\n        op: \"gt\"\n        value: 50000000\n    max_candidates: 20\n    sort_by: \"change_pct\"\n    sort_desc: false\n\n  # ===== 低估值筛选 =====\n  value_pick:\n    name: \"低估值筛选\"\n    description: \"市盈率<20且市净率<2的低估值股 → 适合价值投资者，需自行判断基本面\"\n    filters:\n      - field: \"pe_ratio\"\n        op: \"between\"\n        value: [1, 20]\n      - field: \"pb_ratio\"\n        op: \"between\"\n        value: [0.1, 2.0]\n      - field: \"price\"\n        op: \"gt\"\n        value: 3.0\n      - field: \"turnover_rate\"\n        op: \"gt\"\n        value: 0.5\n      - field: \"amount\"\n        op: \"gt\"\n        value: 50000000\n    max_candidates: 30\n    sort_by: \"pe_ratio\"\n    sort_desc: false\n\n  theme_members:\n    name: \"主题成分股（宽口径）\"\n    description: \"笨总 bz scan 全市场通道用：只剔除低流动性/低价/退市，主题归属交给 market_query 行业匹配，不做技术形态过滤（避免漏掉高成长高PE标的）\"\n    filters:\n      - field: \"price\"\n        op: \"gt\"\n        value: 2.0\n      - field: \"amount\"\n        op: \"gt\"\n        value: 20000000\n    max_candidates: 80\n    sort_by: \"amount\"\n    sort_desc: true\n\n  # ===== 超跌错杀观察（oversold_confirm skill 深度确认）=====\n  oversold_watch:\n    name: \"超跌错杀观察\"\n    description: \"当日大跌(<=-5%)+流动性好 -> 深度分析走 oversold_confirm skill 多维度AND确认到底(相对大盘超额跌幅+企稳信号+基本面+位置)\"\n    filters:\n      - { field: \"change_pct\", op: \"lte\", value: -5.0 }\n      - { field: \"amount\", op: \"gt\", value: 50000000 }\n      - { field: \"price\", op: \"gt\", value: 2.0 }\n    max_candidates: 20\n    sort_by: \"change_pct\"\n    sort_desc: false\n",
+      "read": true,
+      "full_read": true
+    }
+  ],
+  "knowledge": [
+    {
+      "name": "index",
+      "is_dir": true,
+      "size": null
+    },
+    {
+      "name": "index.bak_20260905",
+      "is_dir": true,
+      "size": null
+    },
+    {
+      "name": "index/config.json",
+      "is_dir": false,
+      "size": 31
+    },
+    {
+      "name": "index/docs.json",
+      "is_dir": false,
+      "size": 1504907
+    },
+    {
+      "name": "index/embedder_metadata.json",
+      "is_dir": false,
+      "size": 68
+    },
+    {
+      "name": "index/fingerprint.json",
+      "is_dir": false,
+      "size": 22783
+    },
+    {
+      "name": "index/index.faiss",
+      "is_dir": false,
+      "size": 1714221
+    }
+  ],
+  "intra_imports": {
+    "src/data/account_service.py": [
+      "src.data.account_snapshot",
+      "src.data.horizon_plans"
+    ],
+    "src/data/account_valuation.py": [
+      "src.data.akshare_client"
+    ],
+    "src/data/akshare_client.py": [
+      "src.data",
+      "src.data.models",
+      "src.data.net_guard",
+      "src.data.timeout_call"
+    ],
+    "src/data/baostock_session.py": [
+      "src.data.timeout_call"
+    ],
+    "src/data/board_members_alt.py": [
+      "src.data"
+    ],
+    "src/data/bs_shim.py": [
+      "src.data"
+    ],
+    "src/data/calendar_client.py": [
+      "src.data",
+      "src.data.akshare_client"
+    ],
+    "src/data/data_feeder.py": [
+      "src.data",
+      "src.data.akshare_client",
+      "src.data.models"
+    ],
+    "src/data/financial_data.py": [
+      "src.data",
+      "src.data.akshare_client",
+      "src.data.research_snapshot"
+    ],
+    "src/data/net_guard.py": [
+      "src.data.net_guard"
+    ],
+    "src/data/news_client.py": [
+      "src.data.source_check"
+    ],
+    "src/data/portfolio.py": [
+      "src.data.account_service",
+      "src.data.account_snapshot",
+      "src.data.account_valuation",
+      "src.data.akshare_client",
+      "src.data.models",
+      "src.data.proposals"
+    ],
+    "src/data/research_snapshot.py": [
+      "src.data.akshare_client"
+    ],
+    "src/data/robust_fetch.py": [
+      "src.data.timeout_call"
+    ],
+    "src/data/source_check.py": [
+      "src.data",
+      "src.data.akshare_client",
+      "src.data.calendar_client",
+      "src.data.timeout_call",
+      "src.scanner.market_cache"
+    ],
+    "src/scanner/__init__.py": [
+      "src.scanner.market_cache",
+      "src.scanner.scanner_engine",
+      "src.scanner.scanner_filter"
+    ],
+    "src/scanner/market_cache.py": [
+      "src.data.robust_fetch",
+      "src.data.timeout_call"
+    ],
+    "src/scanner/scanner_engine.py": [
+      "src.data",
+      "src.data.akshare_client",
+      "src.data.board_members_alt",
+      "src.data.models",
+      "src.data.portfolio",
+      "src.rag.service",
+      "src.scanner.market_cache",
+      "src.scanner.scanner_filter"
+    ],
+    "src/rag/__init__.py": [
+      "src.rag.models",
+      "src.rag.service"
+    ],
+    "src/rag/context.py": [
+      "src.rag.models"
+    ],
+    "src/rag/embedding.py": [
+      "src.rag.models",
+      "src.rag.userdict"
+    ],
+    "src/rag/ingestion.py": [
+      "src.rag.models"
+    ],
+    "src/rag/reranker.py": [
+      "src.rag.models"
+    ],
+    "src/rag/retrieval.py": [
+      "src.rag.embedding",
+      "src.rag.models",
+      "src.rag.reranker",
+      "src.rag.store",
+      "src.rag.userdict"
+    ],
+    "src/rag/service.py": [
+      "src.rag.context",
+      "src.rag.embedding",
+      "src.rag.ingestion",
+      "src.rag.models",
+      "src.rag.reranker",
+      "src.rag.retrieval",
+      "src.rag.store"
+    ],
+    "src/rag/store.py": [
+      "src.rag.models"
+    ],
+    "src/rag/userdict.py": [
+      "src.rag.userdict"
+    ]
+  },
+  "edge_buckets": {
+    "src/data/account_service.py": {
+      "external_notable": [
+        "dataclasses",
+        "datetime",
+        "hashlib",
+        "json",
+        "logging",
+        "math",
+        "os",
+        "pathlib",
+        "pydantic",
+        "threading",
+        "typing"
+      ],
+      "data": [
+        "src.data.account_snapshot",
+        "src.data.horizon_plans"
+      ],
+      "external_other": [
+        "fcntl",
+        "msvcrt"
+      ]
+    },
+    "src/data/account_snapshot.py": {
+      "external_notable": [
+        "datetime",
+        "enum",
+        "hashlib",
+        "json",
+        "logging",
+        "math",
+        "pathlib",
+        "pydantic",
+        "typing"
+      ]
+    },
+    "src/data/account_valuation.py": {
+      "external_other": [
+        "__future__"
+      ],
+      "external_notable": [
+        "datetime",
+        "logging",
+        "math",
+        "os",
+        "typing"
+      ],
+      "core": [
+        "src.core.source_time"
+      ],
+      "data": [
+        "src.data.akshare_client"
+      ]
+    },
+    "src/data/akshare_client.py": {
+      "external_notable": [
+        "akshare",
+        "baostock",
+        "datetime",
+        "json",
+        "logging",
+        "os",
+        "pandas",
+        "pathlib",
+        "random",
+        "requests",
+        "time",
+        "typing"
+      ],
+      "data": [
+        "src.data",
+        "src.data.models",
+        "src.data.net_guard",
+        "src.data.timeout_call"
+      ],
+      "core": [
+        "src.core.benzong.data_provider"
+      ]
+    },
+    "src/data/baostock_session.py": {
+      "external_other": [
+        "__future__"
+      ],
+      "external_notable": [
+        "baostock",
+        "contextlib",
+        "importlib",
+        "logging",
+        "math",
+        "threading",
+        "time",
+        "typing"
+      ],
+      "data": [
+        "src.data.timeout_call"
+      ]
+    },
+    "src/data/board_members_alt.py": {
+      "external_other": [
+        "__future__"
+      ],
+      "external_notable": [
+        "json",
+        "logging",
+        "typing"
+      ],
+      "data": [
+        "src.data"
+      ]
+    },
+    "src/data/bs_shim.py": {
+      "external_other": [
+        "__future__"
+      ],
+      "external_notable": [
+        "akshare",
+        "baostock",
+        "datetime",
+        "functools",
+        "logging",
+        "os",
+        "pandas",
+        "requests",
+        "threading",
+        "time"
+      ],
+      "data": [
+        "src.data"
+      ]
+    },
+    "src/data/calendar_client.py": {
+      "external_notable": [
+        "akshare",
+        "baostock",
+        "datetime",
+        "logging",
+        "pandas",
+        "time",
+        "typing"
+      ],
+      "core": [
+        "src.core.benzong.data_provider"
+      ],
+      "data": [
+        "src.data",
+        "src.data.akshare_client"
+      ]
+    },
+    "src/data/data_feeder.py": {
+      "external_notable": [
+        "baostock",
+        "datetime",
+        "logging",
+        "numpy",
+        "os",
+        "pandas",
+        "typing"
+      ],
+      "data": [
+        "src.data",
+        "src.data.akshare_client",
+        "src.data.models"
+      ]
+    },
+    "src/data/financial_data.py": {
+      "external_notable": [
+        "baostock",
+        "datetime",
+        "hashlib",
+        "logging",
+        "pydantic",
+        "re",
+        "typing"
+      ],
+      "external_other": [
+        "calendar"
+      ],
+      "data": [
+        "src.data",
+        "src.data.akshare_client",
+        "src.data.research_snapshot"
+      ]
+    },
+    "src/data/horizon_plans.py": {
+      "external_notable": [
+        "datetime",
+        "hashlib",
+        "json",
+        "logging",
+        "os",
+        "pathlib",
+        "pydantic",
+        "typing"
+      ],
+      "core": [
+        "src.core.decision_policy"
+      ]
+    },
+    "src/data/industry_data.py": {
+      "external_notable": [
+        "akshare",
+        "copy",
+        "datetime",
+        "logging",
+        "pandas",
+        "pathlib",
+        "re",
+        "threading",
+        "time",
+        "yaml"
+      ]
+    },
+    "src/data/models.py": {
+      "external_notable": [
+        "enum",
+        "pydantic",
+        "typing"
+      ]
+    },
+    "src/data/net_guard.py": {
+      "external_notable": [
+        "random",
+        "threading",
+        "time",
+        "typing"
+      ],
+      "data": [
+        "src.data.net_guard"
+      ]
+    },
+    "src/data/news_client.py": {
+      "external_notable": [
+        "akshare",
+        "datetime",
+        "json",
+        "logging",
+        "pathlib",
+        "time",
+        "typing"
+      ],
+      "data": [
+        "src.data.source_check"
+      ]
+    },
+    "src/data/portfolio.py": {
+      "external_notable": [
+        "copy",
+        "dataclasses",
+        "datetime",
+        "hashlib",
+        "logging",
+        "math",
+        "os",
+        "pathlib",
+        "shutil",
+        "typing",
+        "uuid",
+        "yaml"
+      ],
+      "core": [
+        "src.core.source_time"
+      ],
+      "data": [
+        "src.data.account_service",
+        "src.data.account_snapshot",
+        "src.data.account_valuation",
+        "src.data.akshare_client",
+        "src.data.models",
+        "src.data.proposals"
+      ]
+    },
+    "src/data/proposals.py": {
+      "external_notable": [
+        "datetime",
+        "enum",
+        "hashlib",
+        "json",
+        "logging",
+        "os",
+        "pathlib",
+        "pydantic",
+        "tempfile",
+        "typing",
+        "uuid"
+      ]
+    },
+    "src/data/research_snapshot.py": {
+      "external_notable": [
+        "datetime",
+        "hashlib",
+        "json",
+        "logging",
+        "pydantic",
+        "typing",
+        "uuid"
+      ],
+      "core": [
+        "src.core.benzong.data_provider",
+        "src.core.decision_contract"
+      ],
+      "data": [
+        "src.data.akshare_client"
+      ]
+    },
+    "src/data/research_store.py": {
+      "external_notable": [
+        "datetime",
+        "hashlib",
+        "json",
+        "logging",
+        "os",
+        "pathlib",
+        "pydantic",
+        "re",
+        "tempfile",
+        "typing",
+        "uuid"
+      ],
+      "core": [
+        "src.core.research"
+      ],
+      "external_other": [
+        "stat"
+      ]
+    },
+    "src/data/robust_fetch.py": {
+      "external_other": [
+        "__future__"
+      ],
+      "external_notable": [
+        "hashlib",
+        "logging",
+        "math",
+        "os",
+        "pathlib",
+        "pickle",
+        "re",
+        "requests",
+        "tempfile",
+        "time",
+        "typing"
+      ],
+      "data": [
+        "src.data.timeout_call"
+      ]
+    },
+    "src/data/source_check.py": {
+      "external_notable": [
+        "akshare",
+        "baostock",
+        "datetime",
+        "logging",
+        "os",
+        "pathlib",
+        "sys",
+        "time",
+        "typing"
+      ],
+      "core": [
+        "src.core.ai_model",
+        "src.core.exit_signals.macro",
+        "src.core.exit_signals.sector",
+        "src.core.fear_index.history"
+      ],
+      "data": [
+        "src.data",
+        "src.data.akshare_client",
+        "src.data.calendar_client",
+        "src.data.timeout_call"
+      ],
+      "external_other": [
+        "certifi",
+        "openai"
+      ],
+      "other_src": [
+        "src.config"
+      ],
+      "scanner": [
+        "src.scanner.market_cache"
+      ]
+    },
+    "src/data/timeout_call.py": {
+      "external_notable": [
+        "queue",
+        "threading",
+        "time"
+      ]
+    },
+    "src/scanner/__init__.py": {
+      "scanner": [
+        "src.scanner.market_cache",
+        "src.scanner.scanner_engine",
+        "src.scanner.scanner_filter"
+      ]
+    },
+    "src/scanner/market_cache.py": {
+      "external_notable": [
+        "akshare",
+        "contextlib",
+        "datetime",
+        "io",
+        "logging",
+        "math",
+        "os",
+        "pandas",
+        "pathlib",
+        "random",
+        "re",
+        "requests",
+        "tempfile",
+        "threading",
+        "time",
+        "typing",
+        "yaml"
+      ],
+      "external_other": [
+        "bs4",
+        "efinance",
+        "numbers",
+        "py_mini_racer"
+      ],
+      "data": [
+        "src.data.robust_fetch",
+        "src.data.timeout_call"
+      ]
+    },
+    "src/scanner/scanner_engine.py": {
+      "external_notable": [
+        "baostock",
+        "datetime",
+        "json",
+        "logging",
+        "math",
+        "os",
+        "pandas",
+        "re",
+        "time",
+        "typing",
+        "yaml"
+      ],
+      "external_other": [
+        "difflib",
+        "openai"
+      ],
+      "scanner": [
+        "src.scanner.market_cache",
+        "src.scanner.scanner_filter"
+      ],
+      "data": [
+        "src.data",
+        "src.data.akshare_client",
+        "src.data.board_members_alt",
+        "src.data.models",
+        "src.data.portfolio"
+      ],
+      "core": [
+        "src.core.ai_model",
+        "src.core.orchestrator",
+        "src.core.ranking_layer",
+        "src.core.runtime"
+      ],
+      "rag": [
+        "src.rag.service"
+      ]
+    },
+    "src/scanner/scanner_filter.py": {
+      "external_notable": [
+        "logging",
+        "pandas",
+        "typing"
+      ]
+    },
+    "src/rag/__init__.py": {
+      "rag": [
+        "src.rag.models",
+        "src.rag.service"
+      ]
+    },
+    "src/rag/context.py": {
+      "external_notable": [
+        "logging",
+        "typing"
+      ],
+      "rag": [
+        "src.rag.models"
+      ]
+    },
+    "src/rag/embedding.py": {
+      "external_notable": [
+        "jieba",
+        "logging",
+        "numpy",
+        "os",
+        "pathlib",
+        "sentence_transformers",
+        "time",
+        "typing"
+      ],
+      "rag": [
+        "src.rag.models",
+        "src.rag.userdict"
+      ],
+      "external_other": [
+        "huggingface_hub",
+        "sklearn",
+        "torch"
+      ]
+    },
+    "src/rag/ingestion.py": {
+      "external_notable": [
+        "collections",
+        "logging",
+        "pathlib",
+        "re",
+        "typing"
+      ],
+      "rag": [
+        "src.rag.models"
+      ]
+    },
+    "src/rag/models.py": {
+      "external_notable": [
+        "enum",
+        "pydantic",
+        "typing"
+      ]
+    },
+    "src/rag/reranker.py": {
+      "external_notable": [
+        "logging",
+        "sentence_transformers",
+        "typing"
+      ],
+      "rag": [
+        "src.rag.models"
+      ]
+    },
+    "src/rag/retrieval.py": {
+      "external_notable": [
+        "collections",
+        "jieba",
+        "logging",
+        "numpy",
+        "typing"
+      ],
+      "rag": [
+        "src.rag.embedding",
+        "src.rag.models",
+        "src.rag.reranker",
+        "src.rag.store",
+        "src.rag.userdict"
+      ]
+    },
+    "src/rag/service.py": {
+      "external_notable": [
+        "json",
+        "logging",
+        "os",
+        "pathlib",
+        "typing"
+      ],
+      "rag": [
+        "src.rag.context",
+        "src.rag.embedding",
+        "src.rag.ingestion",
+        "src.rag.models",
+        "src.rag.reranker",
+        "src.rag.retrieval",
+        "src.rag.store"
+      ],
+      "other_src": [
+        "src.config"
+      ]
+    },
+    "src/rag/store.py": {
+      "external_notable": [
+        "faiss",
+        "json",
+        "logging",
+        "numpy",
+        "os",
+        "pathlib",
+        "typing"
+      ],
+      "rag": [
+        "src.rag.models"
+      ]
+    },
+    "src/rag/userdict.py": {
+      "external_notable": [
+        "jieba",
+        "logging",
+        "pathlib"
+      ],
+      "rag": [
+        "src.rag.userdict"
+      ]
+    }
+  }
+}
