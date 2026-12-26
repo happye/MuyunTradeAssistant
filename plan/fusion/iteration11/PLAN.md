@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 | G5-SOLVER-1 | V1-G5-SOLVER（2） | 验收 unknown→met（+2） | 弱（验收与缺陷修复） | 是 | 无 | 已验收闭合 |
 | 2 | G1-TXN-1 | V1-G1-TRANSACTION-MATRIX（3） | 工程 unknown→met（+3）、验收 unmet→met（+3） | 是：`pos confirm`/today/l/la 成交事实一致 | 是 | 已满足 | 已验收闭合 |
-| 3 | G2-READ-1 | V1-G2-RESEARCH-READ（2） | 工程/验收 unknown→met（+2/+2） | 是：l/la 共用研究视图 | 是 | 已满足 | 待写合同 |
+| 3 | G2-READ-1 | V1-G2-RESEARCH-READ（2） | 工程/验收 unknown→met（+2/+2） | 是：l/la 共用研究视图 | 是 | 已满足 | 已验收闭合 |
 | 4 | G5-CASHNAV-1 | V1-G5-CASH-NAV（3） | 工程 unknown→met（+3）、验收 unmet→met（+3） | 是：现金/NAV/价格时点缺失时条件化显示 | 是 | G1-TXN-1 | 待写合同 |
 | 5 | G5-SNAPSHOT-1 | V1-G5-SNAPSHOT（3） | +3/+3（可能分两期） | 是：多候选不逐股满额 | 是 | G5-SOLVER-1 | 待写合同 |
 | 6 | G2-PACKET-1 | V1-G2-PACKET（3） | 首期不动（消费者矩阵+黄金场景），二期 +3/+3 | 是：today/l/la/chat 同一终态包 | 是（Web 需 preview 验证） | G2-READ-1 | 待写合同 |
@@ -92,3 +92,5 @@
 - G5-SOLVER-1 库层与账本有限合同验收通过，19个新增测试12红→绿、114相关/5337全量通过。[回执](G5_SOLVER_ACCEPTANCE.json)。验收40/111→42/111，19/47闭合；下一 G1-TXN-1。
 
 - G1-TXN-1 真实清仓簿记失败恢复、错经济参数拒绝、公开入口读取一致。36最终定向及5348全量通过；[回执](G1_TXN_ACCEPTANCE.json)。20/47、工程50/98、验收45/111。下一 G2-READ-1。
+
+- G2-READ-1 真实只读计划查询与M2接受版本一致，6红→绿、225相关/5355全量通过。[回执](G2_READ_ACCEPTANCE.json)。21/47；下一 G5-CASHNAV-1。

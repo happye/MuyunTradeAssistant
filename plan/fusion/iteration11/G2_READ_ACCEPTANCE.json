@@ -1,0 +1,43 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_G2_RESEARCH_READ_SUPPORTED_SCOPE",
+  "task_ids": [
+    "V1-G2-RESEARCH-READ"
+  ],
+  "base_commit": "175c5e0f1dafafbbb62db0e8c573796838c43917",
+  "contract_commit": null,
+  "contract_reference": "第十一轮G2-READ-1；用户批准原任务板",
+  "delivery_commit": "b17d0edf636ca6f042e25320c2ad8c0957d3b9f7",
+  "roles": {
+    "implementation": "原生 GPT-6.2 Sol Ultra与主控",
+    "independent_review": "原生助手复核源码/原生REPL与既有M2兼容",
+    "model_metadata_verified": false
+  },
+  "accepted_scope": [
+    "plan2 列表复用M2严格槽位与精确接受引用，查询不读写评估/不跑研究",
+    "损坏根不显示为空；坏槽/候选可见，合法另一周期保留",
+    "主槽未核定时候选不声称接受态继续有效",
+    "真实支持命令提示，不新增plan2 diff",
+    "复用已有M2 l/la只读查询和R3候选不覆盖已接受计划证据；写侧重立/接受/删除不改"
+  ],
+  "validation": {
+    "runner": "项目守卫runner",
+    "red_on_base": "7个新增REPL用例，6个业务失败、1正常通过",
+    "green_related": "225 passed、exit0，229网络尝试守卫阻断、subprocess0/real_state0，保护哈希/文件集合不变",
+    "full_final_tree": "5355 passed、14 skipped、exit0；705网络、12子进程尝试守卫阻断，real_state0，保护哈希/集合保持；集成主线仅增加此前验收文档",
+    "repl_smoke": "plan2实际读临时文件及l/la既有真实REPL；接受引用篡改、坏JSON、不可读目录、空槽、另一合法长期计划、孤立候选和可执行提示全部验证",
+    "independent_review": "核定M2现有判定复用、候选隔离、用户可见行为和归档",
+    "not_verified": "完整跨端研究包、Chat/Web/TUI研究展示一致（G2-PACKET），真实AI/行情不属于本卡"
+  },
+  "known_followups": [
+    "V1-G2-PACKET 跨入口统一终态包"
+  ],
+  "progress": {
+    "engineering": "50/98→52/98",
+    "acceptance": "45/111→47/111",
+    "contract_index": "45.8%→47.7%（lower）",
+    "closed": "20/47→21/47"
+  },
+  "remaining": "G2-READ-1支持范围闭合；保留G2-PACKET独立验收。"
+}
