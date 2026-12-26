@@ -41,7 +41,7 @@ pytest tests/core/test_scan_review.py::test_parse_and_history_roundtrip -q
 |------|------|
 | 全数据源连通性体检（`test_all_api.py`） | `MUYUN_RUN_EXTERNAL=1 pytest tests/data_sources/test_all_api.py -q` |
 | 数据源体检结构用例（`test_source_check.py`） | `pytest tests/data_sources/test_source_check.py -m external -q` |
-| AI E2E（真实 AI，花钱） | `MUYUN_E2E_AI=1 pytest tests/core/test_tech_context_e2e.py -q` 或直接 `uv run python tests/core/test_tech_context_e2e.py` |
+| AI E2E（真实 AI，花钱） | `MUYUN_E2E_AI=1 pytest tests/core/test_tech_context_e2e.py -q` 或 `MUYUN_E2E_AI=1 uv run python tests/core/test_tech_context_e2e.py`（纯技术面摘要默认参与离线测试） |
 
 > `test_all_api.py` 的门是**收集期排除**而非 marker：它 import 期就清代理环境变量、
 > reconfigure stdout、写证书文件，`-m` 事后过滤挡不住 import 副作用。

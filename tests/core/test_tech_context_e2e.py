@@ -1,31 +1,26 @@
 """Phase B 端到端测试：技术面背景感知AI分析
 
-验证：同一新闻在上升/下跌趋势中给出不同的情绪判断，
-证明 TechContextBuilder → AIModifier 链路完整有效。
+验证：纯技术面摘要正确区分上升/下跌环境；显式授权时，
+使用同一组新闻测试 TechContextBuilder → AIModifier 真实模型链路。
+情绪和置信度的差异仅作观察，不规定模型必须给出不同情绪。
 
 Usage:
-    uv run python tests/test_tech_context_e2e.py
-    uv run python tests/test_tech_context_e2e.py --debug
+    python tests/core/test_tech_context_e2e.py --skip-ai
+    MUYUN_E2E_AI=1 python tests/core/test_tech_context_e2e.py --debug
+    MUYUN_E2E_AI=1 python -m pytest tests/core/test_tech_context_e2e.py -q
+
+真实模型调用可能产生费用；默认不调用。新闻和行情是测试样本。
 """
 
 import sys
 import os
 import argparse
+from unittest.mock import patch
 
 # 确保项目根目录在 path 中
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import pytest
-
-# 脚本式E2E（需真实AI调用+argparse参数），pytest收集时默认跳过；
-# 直跑: PYTHONUTF8=1 uv run python tests/core/test_tech_context_e2e.py
-pytestmark = [
-    pytest.mark.ai,  # 真实 AI 调用（花钱），pytest.ini 注册的标记
-    pytest.mark.skipif(
-        os.environ.get("MUYUN_E2E_AI") != "1",
-        reason="脚本式E2E需真实AI+argparse参数，用 uv run python 直跑（设MUYUN_E2E_AI=1强制pytest跑）",
-    ),
-]
 
 from src.data.models import StockData, AIModifierResult
 from src.core.tech_context import TechContextBuilder
@@ -178,42 +173,40 @@ def test_tech_context_builder():
     assert bear_ctx["index_context"]["index_trend"] == "BEARISH"
 
     print("\n✅ 测试1通过: TechContextBuilder 正确区分牛熊技术环境")
-    return bull_ctx, bear_ctx
 
 
-def test_ai_modifier_with_context(args):
-    """测试 AI Modifier 在不同技术环境下产生不同分析结果"""
+@pytest.mark.ai
+def test_ai_modifier_with_context():
+    """显式授权时，用真实模型验证技术面感知链路。"""
+    _run_ai_modifier_with_context()
+
+
+def _run_ai_modifier_with_context(debug=False):
+    # pytest 与命令行脚本共用授权门，避免脚本默认消费付费额度。
+    if os.environ.get("MUYUN_E2E_AI") != "1":
+        pytest.skip("真实AI调用需显式设置 MUYUN_E2E_AI=1")
+
     print("\n" + "=" * 60)
     print("测试2: AI Modifier 技术面感知分析")
     print("=" * 60)
 
-    # 同一组新闻（中性偏利好——降准预期）
-    news_text = """
-    1. 【央行】央行表示将适时降准，保持流动性合理充裕
-    2. 【白酒行业】贵州茅台公告：i茅台平台一季度销售额同比增长35%
-    3. 【机构观点】中信证券：白酒板块估值处于历史中位，具备配置价值
-    4. 【宏观】3月CPI同比上涨0.7%，PPI同比下降2.5%，通缩压力仍存
-    """
-
-    import yaml
-    from pathlib import Path
-
-    # 加载配置
-    config_path = Path(__file__).parent.parent / "configs" / "settings.yaml"
-    with open(config_path, "r", encoding="utf-8") as f:
-        settings = yaml.safe_load(f)
-
-    ai_config = settings.get("ai", {})
-    if args.debug:
-        ai_config["debug"] = True
-
+    from src.config import load_config
     from src.core.ai_modifier import AIModifier
 
-    modifier = AIModifier(ai_config)
+    # 复用项目原生加载器：仓库根路径、本地私有配置深合并、环境变量凭据兜底。
+    ai_config = load_config().get("ai", {})
+    if not ai_config.get("enabled", True):
+        pytest.skip("AI Modifier 已在配置中关闭")
+    provider = ai_config.get("provider", "deepseek")
+    if not (ai_config.get(provider, {}).get("api_key")
+            or os.environ.get(f"{provider.upper()}_API_KEY")):
+        pytest.skip("未配置所选 AI Provider 的 API Key")
+    if debug:
+        ai_config["debug"] = True
 
-    if not modifier.enabled:
-        print("⚠️  AI Modifier 未启用（可能缺少API Key），跳过AI分析测试")
-        return None, None
+    modifier = AIModifier(ai_config)
+    assert modifier.enabled and modifier._client is not None, "AI 已配置但客户端初始化失败"
+    assert modifier.tech_context_enabled, "AI Modifier 必须启用技术面上下文才能验收"
 
     bullish_stock = build_bullish_stock()
     bearish_stock = build_bearish_stock()
@@ -224,10 +217,8 @@ def test_ai_modifier_with_context(args):
     print(f"   新闻: 降准预期 + 茅台i茅台增长35% + 通胀数据")
     print(f"   Provider: {modifier.provider}, Model: {modifier._model}")
 
-    # 通过 monkey-patch NewsClient.gather_news_for_analysis 注入测试新闻
+    # 只替换新闻采集叶节点；模型调用、提示词、解析及调节均走实际代码。
     from src.data.news_client import NewsClient
-    original_gather = NewsClient.gather_news_for_analysis
-
     from datetime import datetime
 
     def mock_gather(stock_code, max_news=10):
@@ -244,9 +235,7 @@ def test_ai_modifier_with_context(args):
             "gathered_at": datetime.now().isoformat(),
         }
 
-    NewsClient.gather_news_for_analysis = mock_gather
-
-    try:
+    with patch.object(NewsClient, "gather_news_for_analysis", new=staticmethod(mock_gather)):
         # 分析多头环境
         print("\n🔵 多头环境下分析中...")
         bull_result = modifier.analyze(bullish_stock)
@@ -254,10 +243,6 @@ def test_ai_modifier_with_context(args):
         # 分析空头环境
         print("\n🔴 空头环境下分析中...")
         bear_result = modifier.analyze(bearish_stock)
-
-    finally:
-        # 恢复原方法
-        NewsClient.gather_news_for_analysis = original_gather
 
     # 输出对比
     print("\n" + "=" * 60)
@@ -277,72 +262,17 @@ def test_ai_modifier_with_context(args):
     print(f"\n多头 summary: {bull_result.summary}")
     print(f"空头 summary: {bear_result.summary}")
 
-    # 关键断言
-    print("\n--- 验证结果 ---")
+    # 两种环境都必须真正处理给定新闻、返回有效的技术面感知结果。
+    # 不用 adjusted/情绪方向作成败条件：中性、低置信度等是合法模型结果。
+    for result in (bull_result, bear_result):
+        assert isinstance(result, AIModifierResult)
+        assert result.source_count == 4, "未完成测试新闻的AI分析或已退回禁用结果"
+        assert result.summary.strip(), "AI摘要缺失"
+        assert result.tech_context_awareness, "AI响应未体现技术面感知"
+        assert result.tech_context_used, "AI未明确记录使用的技术面要素"
 
-    checks = []
-
-    # 检查1: 技术面感知标志
-    if bull_result.tech_context_awareness:
-        checks.append(("✅", "多头环境: tech_context_awareness=True"))
-    else:
-        checks.append(("⚠️", "多头环境: tech_context_awareness=False (AI未感知技术面)"))
-
-    if bear_result.tech_context_awareness:
-        checks.append(("✅", "空头环境: tech_context_awareness=True"))
-    else:
-        checks.append(("⚠️", "空头环境: tech_context_awareness=False (AI未感知技术面)"))
-
-    # 检查2: 使用了技术面要素
-    if bull_result.tech_context_used:
-        checks.append(("✅", f"多头使用了: {bull_result.tech_context_used}"))
-    else:
-        checks.append(("⚠️", "多头未使用任何技术面要素"))
-
-    if bear_result.tech_context_used:
-        checks.append(("✅", f"空头使用了: {bear_result.tech_context_used}"))
-    else:
-        checks.append(("⚠️", "空头未使用任何技术面要素"))
-
-    # 检查3: 不同情绪（关键验收标准）
-    if bull_result.sentiment != bear_result.sentiment:
-        checks.append(("✅", f"情绪不同: 多头={bull_result.sentiment} vs 空头={bear_result.sentiment}"))
-    elif bull_result.confidence != bear_result.confidence:
-        checks.append(("✅", f"情绪相同但confidence不同: {bull_result.confidence:.2f} vs {bear_result.confidence:.2f}"))
-    else:
-        checks.append(("⚠️", "⚠️ 情绪和confidence完全相同，AI可能未考虑技术面"))
-
-    # 检查4: 多头应更乐观
-    sentiment_score = {"bullish": 1, "neutral": 0, "bearish": -1}
-    bull_s = sentiment_score.get(bull_result.sentiment, 0)
-    bear_s = sentiment_score.get(bear_result.sentiment, 0)
-    if bull_s >= bear_s:
-        checks.append(("✅", f"多头情绪({bull_result.sentiment})不弱于空头({bear_result.sentiment})"))
-    else:
-        checks.append(("❌", f"多头情绪({bull_result.sentiment})弱于空头({bear_result.sentiment})，不符合预期"))
-
-    # 检查5: summary 中是否提到技术面
-    tech_keywords = ["趋势", "均线", "技术面", "多头", "空头", "缩量", "放量", "金叉", "死叉", "RSI", "MACD"]
-    bull_mentions = [kw for kw in tech_keywords if kw in bull_result.summary]
-    bear_mentions = [kw for kw in tech_keywords if kw in bear_result.summary]
-    if bull_mentions:
-        checks.append(("✅", f"多头summary提及技术面: {bull_mentions}"))
-    else:
-        checks.append(("⚠️", "多头summary未提及技术面关键词"))
-    if bear_mentions:
-        checks.append(("✅", f"空头summary提及技术面: {bear_mentions}"))
-    else:
-        checks.append(("⚠️", "空头summary未提及技术面关键词"))
-
-    for status, msg in checks:
-        print(f"  {status} {msg}")
-
-    passed = sum(1 for s, _ in checks if s == "✅")
-    warnings = sum(1 for s, _ in checks if s == "⚠️")
-    failed = sum(1 for s, _ in checks if s == "❌")
-    print(f"\n  通过: {passed}, 警告: {warnings}, 失败: {failed}")
-
-    return bull_result, bear_result
+    print("✅ 两种环境均返回技术面感知分析")
+    print(f"情绪对比（观察项）: 多头={bull_result.sentiment}, 空头={bear_result.sentiment}")
 
 
 def main():
@@ -352,16 +282,19 @@ def main():
     args = parser.parse_args()
 
     print("🧪 Phase B 端到端测试: 技术面背景感知AI分析")
-    print(f"   技术面摘要 → AI Modifier Prompt 注入 → 差异化情绪输出\n")
+    print("   技术面摘要 → AI Modifier Prompt 注入 → 技术面感知输出\n")
 
     # 测试1: 纯本地测试
-    bull_ctx, bear_ctx = test_tech_context_builder()
+    test_tech_context_builder()
 
     # 测试2: AI API调用测试（可选）
     if args.skip_ai:
         print("\n⏭️  跳过AI API测试")
     else:
-        test_ai_modifier_with_context(args)
+        try:
+            _run_ai_modifier_with_context(debug=args.debug)
+        except pytest.skip.Exception as exc:
+            print(f"\n⏭️  跳过AI API测试: {exc}")
 
     print("\n" + "=" * 60)
     print("🏁 Phase B 端到端测试完成")
