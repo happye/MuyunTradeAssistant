@@ -2,7 +2,7 @@ import sys;sys.stdout.reconfigure(encoding="utf-8")
 """RAG检索质量评估器（v0.8.3 Phase E）
 
 评估指标：Recall@K, MRR, NDCG
-方法：对30条测试查询执行检索，对Top-5结果人工标注相关性，计算标准IR指标。
+方法：对测试查询执行检索，按已标注相关性集合计算IR指标；不把Top-5自动标注池视为全库金标。
 """
 
 import json
@@ -49,17 +49,17 @@ def dcg_at_k(scores, k):
     return sum(s / math.log2(i + 2) for i, s in enumerate(scores))
 
 
-def ndcg_at_k(scores, k):
-    """NDCG@K"""
-    ideal = sorted(scores, reverse=True)[:k]
+def ndcg_at_k(scores, k, *, all_relevance=None):
+    """NDCG@K：评估时理想排序使用全部已标注文档。"""
+    ideal = sorted(scores if all_relevance is None else all_relevance, reverse=True)[:k]
     dcg_val = dcg_at_k(scores, k)
     idcg_val = dcg_at_k(ideal, k)
     return dcg_val / idcg_val if idcg_val > 0 else 0.0
 
 
-def recall_at_k(scores, k):
-    """Recall@K = 相关文档命中数 / 总相关文档数"""
-    relevant_total = sum(1 for s in scores if s >= 1)
+def recall_at_k(scores, k, *, all_relevance=None):
+    """Recall@K = 相关文档命中数 / 总相关文档数（全标注池）。"""
+    relevant_total = sum(1 for s in (scores if all_relevance is None else all_relevance) if s >= 1)
     if relevant_total == 0:
         return 0.0
     relevant_at_k = sum(1 for s in scores[:k] if s >= 1)
@@ -140,7 +140,10 @@ def check_label_coverage(rag_service, labels):
 
 
 def evaluate(rag_service, queries, labels, top_k=5):
-    """运行评估，计算所有指标"""
+    """按已有标注池计算指标，不推断未标注文档的真实相关性。
+
+    没有已知相关文档时指标不可判定（None），不能用零分代替。
+    """
     results = []
     
     for q in queries:
@@ -150,26 +153,37 @@ def evaluate(rag_service, queries, labels, top_k=5):
         # 构建相关性分数列表（按检索排序）
         scores = []
         doc_ids = []
-        for doc, score in zip(result.documents, result.scores):
+        seen = set()
+        for doc in result.documents[:top_k]:
             doc_ids.append(doc.id)
-            scores.append(q_labels.get(doc.id, 0))
-        
-        r_k = recall_at_k(scores, top_k)
-        m = mrr(scores)
-        n = ndcg_at_k([s/2.0 for s in scores], top_k)  # normalize to 0-1
-        
+            # 相同文档的重复结果占据排名，但不能重复贡献相关性。
+            scores.append(q_labels.get(doc.id, 0) if doc.id not in seen else 0)
+            seen.add(doc.id)
+
+        judged_relevance = list(q_labels.values())
+        known_relevant = sum(1 for s in judged_relevance if s >= 1)
+        if known_relevant:
+            r_k = recall_at_k(scores, top_k, all_relevance=judged_relevance)
+            m = mrr(scores)
+            n = ndcg_at_k(scores, top_k, all_relevance=judged_relevance)
+        else:
+            r_k = m = n = None
+
         results.append({
             "query_id": q["id"],
             "query": q["query"],
             "category": q["category"],
-            "recall@5": round(r_k, 3),
-            "mrr": round(m, 3),
-            "ndcg@5": round(n, 3),
-            "top_docs": doc_ids[:top_k],
+            "recall@5": round(r_k, 3) if r_k is not None else None,
+            "mrr": round(m, 3) if m is not None else None,
+            "ndcg@5": round(n, 3) if n is not None else None,
+            "top_docs": doc_ids,
             "top_scores": [round(s, 3) for s in result.scores[:top_k]],
             "num_relevant": sum(1 for s in scores if s >= 1),
+            "num_labeled_relevant": known_relevant,
+            "num_labeled_docs": len(q_labels),
+            "num_judged_top_k": len(seen.intersection(q_labels)),
+            "metric_scope": "labeled_pool_only",
         })
-    
     return results
 
 
@@ -196,19 +210,29 @@ def series_breakdown(results, top_k=5):
 def print_report(results):
     """打印评估报告"""
     n = len(results)
-    avg_recall = sum(r["recall@5"] for r in results) / n
-    avg_mrr = sum(r["mrr"] for r in results) / n
-    avg_ndcg = sum(r["ndcg@5"] for r in results) / n
+    def mean_metric(items, key):
+        values = [item[key] for item in items if item[key] is not None]
+        return round(sum(values) / len(values), 3) if values else None
+
+    def fmt_metric(value):
+        return f"{value:>8.3f}" if value is not None else f"{'N/A':>8}"
+
+    avg_recall = mean_metric(results, "recall@5")
+    avg_mrr = mean_metric(results, "mrr")
+    avg_ndcg = mean_metric(results, "ndcg@5")
+    num_evaluable = sum(r["recall@5"] is not None for r in results)
 
     print("=" * 70)
     print("RAG 检索质量评估报告")
     print(f"生成时间: {__import__('datetime').datetime.now().isoformat(timespec='seconds')}"
           f"（索引变更后重跑本评估对比，C4）")
     print("=" * 70)
-    print(f"测试查询数: {n}")
+    print(f"测试查询数: {n}；可计算已标注池指标: {num_evaluable}/{n}")
     print(f"Top-K: 5")
+    print("仅比较已标注池；未标注文档不计命中。自动Top-5同模型标注不是独立全库金标准。")
+    print("没有已知相关文档的查询显示 N/A，不参与指标平均；全库质量未验证。")
     print()
-    print(f"{'指标':<15} {'值':>8} {'目标':>8} {'状态':<10}")
+    print(f"{'指标':<15} {'值':>8} {'参考目标':>8} {'状态':<10}")
     print("-" * 45)
     
     targets = {"Recall@5": 0.7, "MRR": 0.5, "NDCG@5": 0.5}
@@ -219,8 +243,8 @@ def print_report(results):
             val = avg_mrr
         else:
             val = avg_ndcg
-        status = "PASS" if val >= target else "FAIL"
-        print(f"{metric:<15} {val:>8.3f} {target:>8.2f} {status:<10}")
+        status = "仅对照" if val is not None else "未评估"
+        print(f"{metric:<15} {fmt_metric(val)} {target:>8.2f} {status:<10}")
     
     print()
     print("-" * 70)
@@ -228,8 +252,9 @@ def print_report(results):
     print("-" * 70)
     for r in results:
         top1_score = r["top_scores"][0] if r["top_scores"] else 0
-        print(f"{r['query_id']:<6} {r['category']:<8} {r['recall@5']:>8.3f} {r['mrr']:>8.3f} {r['ndcg@5']:>8.3f} {r['num_relevant']:>8} {top1_score:>8.3f}")
-    
+        known = f"{r['num_relevant']}/{r['num_labeled_relevant']}"
+        print(f"{r['query_id']:<6} {r['category']:<8} {fmt_metric(r['recall@5'])} {fmt_metric(r['mrr'])} {fmt_metric(r['ndcg@5'])} {known:>8} {top1_score:>8.3f}")
+
     print()
     
     # 按类别汇总
@@ -239,13 +264,14 @@ def print_report(results):
         cat_results[r["category"]].append(r)
     
     print("按类别汇总:")
-    print(f"{'类别':<10} {'数量':>5} {'Recall@5':>8} {'MRR':>8} {'NDCG@5':>8}")
+    print(f"{'类别':<10} {'可评/总':>5} {'Recall@5':>8} {'MRR':>8} {'NDCG@5':>8}")
     print("-" * 45)
     for cat, items in sorted(cat_results.items()):
-        avg_r = sum(x["recall@5"] for x in items) / len(items)
-        avg_m = sum(x["mrr"] for x in items) / len(items)
-        avg_n = sum(x["ndcg@5"] for x in items) / len(items)
-        print(f"{cat:<10} {len(items):>5} {avg_r:>8.3f} {avg_m:>8.3f} {avg_n:>8.3f}")
+        avg_r = mean_metric(items, "recall@5")
+        avg_m = mean_metric(items, "mrr")
+        avg_n = mean_metric(items, "ndcg@5")
+        cat_count = f"{sum(x['recall@5'] is not None for x in items)}/{len(items)}"
+        print(f"{cat:<10} {cat_count:>5} {fmt_metric(avg_r)} {fmt_metric(avg_m)} {fmt_metric(avg_n)}")
 
     # C4：引用归属分组视图——top-k 命中按知识系列分布（过度集中=覆盖面偏科）
     breakdown = series_breakdown(results, top_k=5)
@@ -255,13 +281,16 @@ def print_report(results):
     for prefix, cnt in breakdown.items():
         bar = "#" * max(1, round(cnt / total_hits * 30))
         print(f"  {prefix:<12} {cnt:>5}  {bar}")
-    print("  （命中过度集中于单一系列时，即使 Recall 达标也应扩评估集或补知识库）")
+    print("  （命中过度集中于单一系列时，应扩评估集或补知识库）")
 
     return {
-        "avg_recall@5": round(avg_recall, 3),
-        "avg_mrr": round(avg_mrr, 3),
-        "avg_ndcg@5": round(avg_ndcg, 3),
+        "avg_recall@5": avg_recall,
+        "avg_mrr": avg_mrr,
+        "avg_ndcg@5": avg_ndcg,
         "num_queries": n,
+        "num_evaluable_queries": num_evaluable,
+        "metric_scope": "labeled_pool_only",
+        "absolute_quality": "UNVERIFIED",
         "targets": targets,
         "results": results,
         "series_breakdown": breakdown,
@@ -297,7 +326,7 @@ def main():
     labels = load_relevance_labels(labels_path)
     
     if not labels:
-        print("生成自动标注（基于检索分数阈值）...")
+        print("生成Top-5自动标注（同模型相似度，仅供标注池对照）...")
         labels = auto_label(rag, queries, top_k=5)
         save_relevance_labels(labels_path, labels)
         print(f"标注已保存到 {labels_path}")

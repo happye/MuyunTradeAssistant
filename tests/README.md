@@ -48,6 +48,12 @@ pytest tests/core/test_scan_review.py::test_parse_and_history_roundtrip -q
 > 设 `MUYUN_RUN_EXTERNAL=1` 后它才被收集（其用例无 external marker，不受 addopts 的
 > `-m "not external"` 影响）。
 
+## RAG 检索指标口径
+
+手工运行 `python tests/rag_eval/evaluator.py`。Recall@5 的分母及 NDCG@5 的理想排序使用每个查询的全部已有相关性标注（包括未被取回的文档）；重复文档只计一次相关命中。没有已知相关文档的查询显示 N/A，不参与平均，报告记录可评估查询数和已标注/已命中覆盖范围。
+
+当前标注源是同一系统自动生成的 Top-5 文档池，不是独立全库金标准。因此这些数字只能用于同一标注池的检索对照，不能作为真实全库召回率或完整 RAG 质量 PASS 证明，旧口径历史数字也不可直接比较。本修正不改变在线检索策略和门槛。
+
 ## 测试用户目录隔离（conftest.py）
 
 - 默认（无条件下生效）：`HOME` / `USERPROFILE` 在**任何 src import 之前**指向
