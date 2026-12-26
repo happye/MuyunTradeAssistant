@@ -1,0 +1,45 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_PARTIAL_PAGE_FAILURE_SCOPE_ONLY",
+  "task_ids": [
+    "V1-G7-BATCH-BUDGET"
+  ],
+  "base_commit": "74d0d8a02ab003df0ba0d8da7ca366b0c7d1b400",
+  "contract_commit": null,
+  "contract_reference": "用户2026-12-26 20:08批准行情与RAG优化方案，N3分页完整性",
+  "delivery_commit": "e95e6e5931f6b489b3d6e67e0c53e8d21fc925e9",
+  "related_commits": {},
+  "roles": {
+    "implementation": "Dot 原生 GPT-6.2 Sol Ultra（独立复现、最小代码和测试）；主控应用",
+    "independent_review": "原生 ScannerEngine.quick_scan 对照与主控守卫回归",
+    "controller": "Dot主控",
+    "model_metadata_verified": false
+  },
+  "accepted_scope": [
+    "新浪 HTTP 非200、请求/JSON异常和错误响应结构拒绝整份不完整快照",
+    "成功空尾页仍可接受，中间空页后有行情拒绝",
+    "保留现有备用源及缓存逻辑，无新增请求"
+  ],
+  "validation": {
+    "runner": "plan/fusion/iteration9/review_test_runner.py",
+    "red_on_base": "新测8失败、1通过",
+    "green_related": "339通过、8跳过，exit0；network/subprocess/real_state守卫尝试0",
+    "full_final_tree": "5263 passed、14 skipped、exit0；network705、subprocess12被守卫阻挡，real_state0，保护哈希与知识文件集合未变",
+    "repl_smoke": "受控传输：5584条正常维持30候选；第17页HTTP503前5504条/30候选误入缓存，后0候选并明确全市场行情数据获取失败（备用源也失败）；非线上覆盖",
+    "independent_review": "项目原生快速扫描按确定性fixture独立前后复验",
+    "not_verified": "真实市场证券全集、重复页/返回尾部覆盖、过期缓存状态；不把测试当真实行情"
+  },
+  "known_followups": [
+    "明确限流/超时停止重复73页（N2）",
+    "过期缓存不得伪装当日快照（N4）",
+    "真实覆盖需独立证券范围"
+  ],
+  "progress": {
+    "engineering": "47/98 unchanged",
+    "acceptance": "40/111 unchanged",
+    "contract_index": "42.0%–68.6% unchanged",
+    "closed": "18/47"
+  },
+  "remaining": "本切片仅拒绝已检测的分页故障，G7-BATCH-BUDGET 未整体验收。"
+}
