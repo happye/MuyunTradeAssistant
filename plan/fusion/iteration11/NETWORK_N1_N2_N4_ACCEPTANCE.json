@@ -1,0 +1,46 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_HISTORY_OPT_IN_AND_SCAN_FAULT_SLICES_ONLY",
+  "task_ids": [
+    "V1-G7-BATCH-BUDGET",
+    "V1-G7-PERF-COST"
+  ],
+  "base_commit": "5b4be560de7bcfca91b7d41e2a1961b9307441d6",
+  "contract_commit": null,
+  "contract_reference": "2026-12-26 用户批准行情 N1–N4",
+  "delivery_commit": "ac47778e53f493e33148bed4431d58923c32b48a",
+  "roles": {
+    "implementation": "三个原生子智能体 GPT-6.2 Sol Ultra 与主控集成",
+    "independent_review": "独立探针、原生入口与守卫回归",
+    "model_metadata_verified": false
+  },
+  "accepted_scope": [
+    "N1 显式 MUYUN_HISTORY_SOURCE=tencent；默认不变、旧回测不接入",
+    "腾讯日线缓存按源/复权/窗口隔离；同轮日周月用同一日表，磁盘不可用也不增请求；日线失败不重复拉周月",
+    "按真实成交量股/手及金额万元原始字段规范化，指数不复权、个股按请求口径；实际末日和资格未知分别显示",
+    "N2 HTTP403/429/503或明确超时停止重复整轮，正常空仍复用旧重试",
+    "N4 拒绝过期行情形成新候选；CLI/Chat/Web报具体原因、不覆盖历史"
+  ],
+  "validation": {
+    "runner": "项目守卫runner及真实原生历史数据入口",
+    "red_on_base": "N2 5红/11绿；N4 6红/2绿；N1 新接口兼容单测与真实端点独立验证",
+    "green_related": "N2 346 passed/8 skipped; N4 24 passed; N1 66 passed incl15 new; all targeted exit0, network/subprocess/real_state guard attempts0",
+    "full_final_tree": "5318 passed, 14 skipped, exit0; network705/subprocess12 blocked; real_state0, protected hashes and knowledge set unchanged",
+    "repl_smoke": "真实 AKShareClient native history：600519 298日/63周/15月记录、基准000300真实 MA250=4547.88；2次外源请求（股票1，指数1）；末日12/25, 严格日历资格UNKNOWN。故障fixture N2 219→73请求，N4过期候选20→0且不写历史。未运行实际全流程AI/持仓分析。",
+    "independent_review": "来源口径依据 AKShare 1.20.97 signed source commit 6772b8db175e81a6f9071624bb85eecf1ad7d4a4；适用层及缓存由独立Agent复核",
+    "not_verified": "N1 完整10股/ETF/北交所/不复权股票和回测PIT/真供应商逐日覆盖未验证；N3完整市场证券全集与真实市场时点资格未通过；API故障可波动"
+  },
+  "known_followups": [
+    "验证实际各板块10只代表股、独立交易日历及源资格后扩大覆盖",
+    "N4仅扫描过期缓存，fear/turnover等其他使用者及跨进程一致性另按真实证据处理",
+    "日常定时运行需更新恢复包；DeepSeek密钥未恢复"
+  ],
+  "progress": {
+    "engineering": "47/98 unchanged",
+    "acceptance": "40/111 unchanged",
+    "contract_index": "42.0%–68.6% unchanged",
+    "closed": "18/47"
+  },
+  "remaining": "批准的可验证工程切片已交付；外部10股覆盖、PIT、真实全市场/数据费用未完成，不增加台账计数。"
+}
