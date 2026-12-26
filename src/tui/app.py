@@ -68,15 +68,15 @@ class MuyunTUI(App):
     def _init_engines(self) -> None:
         """初始化底层引擎（复用 chat/tools.py）。失败不崩，降级提示。"""
         try:
-            from src.chat.tools import _orchestrator, _scanner_engine, init_engines
+            from src.chat import tools as chat_tools
             from src.data.portfolio import PortfolioManager
 
             from src.config import load_config
 
             self._config = load_config()
-            init_engines(self._config)
-            self._scanner = _scanner_engine
-            self._orchestrator = _orchestrator
+            chat_tools.init_engines(self._config)
+            self._scanner = chat_tools._scanner_engine
+            self._orchestrator = chat_tools._orchestrator
             self._portfolio = PortfolioManager()
             self._engines_ready = True
             self.sub_title = "引擎就绪（按 s 开始扫描）"

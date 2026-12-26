@@ -32,14 +32,14 @@ def _init_engines() -> bool:
         if _scanner is not None:
             return True
         try:
-            from src.chat.tools import _orchestrator as orch, _scanner_engine, init_engines
+            from src.chat import tools as chat_tools
             from src.config import load_config
             from src.data.portfolio import PortfolioManager
 
             config = load_config()
-            init_engines(config)
-            _scanner = _scanner_engine
-            _orchestrator = orch
+            chat_tools.init_engines(config)
+            _scanner = chat_tools._scanner_engine
+            _orchestrator = chat_tools._orchestrator
             _portfolio = PortfolioManager()
             return True
         except Exception as e:
