@@ -441,7 +441,7 @@ class RequestAccountFacts:
     同一账户版本；下一命令新建本实例重新读——**禁止全局长寿命缓存**（B2：
     请求内 30 次消费同版本，下一请求才刷新）。"""
 
-    def __init__(self, pm: "PortfolioManager", *, account_snapshot=None, estimate_nav: bool = False):
+    def __init__(self, pm: "PortfolioManager", *, account_snapshot=None, estimate_nav: bool = False, quote_fn=None):
         self._pm = pm
         self._projection_corrupted = bool(getattr(pm, "_corrupted", False))
         self._projections: dict[str, PositionRecord] = {}
@@ -519,7 +519,7 @@ class RequestAccountFacts:
                 if estimate_nav:
                     # Analysis explicitly opts in; pure account queries never fetch quotes.
                     from src.data.account_valuation import priced_snapshot
-                    snap = priced_snapshot(snap)
+                    snap = priced_snapshot(snap, quote_fn=quote_fn) if quote_fn is not None else priced_snapshot(snap)
             else:
                 snap = None
             if snap is not None:
@@ -949,11 +949,11 @@ class PortfolioManager:
         return self.to_strategy_state(stock_code, price=price, price_as_of=price_as_of,
                                       nav=nav, nav_as_of=nav_day)
 
-    def request_account_facts(self, *, account_snapshot=None, estimate_nav: bool = False) -> RequestAccountFacts:
+    def request_account_facts(self, *, account_snapshot=None, estimate_nav: bool = False, quote_fn=None) -> RequestAccountFacts:
         """请求级账户事实装配器（M0）：l/la/chat 每次命令开头调用一次，
         逐股 `context_for` 共享同一账户版本；下一命令重新调用刷新。
         默认纯读取；分析入口可显式 estimate_nav=True 估值一次。显式快照不再取行情。"""
-        return RequestAccountFacts(self, account_snapshot=account_snapshot, estimate_nav=estimate_nav)
+        return RequestAccountFacts(self, account_snapshot=account_snapshot, estimate_nav=estimate_nav, quote_fn=quote_fn)
 
     def to_strategy_state(self, stock_code: str, *, price: Optional[float] = None,
                           price_as_of: Optional[str] = None,

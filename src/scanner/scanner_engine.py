@@ -342,6 +342,7 @@ class ScannerEngine:
         ranking_config: Optional[dict] = None,
         *,
         deadline: float | None = None,
+        portfolio_risk_profile: Optional[dict] = None,
     ) -> list[dict]:
         """对选定的候选股逐只执行深度分析（走Orchestrator七层）
 
@@ -446,6 +447,23 @@ class ScannerEngine:
             logger.info("ScannerEngine: 持仓准备后已到期，全部未开始")
             return results
 
+        holding_quotes = {}
+        if portfolio_risk_profile is not None:
+            from src.data.account_valuation import default_quote_fn, nav_quotes_enabled
+            if nav_quotes_enabled():
+                def quote_once(codes):
+                    quotes = default_quote_fn(codes)
+                    holding_quotes.update(quotes)
+                    return quotes
+                _acct_facts = pm.request_account_facts(estimate_nav=True, quote_fn=quote_once)
+            else:
+                _acct_facts = pm.request_account_facts()
+        else:
+            _acct_facts = pm.request_account_facts()
+        if _expired():
+            _mark_not_started(0)
+            return results
+
         for i, code in enumerate(stock_codes):
             # T05-O：每次真实业务调用前、progress 输出后都核同一绝对截止；
             # 一旦开始本只取数，旧路径允许整股完成，不再插入截止判断。
@@ -498,16 +516,24 @@ class ScannerEngine:
                 strategy_state = None
                 has_position = False
                 entry_price = None
-                pos = positions_by_code.get(code)
+                pos = (_acct_facts.projection_for(code) if portfolio_risk_profile is not None
+                       else positions_by_code.get(code))
                 # N0（R13 X1 同类点）：ctx 装配不以投影存在为前置——账本有仓无投影
                 # 不得按空仓分析；has_position 由 ctx 三态判定
-                _acct_facts = pm.request_account_facts()
+                # 持仓权重和组合NAV使用同一批冻结估值；技术分析仍消费 stock_data。
+                account_price = getattr(stock_data, "price", None)
+                account_price_at = getattr(stock_data, "quote_as_of", None)
+                if portfolio_risk_profile is not None:
+                    from src.data.portfolio import _normalize_stock_code
+                    frozen_quote = next((q for c,q in holding_quotes.items()
+                                         if _normalize_stock_code(c) == _normalize_stock_code(code)), None)
+                    if frozen_quote is not None:
+                        account_price = frozen_quote.get("price")
+                        account_price_at = frozen_quote.get("effective_at")
                 _acct_ctx = _acct_facts.context_for(
-                    code, price=getattr(stock_data, "price", None),
-                    price_as_of=(str(getattr(stock_data, "quote_as_of", "") or "") or None))
+                    code, price=account_price, price_as_of=(str(account_price_at or "") or None))
                 strategy_state = pm.to_strategy_state(
-                    code, price=getattr(stock_data, "price", None),
-                    price_as_of=getattr(stock_data, "quote_as_of", None),
+                    code, price=account_price, price_as_of=account_price_at,
                     nav=_acct_facts.nav, nav_as_of=_acct_facts.nav_day,
                     account_context=_acct_ctx)
                 has_position = _acct_ctx.position_state in ("HELD", "UNKNOWN")
@@ -530,8 +556,20 @@ class ScannerEngine:
                     trade_plan=getattr(pos, "trade_plan", None) if pos else None,
                 )
 
+                packet = None
+                if portfolio_risk_profile is not None:
+                    from src.core.analysis_service import build_decision_packet
+                    try:
+                        packet = build_decision_packet(decision_result, strategy_decision, execution_eval,
+                            confirmed_ratio=_acct_ctx.confirmed_weight, position_state=_acct_ctx.position_state,
+                            account_version=_acct_ctx.account_version, source='scan market deep')
+                    except (ValueError, TypeError, AttributeError) as exc:
+                        logger.warning(f'本轮终态决策包未核定({code}): {exc}')
+
                 result.update({
                     "success": True,
+                    "account_context": _acct_ctx,
+                    "decision_packet": packet,
                     "decision_result": decision_result,
                     "strategy_decision": strategy_decision,
                     "execution_eval": execution_eval,
@@ -563,7 +601,126 @@ class ScannerEngine:
                 processed_results = ranking_layer.rank(
                     processed_results, ai_enabled=ai_enabled)
 
+        first = next((r for r in processed_results if r.get("success") is True), None)
+        if portfolio_risk_profile is not None and first is not None:
+            if _expired():
+                first["portfolio_budget"] = {"status":"CONDITIONAL",
+                    "reason":"启动预算已到期，本轮组合预算未开始",
+                    "account_version":_acct_facts.account_version}
+            else:
+                first["portfolio_budget"] = self._joint_scan_budget(
+                    pm, _acct_facts, holding_quotes, processed_results, portfolio_risk_profile)
         return processed_results + not_started_results
+
+    @staticmethod
+    def _joint_scan_budget(pm, facts, holding_quotes, rows, profile):
+        """同一合法账户快照上的连续研究额度，不产生可申报数量。"""
+        import math
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from src.core.decision_contract import DesiredAction, ExecutionStatus
+        from src.core.portfolio_policy import AddProposal, HoldingWeight, BudgetConstraints, solve_budget
+        from src.core.source_time import parse_source_time, source_time_in_future
+        from src.data.account_service import AccountService, DEFAULT_LEDGER_PATH
+        from src.data.portfolio import POSITION_HELD, POSITION_NONE, _normalize_stock_code, _file_fingerprint
+        from src.scanner.market_cache import MarketCache, _within_ttl
+        version = facts.account_version
+        def conditional(reason, status='CONDITIONAL'):
+            return {'status': status, 'account_version': version, 'reason': reason}
+
+        successful = [r for r in rows if r.get('success') is True]
+        if any(r.get('decision_packet') is None for r in successful):
+            return conditional('本轮终态决策包存在缺口，组合额度不假精确')
+        requested = [r for r in successful
+                     if r['decision_packet'].desired_action in (DesiredAction.OPEN, DesiredAction.ADD)
+                     and r['decision_packet'].execution_status is not ExecutionStatus.BLOCKED]
+        if not requested:
+            return conditional('本轮无未受阻的新增意图', 'NO_ADDS')
+        snap = facts.account_snapshot
+        entries, incomplete = facts.holding_entries()
+        if (incomplete or snap is None or snap.data_completeness != 'QUANTITY_LEVEL'
+                or not version or snap.account_version != version):
+            return conditional('账户数量/清单未对账，不把未知持仓当空仓')
+        if (snap.cash_deployable is None or snap.nav is None or not math.isfinite(snap.nav)
+                or snap.nav <= 0 or snap.nav_priced_at is None):
+            return conditional('净现金或同源NAV估值缺失，不给可买额度')
+        quantities = {_normalize_stock_code(h.security_id): h.quantity for h in snap.holdings if h.quantity > 0}
+        quotes = {_normalize_stock_code(c): q for c,q in holding_quotes.items()}
+        holdings = {}
+        for e in entries:
+            code = _normalize_stock_code(e.stock_code)
+            q = quotes.get(code) or {}
+            ctx = facts.context_for(e.stock_code, price=q.get('price'), price_as_of=q.get('effective_at'))
+            if ctx.position_state == POSITION_NONE:
+                continue
+            if (ctx.position_state != POSITION_HELD or ctx.quantity is None or ctx.confirmed_weight is None
+                    or quantities.get(code) != ctx.quantity):
+                return conditional(f'{e.stock_code} 持仓数量或同源权重未核定，组合资金不假精确')
+            holdings[code] = ctx.confirmed_weight
+        if set(holdings) != set(quantities):
+            return conditional('组合持仓核对不完整')
+        if not isinstance(profile, dict):
+            return conditional('用户风险档缺失')
+        pressure = profile.get('default_pressure_loss_rate')
+        if not isinstance(pressure,(int,float)) or isinstance(pressure,bool) or not math.isfinite(pressure) or pressure <= 0:
+            return conditional('用户压力损失率未设置或未知')
+        if profile.get('horizon_budgets') or profile.get('portfolio_loss_budget') is not None:
+            return conditional('额外周期/组合压力约束尚无本入口核定输入')
+        nav_at = parse_source_time(snap.nav_priced_at)
+        snap_at = parse_source_time(snap.as_of)
+        now = datetime.now(ZoneInfo('Asia/Shanghai'))
+        if (nav_at is None or snap_at is None or nav_at[0].date() != now.date()
+                or snap_at[0].date() != now.date() or source_time_in_future(snap.nav_priced_at, now)):
+            return conditional('NAV来源非本交易日或时点无法核定，组合额度待重估')
+        proposals = []
+        unknown_execution = []
+        for r in requested:
+            packet = r['decision_packet']
+            code = _normalize_stock_code(r['stock_code'])
+            ctx = r['account_context']
+            stock = r['decision_result'].stock
+            quoted = parse_source_time(stock.quote_as_of)
+            want = POSITION_NONE if packet.desired_action is DesiredAction.OPEN else POSITION_HELD
+            if (not code or _normalize_stock_code(packet.security_id) != code
+                    or ctx.account_version != version or packet.portfolio_revision != version
+                    or ctx.position_state != want or ctx.confirmed_weight is None
+                    or packet.confirmed_weight != ctx.confirmed_weight or packet.target_weight is None
+                    or not math.isfinite(stock.price) or stock.price <= 0 or quoted is None
+                    or quoted[0].date() != nav_at[0].date() or source_time_in_future(stock.quote_as_of, now)):
+                return conditional(f'{r["stock_code"]} 新增目标/账户或同日价格时点未核定')
+            ranking = r.get('ranking')
+            score = ranking.total_score if ranking else r['decision_result'].score * 100
+            proposals.append(AddProposal(stock_code=code, stock_name=r.get('stock_name',''),
+                target_weight=packet.target_weight, horizon=packet.horizon.value, pressure_loss_rate=pressure, score=score))
+            if packet.execution_status is not ExecutionStatus.ELIGIBLE:
+                unknown_execution.append(code)
+        group = None; group_ts = None
+        if profile.get('industry_max') is not None:
+            relevant = set(holdings) | {p.stock_code for p in proposals}
+            for label, codes in sorted(MarketCache._shared_industry_stocks.items()):
+                ts = MarketCache._shared_industry_stocks_ts.get(label)
+                if _within_ttl(ts, MarketCache.INDUSTRY_STOCKS_TTL) and relevant.issubset({_normalize_stock_code(c) for c in codes}):
+                    group, group_ts = label, ts
+                    break
+            if group is None:
+                return conditional('行业上限已设置，但无同一新鲜行业名单正向覆盖全部持仓与候选，不能推定行业暴露')
+        tags = [group] if group else []
+        for proposal in proposals:
+            proposal.industries = list(tags)
+        try:
+            current = [HoldingWeight(stock_code=c, weight=w, industries=list(tags), horizon='LEGACY') for c,w in holdings.items()]
+            constraints = BudgetConstraints(cash_nav=snap.cash_deployable/snap.nav,
+                per_stock_max=profile.get('per_stock_max'), industry_max=profile.get('industry_max'),
+                tradeable_nav=profile.get('tradeable_nav'), max_adds=profile.get('max_adds'))
+        except ValueError as exc:
+            return conditional(f'用户风险档或账户权重无法核定：{exc}')
+        solution = solve_budget(proposals, current, constraints, sell_eligible_nav=0.)
+        if (AccountService(DEFAULT_LEDGER_PATH).account_version() != version
+                or _file_fingerprint(pm.portfolio_path) != pm._loaded_fingerprint):
+            return conditional('账户在本轮分析中变化，须重新扫描；本轮不展示旧额度', 'STALE')
+        return {'status':'INDICATIVE','account_version':version,'solution':solution,
+                'cash_nav':constraints.cash_nav,'group':group,'group_ts':group_ts,'unknown_execution':unknown_execution}
+
 
     def get_available_rules(self) -> list[dict]:
         """获取可用的规则集列表

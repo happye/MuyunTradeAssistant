@@ -3843,6 +3843,8 @@ def scan_market(
             "progress_callback": _scan_progress_callback,
             "ranking_config": ranking_config,
         }
+        if deep:
+            _deep_kwargs["portfolio_risk_profile"] = (config.get("fusion") or {}).get("risk_profile") or {}
         if deadline is not None:
             _deep_kwargs["deadline"] = deadline
         batch_results = engine.deep_analyze(**_deep_kwargs)
@@ -5536,6 +5538,28 @@ def _scan_progress_callback(step: str, current: int, total: int, message: str):
         console.print(f"  [dim][{current}/{total}] {message}[/dim]")
 
 
+def _display_joint_scan_budget(bundle):
+    console.print('\n[bold cyan]本轮统一组合研究额度[/bold cyan]')
+    console.print(f"  同一账户版本: {bundle['account_version'] or '未知'}")
+    if bundle['status'] != 'INDICATIVE':
+        console.print(f"  [yellow]{bundle['reason']}[/yellow]（不生成可买股数）")
+        return
+    solution = bundle['solution']
+    console.print(f"  净现金/NAV {bundle['cash_nav']:.1%}；已分配新增研究额度合计 {sum(a.add_weight for a in solution.adds):.1%}")
+    if bundle['group']:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        at = datetime.fromtimestamp(bundle['group_ts'],ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds')
+        console.print(f"  THS行业 {bundle['group']}（本轮相关成员均正向观察到；缓存 {at}；不宣称完整行业名单）")
+    for a in solution.adds:
+        console.print(f"  {a.stock_code} 新增 {a.add_weight:.1%} → 目标 {a.target_weight:.1%}（{a.trimmed_to}）")
+    for r in solution.rejected:
+        console.print(f"  {r.stock_code} {r.reason}")
+    if bundle.get("unknown_execution"):
+        console.print("  成交资格待核: " + "、".join(bundle["unknown_execution"]))
+    console.print('  仅研究额度，未核定其它主题、交易申报规则及成交状态，不是可买股数或下单指令。')
+
+
 def _display_scan_deep_results(results: list[dict]):
     """展示深度分析结果排名表（v0.8.0 Phase 4 按综合评分排序）
 
@@ -5582,6 +5606,10 @@ def _display_scan_deep_results(results: list[dict]):
             _display_ranked_results(success_results)
         else:
             _display_unranked_results(success_results)
+        bundle = next((r.get("portfolio_budget") for r in success_results
+                       if r.get("portfolio_budget") is not None), None)
+        if bundle is not None:
+            _display_joint_scan_budget(bundle)
 
     console.print(
         f"  深度分析状态：分析返回成功 {len(success_results)} 只 / "
