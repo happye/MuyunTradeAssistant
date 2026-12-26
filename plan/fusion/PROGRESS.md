@@ -9,9 +9,9 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 | 范围 | 条款数 | 总权重 | 工程 已满足/适用; 下界–上界 | 验收 已满足/适用; 下界–上界 | 合同指数 | required门 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 整体 | 47 | 111 | 58/98; 59.2%–94.9% | 53/111; 47.7%–50.5% | 53.5%–72.7% | 未闭合 |
+| 整体 | 47 | 111 | 61/98; 62.2%–94.9% | 53/111; 47.7%–50.5% | 55.0%–72.7% | 未闭合 |
 | G1 事实与账户可信 | 4 | 10 | 10/10; 100.0%–100.0% | 10/10; 100.0%–100.0% | 100.0%–100.0% | 已闭合 |
-| G2 统一日常工作流 | 3 | 7 | 4/7; 57.1%–100.0% | 4/7; 57.1%–57.1% | 57.1%–78.6% | 未闭合 |
+| G2 统一日常工作流 | 3 | 7 | 7/7; 100.0%–100.0% | 4/7; 57.1%–57.1% | 78.6%–78.6% | 未闭合 |
 | G3 中期研究闭环 | 3 | 9 | 6/6; 100.0%–100.0% | 6/9; 66.7%–66.7% | 83.3%–83.3% | 未闭合 |
 | G4 长期研究与估值 | 8 | 19 | 5/14; 35.7%–100.0% | 5/19; 26.3%–26.3% | 31.0%–63.2% | 未闭合 |
 | G5 候选召回与组合约束 | 6 | 15 | 10/15; 66.7%–100.0% | 10/15; 66.7%–66.7% | 66.7%–83.3% | 未闭合 |
@@ -19,9 +19,9 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 | G7 工程可靠性、质量与便携 | 15 | 33 | 19/32; 59.4%–100.0% | 14/33; 42.4%–51.5% | 50.9%–75.8% | 未闭合 |
 | G8 V1结项和维护移交 | 3 | 6 | 0/5; 0.0%–0.0% | 0/6; 0.0%–0.0% | 0.0%–0.0% | 未闭合 |
 | T01 | 8 | 20 | 18/20; 90.0%–100.0% | 18/20; 90.0%–90.0% | 90.0%–95.0% | 未闭合 |
-| T02 | 8 | 21 | 12/18; 66.7%–100.0% | 12/21; 57.1%–57.1% | 61.9%–78.6% | 未闭合 |
+| T02 | 8 | 21 | 15/18; 83.3%–100.0% | 12/21; 57.1%–57.1% | 70.2%–78.6% | 未闭合 |
 | T03 | 4 | 9 | 4/6; 66.7%–100.0% | 4/9; 44.4%–44.4% | 55.6%–72.2% | 未闭合 |
-| T04 | 5 | 11 | 6/11; 54.5%–100.0% | 6/11; 54.5%–72.7% | 54.5%–86.4% | 未闭合 |
+| T04 | 5 | 11 | 9/11; 81.8%–100.0% | 6/11; 54.5%–72.7% | 68.2%–86.4% | 未闭合 |
 | T05 | 6 | 13 | 8/12; 66.7%–100.0% | 8/13; 61.5%–69.2% | 64.1%–84.6% | 未闭合 |
 | T06 | 6 | 17 | 6/17; 35.3%–100.0% | 3/17; 17.6%–17.6% | 26.5%–58.8% | 未闭合 |
 | T07 | 10 | 23 | 5/18; 27.8%–83.3% | 3/23; 13.0%–13.0% | 20.4%–48.2% | 未闭合 |
@@ -378,19 +378,19 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 ### V1-G2-PACKET · 跨入口统一行动包与研究展示
 
-权重 3；G2；S3；T02, T04, R02, R03；required=true；工程/验收：待核验 / 未满足。
+权重 3；G2；S3；T02, T04, R02, R03；required=true；工程/验收：已满足 / 未满足。
 
 验收条件：支持范围内today/l/la/chat/Web/TUI对同一终态packet展示一致，保留依据、冲突和触发条件，不由语言改写动作。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G2完整跨端packet/研究视图仍待
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G2完整跨端packet/研究视图仍待; [plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json](../../plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json)；定位：统一终态包、六入口、真实行动包落盘和G1恢复；Web实际浏览器尚未核
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G2完整跨端packet/研究视图仍待
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G2完整跨端packet/研究视图仍待; [plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json](../../plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json)；定位：统一终态包、六入口、真实行动包落盘和G1恢复；Web实际浏览器尚未核
 
 依赖：V1-G2-RESEARCH-READ, V1-G1-READ
 
-- dependency：先固定跨入口消费者矩阵和黄金场景，再迁移实际不一致路径。；解除条件：支持范围内today/l/la/chat/Web/TUI对同一终态packet展示一致，保留依据、冲突和触发条件，不由语言改写动作。
+- verification：真实浏览器预览不可运行；Web实际POST/任务轮询和模板回归通过，不能替代浏览器交互。真实DeepSeek自由解释尚未测试。；解除条件：使用原生Web预览脚本在可运行浏览器中完成A01/A02真实点击与同ID核验；用已授权模型核用户端解释不改写终态。
 
-下一步：先固定跨入口消费者矩阵和黄金场景，再迁移实际不一致路径。
+下一步：工程已交付，按G2_PACKET_WEB_PREVIEW.py在可用浏览器验A01/A02及真实模型解释；其他可开发卡继续。
 
 ### V1-G3-REAL-MID · 真实中期样板满足三命题支撑
 
@@ -622,15 +622,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：冻结当前必要性能目标，在同环境/输入比较耗时、资源、请求与可取得费用，未知计量如实保留；不以探针数证明收益。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T05性能成本改善另需证据
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T05性能成本改善另需证据; [plan/fusion/iteration11/G7_SCAN_PERF_RECEIPT.md](../../plan/fusion/iteration11/G7_SCAN_PERF_RECEIPT.md)；定位：同环境30股各21轮，账本30→1，p50 476→19ms；离线子证据
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T05性能成本改善另需证据
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T05性能成本改善另需证据; [plan/fusion/iteration11/G7_SCAN_PERF_RECEIPT.md](../../plan/fusion/iteration11/G7_SCAN_PERF_RECEIPT.md)；定位：真实费用与全流程网络基线未核
 
 依赖：V1-G7-SESSION
 
 - verification：先选择一个用户可感知瓶颈并冻结基线/停止条件，复用已有测量工具。；解除条件：冻结当前必要性能目标，在同环境/输入比较耗时、资源、请求与可取得费用，未知计量如实保留；不以探针数证明收益。
 
-下一步：先选择一个用户可感知瓶颈并冻结基线/停止条件，复用已有测量工具。
+下一步：已验账户装配离线耗时子范围；余同口径实网、真实请求与可取得费用对照待核。
 
 ### V1-G7-RAG-QUALITY · 独立检索与引用质量评估
 
@@ -814,6 +814,7 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 - 2026-12-26 G2-READ-1-20261226 / progress / V1-progress-1：计划查询精确版本、损坏记录和候选只读展示完成；6反例转绿，225相关和5355全量通过。工程+2、验收+2，21/47闭合。
 - 2026-12-26 G5-CASHNAV-1-20261226 / progress / V1-progress-1：同日现金/NAV/价格/规则资格，28反例转绿、133相关和5384全量通过，工程+3验收+3，22/47闭合。
 - 2026-12-26 G5-SNAPSHOT-1-20261226 / progress / V1-progress-1：真实深度扫描同一账本/同源冻结价且一次组合预算；两独立业务反例转绿，275相关和5394全量通过，工程+3验收+3，23/47闭合。
+- 2026-12-26 G2-PACKET-1-20261226 / progress / V1-progress-1：统一终态包工程及G1跨故障恢复；5416全量通过；真实Web浏览器受环境阻断，工程+3、验收不动、23/47。附G7性能独立子证据，不额外计分。
 
 ## 历史遗留分流（不重复计分；待复核不是剔除V1）
 

@@ -370,15 +370,19 @@
       },
       "phase": "S3",
       "engineering": {
-        "status": "unknown",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G2完整跨端packet/研究视图仍待"
+          },
+          {
+            "path": "plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json",
+            "anchor": "统一终态包、六入口、真实行动包落盘和G1恢复；Web实际浏览器尚未核"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 真实CLI/Chat工具/today/Flask后台与模板/Textual Pilot实现及回归通过"
       },
       "acceptance": {
         "status": "unmet",
@@ -387,22 +391,26 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G2完整跨端packet/研究视图仍待"
+          },
+          {
+            "path": "plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json",
+            "anchor": "统一终态包、六入口、真实行动包落盘和G1恢复；Web实际浏览器尚未核"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "现有原计划明确Web需真实preview；云机缺Chromium程序、官方CDN403、另云浏览器连接被拒；真实DeepSeek自由解释未验证。"
       },
       "blockers": [
         {
-          "type": "dependency",
-          "reason": "先固定跨入口消费者矩阵和黄金场景，再迁移实际不一致路径。",
-          "release_condition": "支持范围内today/l/la/chat/Web/TUI对同一终态packet展示一致，保留依据、冲突和触发条件，不由语言改写动作。"
+          "type": "verification",
+          "reason": "真实浏览器预览不可运行；Web实际POST/任务轮询和模板回归通过，不能替代浏览器交互。真实DeepSeek自由解释尚未测试。",
+          "release_condition": "使用原生Web预览脚本在可运行浏览器中完成A01/A02真实点击与同ID核验；用已授权模型核用户端解释不改写终态。"
         }
       ],
       "depends_on": [
         "V1-G2-RESEARCH-READ",
         "V1-G1-READ"
       ],
-      "next_action": "先固定跨入口消费者矩阵和黄金场景，再迁移实际不一致路径。"
+      "next_action": "工程已交付，按G2_PACKET_WEB_PREVIEW.py在可用浏览器验A01/A02及真实模型解释；其他可开发卡继续。"
     },
     {
       "id": "V1-G3-EVIDENCE",
@@ -2053,6 +2061,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T05性能成本改善另需证据"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_SCAN_PERF_RECEIPT.md",
+            "anchor": "同环境30股各21轮，账本30→1，p50 476→19ms；离线子证据"
           }
         ],
         "basis": "current_plan_record"
@@ -2064,6 +2076,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T05性能成本改善另需证据"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_SCAN_PERF_RECEIPT.md",
+            "anchor": "真实费用与全流程网络基线未核"
           }
         ],
         "basis": "current_plan_record"
@@ -2078,7 +2094,7 @@
       "depends_on": [
         "V1-G7-SESSION"
       ],
-      "next_action": "先选择一个用户可感知瓶颈并冻结基线/停止条件，复用已有测量工具。"
+      "next_action": "已验账户装配离线耗时子范围；余同口径实网、真实请求与可取得费用对照待核。"
     },
     {
       "id": "V1-G7-RAG-QUALITY",
@@ -3439,6 +3455,58 @@
       },
       "evidence": [
         "plan/fusion/iteration11/G5_SNAPSHOT_ACCEPTANCE.json"
+      ]
+    },
+    {
+      "id": "G2-PACKET-1-20261226",
+      "date": "2026-12-26",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G2-PACKET"
+      ],
+      "reason": "统一终态包工程及G1跨故障恢复；5416全量通过；真实Web浏览器受环境阻断，工程+3、验收不动、23/47。附G7性能独立子证据，不额外计分。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 58,
+          "unknown": 35,
+          "lower": 59.183673469387756,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 53,
+          "unknown": 3,
+          "lower": 47.747747747747745,
+          "upper": 50.450450450450454
+        },
+        "lower": 53.46571060856775,
+        "upper": 72.67420481706196,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 53,
+          "unknown": 3,
+          "lower": 47.747747747747745,
+          "upper": 50.450450450450454
+        },
+        "lower": 54.99632285346571,
+        "upper": 72.67420481706196,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json",
+        "plan/fusion/iteration11/G7_SCAN_PERF_RECEIPT.md"
       ]
     }
   ],

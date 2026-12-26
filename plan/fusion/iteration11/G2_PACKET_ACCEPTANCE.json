@@ -1,0 +1,45 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ENGINEERING_ACCEPTED_WEB_PREVIEW_PENDING",
+  "task_ids": [
+    "V1-G2-PACKET"
+  ],
+  "base_commit": "6d1b51fbfe63d71e6391e7f8f83afe9a7b6b88a2",
+  "contract_reference": "第十一轮 G2-PACKET-1 首期矩阵及二期原合同，Web需preview",
+  "delivery_commit": "3cd9c5e5c5b480896f556aeadfb742ac17b11d4e",
+  "roles": {
+    "implementation": "三名原生助手及主控",
+    "independent_review": "两名助手独立核原生输出、旧案/账户权限；四个交叉业务反例实际复现并最小修复"
+  },
+  "accepted_engineering_scope": [
+    "一份实际终态包：l/la/chat/today/Web worker及TUI共享原decision_id、账户版本、行动意图、成交资格、目标、依据/反证/检查触发；原始聚合标诊断；缺字段不补造",
+    "建议簿按终态HOLD不伪ADD；实际受阻EXIT保留意图但不可执行；无有效包不生成待办、不冒称当前建议；旧记录保留原值",
+    "发现G1真实成交已落账但投影或簿记失败，最新HOLD不提前使原恢复建议失效；只有原经济参数重试补记，错数量/费用或省略数量不写任何三文件；恢复后原建议过期",
+    "Web真实POST/任务GET轮询与Jinja渲染，Textual原生Pilot worker；旧手工登记保留非授权标签；Chat工具系统终态确定性展示，不保证模型自由解释",
+    "保留旧as_of记录时点与行情provider原quote_as_of，未知时点显示未记录；原证据JSON/报告及diff保留完整包字段及历史兼容"
+  ],
+  "validation": {
+    "runner": "plan/fusion/iteration9/review_test_runner.py",
+    "red_green": "代理18新增（9+7业务反例、证据+系统展示2）；主控独审2无终态误显示反例红→绿，2真实G1簿记/投影交叉反例红→绿；最终22新增测试。",
+    "prior_related": "代理433相关通过；根集成200通过；新增A07定向及G1两项零外部IO与真实状态",
+    "full_final_tree": "5416 passed、14 skipped、0失败、exit0；{'network': 705, 'subprocess': 12, 'real_state': 0}；保护哈希/集合不变",
+    "web_preview": {
+      "status": "blocked",
+      "attempts": [
+        "本地Chromium包装器存在但/usr/lib/chromium/chromium缺失，exit127",
+        "Playwright官方CDN下载浏览器 HTTP403/Unable to access this site",
+        "独立云浏览器访问实际启动的127.0.0.1:18765收到ERR_CONNECTION_REFUSED"
+      ],
+      "manual": "在可用浏览器环境运行 G2_PACKET_WEB_PREVIEW.py --project <工程目录> --state-dir <新临时目录> --port 18765；打开localhost，点击扫描再点600519(A01 HOLD/NOT_NEEDED)、000001(A02 EXIT/BLOCKED)，观察fixture阻塞/手工登记非授权、各decision_id与临时证据和建议簿一致；两股30%原持仓不变。Ctrl+C结束。仅测试输入，非实盘。"
+    },
+    "paid_model": "真实DeepSeek自由解释未调用；系统原生终态不依赖自由解释。"
+  },
+  "progress": {
+    "engineering": "58/98→61/98",
+    "acceptance": "53/111→53/111（预览待验）",
+    "contract_index": "53.5%→55.0% lower",
+    "closed": "23/47→23/47"
+  },
+  "remaining": "工程范围交付；Web真实浏览器及真实模型解释验收待核，本卡尚未完全闭合。"
+}
