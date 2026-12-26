@@ -295,11 +295,11 @@ def build_batch_validation_payload(
     avg_return = round(
         sum(item["full_period_return_pct"] for item in stock_summaries) / success_count,
         2,
-    ) if success_count else 0.0
+    ) if success_count else None
     avg_excess_return = round(
         sum(item["full_period_excess_return_pct"] for item in stock_summaries) / success_count,
         2,
-    ) if success_count else 0.0
+    ) if success_count else None
 
     check_overview = {
         "lookahead_passed": sum(1 for item in stock_summaries if item["checks"]["lookahead_integrity"]),
@@ -752,13 +752,17 @@ def _render_validation_report(payload: dict[str, Any]) -> str:
 def _render_batch_validation_report(payload: dict[str, Any]) -> str:
     meta = payload["meta"]
     summary = payload["summary"]
+    averages = (
+        f"平均收益: {summary['average_return_pct']:+.2f}% | 平均超额: {summary['average_excess_return_pct']:+.2f}%"
+        if summary["success_count"] else "无可统计的成功回测"
+    )
     lines = [
         "批量回测验证汇总",
         f"区间: {meta['start_date']} ~ {meta['end_date']}",
         f"回测模式: {meta['backtest_mode']} | 分层模式: {meta['layer_mode']}",
         f"请求股票数: {summary['requested_count']} | 成功: {summary['success_count']} | 失败: {summary['failure_count']}"
         + (f" | 预算未开始: {summary['not_started_count']}" if "not_started" in payload else ""),
-        f"平均收益: {summary['average_return_pct']:+.2f}% | 平均超额: {summary['average_excess_return_pct']:+.2f}%",
+        averages,
         "",
         "一、检查通过概览",
         f"- lookahead: {summary['check_overview']['lookahead_passed']}/{summary['success_count']}",

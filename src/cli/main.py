@@ -6541,7 +6541,7 @@ AI配置:
             sys.exit(1)
         start_date = args.start or (datetime.now() - timedelta(days=365)).strftime("%Y-%m-%d")
         end_date = args.end or datetime.now().strftime("%Y-%m-%d")
-        run_batch_validation(
+        batch_payload = run_batch_validation(
             stock_codes=stock_codes,
             start_date=start_date,
             end_date=end_date,
@@ -6551,25 +6551,33 @@ AI配置:
             export_batch_validation_txt_path=args.export_batch_validation_txt,
             layer_mode=args.layer_mode,
         )
+        if batch_payload["summary"]["failure_count"]:
+            sys.exit(1)
     elif args.backtest:
         # 回测模式
         from datetime import datetime, timedelta
+        from src.core.backtest_engine import BacktestDataError
+
         start_date = args.start or (datetime.now() - timedelta(days=365)).strftime("%Y-%m-%d")
         end_date = args.end or datetime.now().strftime("%Y-%m-%d")
-        run_backtest(
-            args.backtest,
-            start_date,
-            end_date,
-            args.capital,
-            args.backtest_mode,
-            args.export_analysis_json,
-            args.export_analysis_txt,
-            args.export_layer_comparison_json,
-            args.export_layer_comparison_txt,
-            args.export_validation_json,
-            args.export_validation_txt,
-            args.layer_mode,
-        )
+        try:
+            run_backtest(
+                args.backtest,
+                start_date,
+                end_date,
+                args.capital,
+                args.backtest_mode,
+                args.export_analysis_json,
+                args.export_analysis_txt,
+                args.export_layer_comparison_json,
+                args.export_layer_comparison_txt,
+                args.export_validation_json,
+                args.export_validation_txt,
+                args.layer_mode,
+            )
+        except BacktestDataError as exc:
+            console.print(str(exc), style="red", markup=False)
+            sys.exit(1)
     elif args.live:
         # 实时行情模式
         analyze_live(args.live, ai_overrides=_ai_override)

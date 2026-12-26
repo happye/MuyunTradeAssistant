@@ -146,6 +146,10 @@ class SimulatedAccount:
         return self.cash + self.market_value(price)
 
 
+class BacktestDataError(RuntimeError):
+    """指定区间的历史行情无法用于回测；没有可报告的回测结果。"""
+
+
 class BacktestEngine:
     """回测引擎 v0.7.2
 
@@ -322,12 +326,17 @@ class BacktestEngine:
         - Day N开盘价：Execution Layer评估 → 执行
 
         Returns:
-            BacktestResult: 回测结果
+            BacktestResult: 回测结果（可包含零成交，但至少有一个交易日快照）
+
+        Raises:
+            BacktestDataError: 历史行情无法加载或不能回放任何交易日。
         """
         # 1. 加载历史数据
         feeder = DataFeeder(self.stock_code, self.start_date, self.end_date)
         if not feeder.load():
-            return self._empty_result("数据加载失败")
+            raise BacktestDataError(
+                f"回测失败：{self.stock_code}（{self.start_date} ~ {self.end_date}）历史K线加载失败"
+            )
 
         # 2. 初始化模拟账户
         account = SimulatedAccount(self.initial_capital)
@@ -992,7 +1001,9 @@ class BacktestEngine:
     ) -> BacktestResult:
         """计算回测统计指标（v0.7.2 含稳定性指标）"""
         if not daily_snapshots:
-            return self._empty_result("无交易数据")
+            raise BacktestDataError(
+                f"回测失败：{self.stock_code}（{self.start_date} ~ {self.end_date}）无可回放的交易日行情"
+            )
 
         final_snapshot = daily_snapshots[-1]
         first_snapshot = daily_snapshots[0]
@@ -1131,17 +1142,6 @@ class BacktestEngine:
             blocked_by_limit_down=blocked_limit_down,
             blocked_by_liquidity=blocked_liquidity,
             blocked_by_no_open_price=blocked_no_open_price,
-        )
-
-    def _empty_result(self, reason: str = "") -> BacktestResult:
-        return BacktestResult(
-            stock_code=self.stock_code,
-            start_date=self.start_date,
-            end_date=self.end_date,
-            initial_capital=self.initial_capital,
-            layer_mode=self.layer_mode,
-            final_value=self.initial_capital,
-            total_return_pct=0.0,
         )
 
     def _get_strategy_params(self) -> dict:
