@@ -137,3 +137,24 @@ def test_packet_missing_is_diagnostic_only(harness,monkeypatch,which):
     assert '统一决策包未生成' in text
     assert '当前建议：退出/卖出' not in text and '退出待办保留' not in text
     assert PortfolioManager().pending_proposals(o0.CODE)==[]
+
+
+@pytest.mark.parametrize('cmd,expected,n',[('l','l 600519',1),('l 600519 000001','live_multi',2),('la','la',1),('l all -f','l all',1),('scan','scan',1),('chat','chat',1)])
+def test_iss131_actual_evidence_source(harness, tmp_path,monkeypatch,cmd,expected,n):
+    from datetime import datetime
+    from src.cli import session_state as ss
+    pm,run=harness
+    for attr,filename in {'_STATE_DIR':None,'_BATCH_TASKS_FILE':'batch_tasks.json','_DEEP_ANALYZED_FILE':'deep_analyzed.json','_LAST_SCAN_FILE':'last_scan.json','_SCAN_HISTORY_FILE':'scan_history.jsonl','_WATCH_FILE':'watchlist.jsonl'}.items():
+        monkeypatch.setattr(ss,attr,tmp_path if filename is None else tmp_path/filename)
+    monkeypatch.setenv('MUYUN_NAV_QUOTES','0')
+    monkeypatch.setattr(o0.akshare_module.AKShareClient,'prefetch_realtime_quotes',staticmethod(lambda codes:0))
+    if n==2:
+        assert pm.add_position('000001',stock_name='fixture2',entry_price=10,ratio=.3)
+        monkeypatch.setattr(o0.akshare_module,'get_stock_data',lambda c:o0._stub_market(c))
+    if cmd.startswith('l all'):
+        monkeypatch.setattr(ss,'get_last_scan',lambda:{'items':[{'code':o0.CODE,'name':'fixture'}], 'source':'fixture scan','timestamp':datetime.now().isoformat(timespec='seconds')})
+        monkeypatch.setattr('builtins.input',lambda prompt='':'y')
+    _,row=run(cmd,action='ADD',status='ELIGIBLE',target=.3)
+    rows=[json.loads(x) for x in (tmp_path/'analysis_evidence.jsonl').read_text(encoding='utf-8').splitlines()]
+    assert len(rows)==n and all(r['source']==expected for r in rows)
+    assert all(r['desired_action']=='HOLD' for r in rows)

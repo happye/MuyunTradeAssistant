@@ -864,3 +864,21 @@ def test_bb_fullwidth_digit_date_rejected(monkeypatch, capsys):
     """日期只认 ASCII 数字：全角数字日期不得被当成合法日期透传给回测引擎。"""
     assert start.parse_input("bb 600519 ２０２４-０１-０１") is None
     assert "无法识别的参数" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('suffix',['','.SH'])
+def test_bb_fullwidth_stock_rejected_before_business(suffix,capsys):
+    full=''.join(chr(0xff10+int(c)) for c in '600519')
+    assert start.parse_input('bb '+full+suffix) is None
+    assert '无法识别的参数' in capsys.readouterr().out
+
+
+def test_bb_future_start_only_rejected_after_effective_default_end(monkeypatch,capsys):
+    from src.cli import main as cli
+    from datetime import datetime,timedelta
+    future=(datetime.now()+timedelta(days=2)).strftime('%Y-%m-%d')
+    calls=[]
+    monkeypatch.setattr(cli,'run_batch_validation',lambda **kw:calls.append(kw))
+    parsed=start.parse_input('bb 600519 '+future)
+    if parsed is not None: start.run_cli(*parsed)
+    assert calls==[] and '起始日期晚于结束日期' in capsys.readouterr().out

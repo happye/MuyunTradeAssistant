@@ -195,11 +195,11 @@ def show_help():
 # ── 输入解析 ──────────────────────────────────────────────
 def _is_stock_code(s: str) -> bool:
     """判断是否为6位纯数字股票代码或带后缀格式 (000001.SZ)"""
-    if s.isdigit() and len(s) == 6:
+    if s.isascii() and s.isdigit() and len(s) == 6:
         return True
     if "." in s:
         base = s.split(".")[0]
-        return base.isdigit() and len(base) == 6
+        return base.isascii() and base.isdigit() and len(base) == 6
     return False
 
 
@@ -2877,7 +2877,7 @@ def _run_live_batch_loop(ss, analyze_live, ai_overrides, *, kind: str, key: str,
         try:
             outcome = analyze_live(code, ai_overrides=ai_overrides, ai_debug=_ai_debug,
                                    compact=True, account_facts=account_facts,
-                                   config=config)
+                                   config=config, evidence_source={"l":"live_multi", "la":"la", "l all":"l all"}[kind])
         except SystemExit:
             print(f"  [!] {code} 数据获取失败（已跳过，不影响其余）")
             res["rec_ok"] = _batch_task_mark(ss, run_id, kind, key, code, False,
@@ -3450,6 +3450,9 @@ def _dispatch_backtest_cli(
         from datetime import datetime, timedelta
         start_date = args.get("start_date") or (datetime.now() - timedelta(days=365)).strftime("%Y-%m-%d")
         end_date = args.get("end_date") or datetime.now().strftime("%Y-%m-%d")
+        if start_date > end_date:
+            print(f"  [!] 起始日期晚于结束日期: {start_date} > {end_date}")
+            return True
         if args.get("budget") is not None:
             # T05-Q：仅显式预算才多传 budget_seconds，无预算调用逐字不变（golden 锁定）
             run_batch_validation(

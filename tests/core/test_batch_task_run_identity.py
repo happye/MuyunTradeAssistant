@@ -420,7 +420,7 @@ def test_live_multi_entry_binds_run_token(monkeypatch, capsys):
     monkeypatch.setattr(ss, "mark_deep_analyzed", lambda *a, **k: True)
 
     def fake_analyze(code, ai_overrides=None, ai_debug=False, compact=False,
-                     account_facts=None, config=None):
+                     account_facts=None, config=None, evidence_source=None):
         # T05-M：live 批入口会传本批冻结配置；本文件只核 run 身份语义。
         if code == "000001":
             raise SystemExit

@@ -660,7 +660,7 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
             packets[pos.stock_code] = _packet
             try:
                 _evidence.record_evidence(decision_result, strategy_decision,
-                                          source="analyze_live", packet=_packet,
+                                          source="scan", packet=_packet,
                                           position_state=acct_ctx.position_state,
                                           account_version=acct_ctx.account_version)
             except Exception as e:
@@ -942,7 +942,7 @@ def _live_stock_config_copy(config) -> dict:
 
 
 def analyze_live(stock_code: str, ai_overrides: dict = None, ai_debug: bool = False,
-                 compact: bool = False, account_facts=None, config: dict = None):
+                 compact: bool = False, account_facts=None, config: dict = None, *, evidence_source=None):
     """实时行情分析模式（通过AKShare）
 
     compact=True 时只输出顶部"人话摘要"面板，跳过详细报告与笨总摘要
@@ -1156,7 +1156,7 @@ def analyze_live(stock_code: str, ai_overrides: dict = None, ai_debug: bool = Fa
         except Exception as e:
             logger.info(f"DecisionPacket 构造失败（证据卡将缺终态字段，不影响分析）: {e}")
         try:
-            _evidence.record_evidence(result, strategy_decision, source="live_multi",
+            _evidence.record_evidence(result, strategy_decision, source=(evidence_source or f"l {stock_code}"),
                                       packet=_packet,
                                       position_state=acct_ctx.position_state,
                                       account_version=acct_ctx.account_version)
