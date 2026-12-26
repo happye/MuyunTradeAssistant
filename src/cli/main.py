@@ -1020,6 +1020,13 @@ def analyze_live(stock_code: str, ai_overrides: dict = None, ai_debug: bool = Fa
     console.print(f"  股票: {stock_data.stock_name} ({stock_data.stock_code})")
     console.print(f"  当前价: {stock_data.price}")
     console.print(f"  涨跌幅: {stock_data.change_pct}%")
+    if getattr(stock_data, "technical_history_source", None) == "tencent":
+        freshness = "已覆盖应有交易日" if stock_data.technical_history_freshness == "TRADING_DAY_COVERED" else "未核实"
+        console.print(f"  技术K线: 腾讯，截至 {stock_data.technical_history_as_of or '未知'}；日历新鲜性：{freshness}")
+        index_date = getattr(stock_data, "index_history_as_of", None)
+        if index_date:
+            index_freshness = "已覆盖应有交易日" if stock_data.index_history_freshness == "TRADING_DAY_COVERED" else "未核实"
+            console.print(f"  指数K线: 腾讯，截至 {index_date}；日历新鲜性：{index_freshness}")
     # M1/N2（W2 用户收益）：降级行情如实说明来源时点——不把降级收盘冒充实时价
     _psrc = getattr(stock_data, "price_source", None)
     if _psrc in ("baostock", "kline_only"):

@@ -1,3 +1,4 @@
+from threading import Event, Lock
 from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
@@ -81,3 +82,84 @@ def test_partial_sina_pages_switch_to_existing_backup(cache, monkeypatch, tmp_pa
     assert cache.get_all_stocks() is backup
     assert calls == [1]
     assert pd.read_pickle(tmp_path/'stocks_df.pkl')['data'].equals(backup)
+
+
+@pytest.fixture
+def counted_sina(cache, monkeypatch):
+    def configure(fault):
+        state = {'sweeps': 0, 'requests': 0, 'backup': 0, 'sleeps': 0}
+        lock = Lock()
+
+        class Session:
+            def __init__(self):
+                state['sweeps'] += 1
+                self.number = state['sweeps']
+                self.pages = 0
+                self.all_started = Event()
+
+            def get(self, url, **kwargs):
+                page = int(parse_qs(urlparse(url).query)['page'][0])
+                with lock:
+                    state['requests'] += 1
+                    self.pages += 1
+                    if self.pages == 73:
+                        self.all_started.set()
+                if page == 73:
+                    assert self.all_started.wait(3)
+                    if fault == 'readtimeout':
+                        raise requests.exceptions.ReadTimeout('fixture')
+                    if isinstance(fault, int):
+                        r = Response(page, None)
+                        r.status_code = fault
+                        return r
+                if fault == 'empty' or (fault == 'empty_then_success' and self.number < 3):
+                    return type('EmptyPage', (), {'status_code': 200, 'json': lambda self: []})()
+                return Response(page, 'healthy')
+
+        backup = pd.DataFrame({'代码': [f'{300000+i:06d}' for i in range(30)], '最新价': [20.0]*30})
+
+        def fetch_backup(self):
+            state['backup'] += 1
+            return backup
+
+        def sleep(seconds):
+            assert seconds == 1.5
+            state['sleeps'] += 1
+
+        monkeypatch.setattr(requests, 'Session', Session)
+        monkeypatch.setattr(MarketCache, '_fetch_efinance_market', fetch_backup)
+        monkeypatch.setattr('time.sleep', sleep)
+        return state, backup
+
+    return configure
+
+
+@pytest.mark.parametrize('fault', [403, 429, 503, 'readtimeout'])
+def test_explicit_sina_failure_skips_second_sweep(cache, counted_sina, caplog, fault):
+    state, backup = counted_sina(fault)
+    assert cache.get_all_stocks() is backup
+    assert state == {'sweeps': 1, 'requests': 73, 'backup': 1, 'sleeps': 0}
+    assert '本次不重复全量分页' in caplog.text
+
+
+@pytest.mark.parametrize('fault', ['empty', 'empty_then_success'])
+def test_valid_empty_sina_response_still_retries(cache, counted_sina, fault):
+    state, backup = counted_sina(fault)
+    df = cache.get_all_stocks()
+    successful = fault == 'empty_then_success'
+    assert state == {'sweeps': 3, 'requests': 219, 'backup': int(not successful), 'sleeps': 2}
+    assert len(df) == (5584 if successful else 30)
+    assert (df is backup) == (not successful)
+
+
+def test_sina_total_timeout_skips_second_sweep(cache, counted_sina, monkeypatch, caplog):
+    from src.data import timeout_call
+    state, backup = counted_sina('healthy')
+
+    def timed_out(fns, **kwargs):
+        raise timeout_call.ParallelTimeout(0, len(fns))
+
+    monkeypatch.setattr(timeout_call, 'run_parallel_with_deadline', timed_out)
+    assert cache.get_all_stocks() is backup
+    assert state == {'sweeps': 1, 'requests': 0, 'backup': 1, 'sleeps': 0}
+    assert '本次不重复全量分页' in caplog.text

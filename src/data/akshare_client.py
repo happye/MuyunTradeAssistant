@@ -19,7 +19,7 @@ import random
 from src.data.models import StockData
 from src.data.net_guard import circuit_breaker, rate_limiter
 from src.data.timeout_call import call_with_timeout
-from src.data import baostock_session
+from src.data import baostock_session, tencent_history
 
 logger = logging.getLogger(__name__)
 
@@ -693,7 +693,9 @@ class AKShareClient:
         adjust: str = "qfq",
         start_date: Optional[str] = None,
         end_date: Optional[str] = None,
-        retry: int = 3
+        retry: int = 3,
+        *,
+        _request_daily: Optional[dict] = None,
     ):
         """获取历史K线数据（多数据源备用）——v0.8.9.1 起带当日磁盘缓存包装。
 
@@ -707,6 +709,33 @@ class AKShareClient:
         prefix, code = cls._normalize_stock_code(stock_code)
         eff_end = end_date or datetime.now().strftime("%Y%m%d")
         eff_start = start_date or (datetime.now() - timedelta(days=180)).strftime("%Y%m%d")
+        if tencent_history.enabled():
+            try:
+                symbol = f"{prefix}{code}"
+                tx_adjust = adjust or ""
+                tencent_history._volume_scale(symbol, tx_adjust)
+                if tx_adjust not in ("", "qfq", "hfq") or period not in ("daily", "weekly", "monthly"):
+                    raise ValueError("腾讯历史复权或周期不合法")
+                tx_start = tencent_history.window_start(eff_start)
+                tx_end = cls._format_date_for_baostock(eff_end)
+                tx_key = f"tx{symbol}_daily_{tx_adjust or 'none'}_{tx_start}_{tx_end}"
+                daily = _request_daily.get(tx_key) if _request_daily is not None else None
+                if daily is None:
+                    daily = cls._kline_disk_load(tx_key)
+                needs_fetch = daily is None or daily.empty
+                if needs_fetch:
+                    daily = tencent_history.fetch_daily(symbol, tx_adjust, tx_start, tx_end)
+                result = tencent_history.select_period(daily, period, eff_start, eff_end)
+                if _request_daily is not None:
+                    _request_daily[tx_key] = daily
+                if needs_fetch:
+                    cls._kline_disk_save(tx_key, daily)
+                logger.info(f"腾讯历史K线 {symbol} {period} {tx_adjust or '不复权'} {len(result)}根，"
+                            f"末日 {result.attrs['history_last_date']}，日历 {result.attrs['history_freshness']}")
+                return result
+            except Exception as e:
+                logger.warning(f"腾讯历史K线失败 {stock_code}: {type(e).__name__}: {e}")
+                return None
         cache_key = f"{code}_{period}_{adjust}_{eff_start}_{eff_end}"
 
         cached_df = cls._kline_disk_load(cache_key)
@@ -1362,18 +1391,22 @@ class AKShareClient:
             df = None
             weekly_df = None
             monthly_df = None
+            # 三周期同一日线，跨周期复用不依赖磁盘写入/更新灰区。
+            history_kwargs = {"_request_daily": {}} if tencent_history.enabled() else {}
             try:
-                df = cls.get_historical_kline(stock_code, period="daily", adjust="qfq")
+                df = cls.get_historical_kline(stock_code, period="daily", adjust="qfq", **history_kwargs)
             except Exception as e:
                 logger.warning(f"获取历史K线异常 {stock_code}: {e}")
-            try:
-                weekly_df = cls.get_historical_kline(stock_code, period="weekly", adjust="qfq")
-            except Exception as e:
-                logger.warning(f"获取周线K线异常 {stock_code}: {e}")
-            try:
-                monthly_df = cls.get_historical_kline(stock_code, period="monthly", adjust="qfq")
-            except Exception as e:
-                logger.warning(f"获取月线K线异常 {stock_code}: {e}")
+            # 腾讯三周期共享日线；日线失败时不重复请求同一源。
+            if not tencent_history.enabled() or (df is not None and not df.empty):
+                try:
+                    weekly_df = cls.get_historical_kline(stock_code, period="weekly", adjust="qfq", **history_kwargs)
+                except Exception as e:
+                    logger.warning(f"获取周线K线异常 {stock_code}: {e}")
+                try:
+                    monthly_df = cls.get_historical_kline(stock_code, period="monthly", adjust="qfq", **history_kwargs)
+                except Exception as e:
+                    logger.warning(f"获取月线K线异常 {stock_code}: {e}")
         finally:
             _os.environ.pop("TQDM_DISABLE", None)
 
@@ -1480,6 +1513,11 @@ class AKShareClient:
                 low_60d=float(recent['最低'].min()) if len(recent) >= 60 else None,
             )
 
+            if tencent_history.enabled():
+                stock_data.technical_history_source = "tencent"
+                stock_data.technical_history_as_of = df.attrs.get("history_last_date")
+                stock_data.technical_history_freshness = df.attrs.get("history_freshness", "UNKNOWN")
+
             # MACD计算 (如果数据足够)
             if len(df) >= 26:
                 stock_data.macd_dif, stock_data.macd_dea, stock_data.macd_hist = cls._calculate_macd(df)
@@ -1513,6 +1551,9 @@ class AKShareClient:
                     stock_data.index_change_pct = index_info.get("change_pct")
                     stock_data.index_high_250d = index_info.get("high_250d")
                     stock_data.index_change_20d = index_info.get("change_20d")
+                    if tencent_history.enabled():
+                        stock_data.index_history_as_of = index_info.get("history_last_date")
+                        stock_data.index_history_freshness = index_info.get("history_freshness", "UNKNOWN")
                     ma250_str = f", MA250={index_info['ma250']:.0f}" if index_info.get('ma250') else ""
                     logger.info(f"大盘趋势: {index_info['trend']} (MA20={index_info['ma20']:.0f}, MA60={index_info['ma60']:.0f}{ma250_str})")
             except Exception as e:
@@ -1832,11 +1873,20 @@ class AKShareClient:
                 except Exception as e:
                     return {"exception": e}
                 return {"data": rows, "fields": fields}
-            try:
-                result = baostock_session.run(_read_index_rows, timeout=30, label="bs-index")
-            except (baostock_session.BaostockTimeout, baostock_session.BaostockBusy):
-                logger.warning(f"Baostock 读取大盘数据超时或共享会话忙 {index_code}，走降级")
-                return None
+            if tencent_history.enabled():
+                symbol = index_code.replace(".", "").lower()
+                daily = tencent_history.fetch_daily(symbol, "", start_date, end_date)
+                frame = tencent_history.select_period(daily, "daily", start_date, end_date)
+                result = {"data": frame[["日期", "收盘", "最高", "preclose"]].values.tolist(),
+                          "fields": ["date", "close", "high", "preclose"],
+                          "history_last_date": frame.attrs["history_last_date"],
+                          "history_freshness": frame.attrs["history_freshness"]}
+            else:
+                try:
+                    result = baostock_session.run(_read_index_rows, timeout=30, label="bs-index")
+                except (baostock_session.BaostockTimeout, baostock_session.BaostockBusy):
+                    logger.warning(f"Baostock 读取大盘数据超时或共享会话忙 {index_code}，走降级")
+                    return None
 
             if result.get("login") is False:
                 logger.warning("Baostock未登录，跳过大盘数据获取")
@@ -1908,6 +1958,9 @@ class AKShareClient:
                 "change_pct": change_pct,
                 "high_250d": high_250d,
                 "change_20d": change_20d,
+                **({"history_last_date": result["history_last_date"],
+                    "history_freshness": result["history_freshness"]}
+                   if tencent_history.enabled() else {}),
             }
 
         except Exception as e:
@@ -1925,13 +1978,14 @@ class AKShareClient:
         实现在 _get_index_trend_uncached。
         """
         now_ts = time.time()
+        cache_key = ("tencent", index_code) if tencent_history.enabled() else index_code
         if use_cache:
-            cached = AKShareClient._index_trend_cache.get(index_code)
+            cached = AKShareClient._index_trend_cache.get(cache_key)
             if cached is not None and (now_ts - cached[0]) < AKShareClient._INDEX_TREND_TTL:
                 return cached[1]
         result = AKShareClient._get_index_trend_uncached(index_code)
         if result is not None:
-            AKShareClient._index_trend_cache[index_code] = (now_ts, result)
+            AKShareClient._index_trend_cache[cache_key] = (now_ts, result)
         return result
 
     @staticmethod
@@ -1982,6 +2036,8 @@ class AKShareClient:
         线程安全：读写均为单条 dict 原子操作，最坏并发重复计算一次，无害。
         """
         key = str(stock_code).strip()
+        if tencent_history.enabled():
+            key = f"tencent:{key}"
         now_ts = time.time()
         cached = AKShareClient._stock_data_cache.get(key)
         if cached is not None and (now_ts - cached[0]) < AKShareClient._STOCK_DATA_TTL:

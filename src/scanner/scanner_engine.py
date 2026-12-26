@@ -176,6 +176,14 @@ class ScannerEngine:
         if df.empty:
             return [], {"error": "全市场行情数据获取失败"}
 
+        cache_status = self.market_cache.get_cache_status()
+        stocks_status = cache_status.get("stocks", {})
+        if stocks_status.get("cached") and stocks_status.get("expired"):
+            return [], {
+                "error": "全市场行情刷新失败，仅有过期行情缓存；本次不生成新候选",
+                "cache_status": cache_status,
+            }
+
         total_count = len(df)
 
         # 全局排除
@@ -304,7 +312,7 @@ class ScannerEngine:
             "filtered": len(df),
             "candidates_count": len(candidates),
             "elapsed_seconds": round(elapsed, 2),
-            "cache_status": self.market_cache.get_cache_status(),
+            "cache_status": cache_status,
         }
         if theme_info:
             scan_info.update({

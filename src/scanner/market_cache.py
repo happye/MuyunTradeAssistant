@@ -226,6 +226,10 @@ _EFINANCE_COLUMN_MAP = {
 }
 
 
+class _SinaSweepUnavailable(RuntimeError):
+    """An explicit source block or timeout; do not repeat this sweep now."""
+
+
 class MarketCache:
     """全市场行情数据缓存
 
@@ -398,11 +402,18 @@ class MarketCache:
                 and _within_ttl(MarketCache._shared_fail_ts, MarketCache.FAIL_COOLDOWN_SECONDS)):
             logger.warning("MarketCache: 双源失败冷却中(60秒内)，本次跳过全市场拉取")
             return pd.DataFrame()
-        # 主数据源：新浪财经API（偶发返回空，重试2次；连续3次空才判源失效）
+        # 主数据源：偶发空保留重试；明确限流/超时立即尝试备用源。
         import time as _t
         df = None
         for attempt in range(3):
-            df = self._fetch_sina_market()
+            try:
+                df = self._fetch_sina_market()
+            except _SinaSweepUnavailable as exc:
+                logger.warning(
+                    f"MarketCache: 新浪API并行获取异常，拒绝本轮不完整快照: {exc}；"
+                    "本次不重复全量分页，尝试efinance备用源")
+                df = None
+                break
             if df is not None and not df.empty:
                 break
             if attempt < 2:
@@ -411,7 +422,7 @@ class MarketCache:
             if self._accept_snapshot(df, f"新浪源, 第{attempt+1}次"):
                 return df
 
-        # 新浪3次都空 → 试 efinance 兜底（不锁死，每次都试，避免偶发失败放大）
+        # 新浪明确不可用或合法重试均失败 → 试 efinance 备用源。
         df = self._fetch_efinance_market()
         if df is not None and not df.empty:
             if self._accept_snapshot(df, "efinance备用"):
@@ -444,7 +455,7 @@ class MarketCache:
         字段齐全：涨跌幅、换手率、市盈率、市净率、总市值等
 
         Returns:
-            标准化后的DataFrame，失败返回None
+            标准化后的DataFrame，其他失败返回None；明确限流/超时抛 _SinaSweepUnavailable。
         """
         import requests as _requests
         from src.data.timeout_call import ParallelTimeout, run_parallel_with_deadline
@@ -465,8 +476,12 @@ class MarketCache:
                     f"{base_url}?page={page}&num={PAGE_SIZE}{COMMON_PARAMS}",
                     timeout=30, headers=HEADERS,
                 )
+            except _requests.exceptions.Timeout as exc:
+                raise _SinaSweepUnavailable(f"第{page}页请求超时") from exc
             except Exception as exc:
                 raise RuntimeError(f"第{page}页请求失败: {type(exc).__name__}") from exc
+            if resp.status_code in (403, 429, 503):
+                raise _SinaSweepUnavailable(f"第{page}页 HTTP {resp.status_code}")
             if resp.status_code != 200:
                 raise RuntimeError(f"第{page}页 HTTP {resp.status_code}")
             try:
@@ -508,10 +523,14 @@ class MarketCache:
                     f"MarketCache: 新浪API并行获取超时(45s)，放弃剩余页"
                     f"(已完成{_done}/{total_pages}页，将换efinance源重拉)"
                 )
-                return None
+                raise _SinaSweepUnavailable(f"分页总预算超时（{_done}/{total_pages}页）") from e
+            except _SinaSweepUnavailable:
+                raise
             except Exception as e:
                 logger.error(f"MarketCache: 新浪API并行获取异常，拒绝本轮不完整快照: {e}")
                 return None
+        except _SinaSweepUnavailable:
+            raise
         except Exception as e:
             logger.error(f"MarketCache: 新浪API并行获取异常，拒绝本轮不完整快照: {e}")
             return None

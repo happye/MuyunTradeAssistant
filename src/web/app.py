@@ -65,8 +65,11 @@ def _scan_work(rule="healthy_pullback", theme=None):
     candidates, info = _scanner.quick_scan(
         rule_name=rule, market_query=theme, exclude_codes=exclude
     )
-    return {"candidates": candidates, "info": info, "count": len(candidates),
-            "account_warnings": account_warnings}
+    result = {"candidates": candidates, "info": info, "count": len(candidates),
+              "account_warnings": account_warnings}
+    if "error" in info:
+        result["error"] = info["error"]
+    return result
 
 
 def _analyze_work(code):

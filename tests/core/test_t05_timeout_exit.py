@@ -191,8 +191,12 @@ elif CASE in ("industry_outer", "industry_chain_sections", "industry_commodity_s
     metrics, status = data_provider.get_industry_metrics("600000", "测试行业")
     outcome = {"metrics_is_none": metrics is None, "status": status}
 elif CASE == "sina_parallel":
-    value = market_cache.MarketCache()._fetch_sina_market()
-    outcome = {"value_is_none": value is None, "value_repr": repr(value)}
+    try:
+        value = market_cache.MarketCache()._fetch_sina_market()
+    except market_cache._SinaSweepUnavailable:
+        outcome = {"explicit_sweep_unavailable": True}
+    else:
+        outcome = {"explicit_sweep_unavailable": False, "value_repr": repr(value)}
 else:
     result = source_check._probe_t("t05_probe", slow_worker, timeout=0.05)
     outcome = {"ok": result.get("ok"), "error": str(result.get("error"))}
@@ -270,7 +274,7 @@ def _assert_timeout_semantics(case, record):
             "%s semantic precondition failed, not the exit assertion: %r" % (case, record)
         )
     elif case == "sina_parallel":
-        assert record.get("value_is_none") is True, (
+        assert record.get("explicit_sweep_unavailable") is True, (
             "sina_parallel semantic precondition failed, not the exit assertion: %r" % (record,)
         )
     else:
