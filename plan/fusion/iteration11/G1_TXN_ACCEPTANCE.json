@@ -1,0 +1,46 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_G1_TRANSACTION_MATRIX_SUPPORTED_SCOPE",
+  "task_ids": [
+    "V1-G1-TRANSACTION-MATRIX"
+  ],
+  "base_commit": "532e9552097da164be04735a896a0b4e4520744d",
+  "contract_commit": null,
+  "contract_reference": "第十一轮 G1-TXN-1 合同；用户批准按原看板推进",
+  "delivery_commit": "83a4731472fbdea9dc6681e5dd3a7cf006441050",
+  "roles": {
+    "implementation": "Dot三个原生GPT-6.2 Sol Ultra与主控",
+    "independent_review": "两名助手独立源码、红绿和原生入口复核",
+    "model_metadata_verified": false
+  },
+  "accepted_scope": [
+    "真实隔离账本及数量级确认：建议簿记保存失败后的部分/全量成交恢复",
+    "全卖投影删除持仓时仅允许同已入账成交的簿记补写，不新增事件",
+    "错误数量/价格/费用/日期/遗漏数量保持原待确认、三文件字节不变；真正孤立建议旧拒绝",
+    "交易已入账但投影/簿记状态不同，用户收到准确提示",
+    "实际部分成交后投影故障时today/l/la/chat读取同一账户版本、700股、103595现金；正确恢复不重复记账",
+    "既有部分/重复/异常/进程内串行成交矩阵兼容；不扩跨进程写入或资金规则"
+  ],
+  "validation": {
+    "runner": "plan/fusion/iteration9/review_test_runner.py",
+    "red_on_base": "真实落盘4例3红1绿；遗漏数量负例另1红",
+    "green_related": "原先169相关通过；最终36定向通过（含所有新经济参数及遗漏数量），network0/subprocess0/real_state0",
+    "full_final_tree": "5348 passed、14 skipped、0失败、exit0；705网络与12子进程尝试被守卫拦截、real_state0、保护哈希/知识文件集合不变",
+    "repl_smoke": "真实temp账户、原生pos confirm/today/l/la/chat；数据和分析引擎外源fixture，不代表投资建议或真实模型效果",
+    "independent_review": "两名子智能体核共享原成交判据、核错误经济参数无新事件/原提案不误作废、全量前有限修复无阻断",
+    "not_verified": "实盘/真实持仓、跨进程竞争（合同排除）、资金规则及跨候选分配"
+  },
+  "known_followups": [
+    "V1-G5-CASH-NAV 实际日期、价格资格与现金预算",
+    "V1-G2-RESEARCH-READ 计划读取",
+    "V1-G2-PACKET 多入口行动包一致"
+  ],
+  "progress": {
+    "engineering": "47/98→50/98",
+    "acceptance": "42/111→45/111",
+    "contract_index": "42.9%→45.8% lower",
+    "closed": "19/47→20/47"
+  },
+  "remaining": "G1-TXN-1核定支持成交场景闭合；不关闭其他组合资金/跨进程条款。"
+}

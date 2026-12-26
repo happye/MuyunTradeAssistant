@@ -1,9 +1,8 @@
 # 融合项目恢复入口
 
-## 当前：2026-12-26 Dot 云端主控，第十一轮 G5-SOLVER-1 已验收
+## 当前：2026-12-26 Dot 云端主控，第十一轮 G1-TXN-1 已验收
 
-- 最近交付：优先行情 N1–N4 及财经 RAG V2 的已验证工程切片，见 [第十一轮计划](iteration11/PLAN.md#9-2026-12-26-优化及本轮验收)。G5-SOLVER-1 库层 + 账本合同见 [回执](iteration11/G5_SOLVER_ACCEPTANCE.json)；工程47/98、验收42/111、19/47闭合、确认下界42.9%。
-- 下一步：G1-TXN-1，先复现全仓成交投影已完成但建议簿记失败后错误拒绝恢复，按原合同处理，不改实盘、不扩展范围。
-- 阻断：外部真实原件、DeepSeek密钥解锁、独立人工证据、实际交易日时间及异机测试分别保留；不以离线测试替代。
-- 恢复：核 main/工作树 → AGENTS → PLAN → check_progress --check；需要本地HTML最新视图时执行 check_progress.py --render 再 --check。
-- 不重复派工、不覆盖用户文件、不追加无关功能；完成范围逐卡提交。历史接续段见 Git 历史。
+- 最近交付：优先新行情/RAG有限切片、G5-SOLVER-1、G1-TXN-1；[计划](iteration11/PLAN.md)及[G1回执](iteration11/G1_TXN_ACCEPTANCE.json)。工程50/98，验收45/111，20/47闭合。
+- 下一步：G2-READ-1（只读计划列表复用研究视图精确接受版本判断）；随后G5-CASHNAV-1，按既有合同。
+- 阻断：外部真实原件、DeepSeek密钥、独立人工证据、实际交易时间及异机测试如实保留。
+- 恢复：核main/工作树→AGENTS→PLAN→check_progress.py --render、--check（生成HTML仅本地展示）；禁止重复派工、不改用户真实文件、不自主扩大范围。

@@ -203,40 +203,42 @@
       },
       "phase": "S3",
       "engineering": {
-        "status": "unknown",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G1整体仍部分完成，不扩大T01限定范围"
+          },
+          {
+            "path": "plan/fusion/iteration11/G1_TXN_ACCEPTANCE.json",
+            "anchor": "核定成交矩阵、幂等补记与真实跨入口测试"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G1-TXN-1 真实隔离账户与公开入口、异常恢复、独立验收通过"
       },
       "acceptance": {
-        "status": "unmet",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G1整体仍部分完成，不扩大T01限定范围"
+          },
+          {
+            "path": "plan/fusion/iteration11/G1_TXN_ACCEPTANCE.json",
+            "anchor": "核定成交矩阵、幂等补记与真实跨入口测试"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G1-TXN-1 真实隔离账户与公开入口、异常恢复、独立验收通过"
       },
-      "blockers": [
-        {
-          "type": "verification",
-          "reason": "先列既有成交场景和已验映射，未覆盖者才补反例与实现。",
-          "release_condition": "核定的部分成交、异常恢复和并发更新场景不丢失/重复成交事实，各业务入口一致；组合资金规则另计G5。"
-        }
-      ],
+      "blockers": [],
       "depends_on": [
         "V1-G1-READ",
         "V1-G1-OBS-PROPOSAL",
         "V1-G1-FINITE"
       ],
-      "next_action": "先列既有成交场景和已验映射，未覆盖者才补反例与实现。"
+      "next_action": "已闭合；资金规则归V1-G5-CASH-NAV，跨进程竞争不在本卡。"
     },
     {
       "id": "V1-G2-ENTRY",
@@ -3227,6 +3229,57 @@
       },
       "evidence": [
         "plan/fusion/iteration11/G5_SOLVER_ACCEPTANCE.json"
+      ]
+    },
+    {
+      "id": "G1-TXN-1-20261226",
+      "date": "2026-12-26",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G1-TRANSACTION-MATRIX"
+      ],
+      "reason": "真实成交异常恢复与跨入口事实一致性独立验收通过。工程+3，验收+3，20/47闭合；不扩资金规则或跨进程范围。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 47,
+          "unknown": 46,
+          "lower": 47.95918367346939,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 42,
+          "unknown": 5,
+          "lower": 37.83783783783784,
+          "upper": 42.34234234234234
+        },
+        "lower": 42.89851075565362,
+        "upper": 68.6201507630079,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 50,
+          "unknown": 43,
+          "lower": 51.02040816326531,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 45,
+          "unknown": 5,
+          "lower": 40.54054054054054,
+          "upper": 45.04504504504504
+        },
+        "lower": 45.780474351902924,
+        "upper": 69.97150211435925,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G1_TXN_ACCEPTANCE.json"
       ]
     }
   ],
