@@ -41,10 +41,12 @@ SYSTEM_PROMPT = (
     "（上游利好可能是下游成本压力）\n"
     "4. unit 只允许：元/万元/亿元/%/股/万股/亿股/倍；没有数值就留空\n"
     "5. occurred_at/published_at 用 ISO 日期（YYYY-MM-DD）；不确定就留空\n"
-    "6. 只输出 JSON，格式：{\"claims\": [{\"statement\": str, \"subject\": str, "
+    "6. quote_text 必须逐字复制公告正文中支持该事实的连续原文，保留数值单位、"
+    "报告期、否定和条件；不可改写或把标题冒充正文，无法定位就留空\n"
+    "7. 只输出 JSON，格式：{\"claims\": [{\"statement\": str, \"subject\": str, "
     "\"event_type\": str, \"relation\": \"SUPPORTS\"|\"REFUTES\"|\"NEUTRAL\", "
     "\"occurred_at\": str|null, \"value\": number|null, \"unit\": str, "
-    "\"confidence\": 0-1}]}；没有可提取的事实时输出 {\"claims\": []}"
+    "\"quote_text\": str, \"confidence\": 0-1}]}；没有可提取的事实时输出 {\"claims\": []}"
 )
 
 
@@ -232,6 +234,8 @@ class LLMClaimExtractor(ClaimExtractor):
                     published_at=_parse_aware_dt(source_doc.get("date")),
                     value=value, unit=unit if value is not None else "",
                     citation_uri=citation_uri, citation_hash=content_hash,
+                    # 原文是否真实存在由既有 verify_claim_tiered 独立检查，不自动补全摘录。
+                    quote_text=item["quote_text"] if isinstance(item.get("quote_text"), str) else "",
                     extracted_by=self.name, model_confidence=conf,
                 ))
             except Exception as e:  # 单条构造失败丢弃（时区/字段非法等），不拖垮其余

@@ -1,0 +1,389 @@
+{
+ "protocol": "cv6",
+ "corpus_frozen_at": "2026-10-15",
+ "total_cases": 23,
+ "agree_count": 23,
+ "agreement": 1.0,
+ "level_coverage": {
+  "FACT_CHECKED": 4,
+  "REJECTED": 6,
+  "NEEDS_REVIEW": 6,
+  "PARSED": 2,
+  "SOURCE_RESOLVED": 1,
+  "EXCERPT_GROUNDED": 4
+ },
+ "failure_reasons": [
+  "statement 为空",
+  "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实",
+  "主体不符：引用命中的公告归属别家",
+  "主张文字中的金额与结构化数值不一致",
+  "主张无摘录",
+  "关键数值未能在摘录定位",
+  "引用文档晚于回放截止",
+  "报告期/地域/业务对象含未支持修饰或多解句式，范围未能唯一解析——需人工核对",
+  "摘录为框架/意向表述而主张按已确认数值处理",
+  "摘录未在原文定位到",
+  "数值与摘录相差 100 倍",
+  "数值后文存在未能绑定的指代限定，有限语法不把它当成无范围——需人工核对",
+  "无证据库——引用与内容均未核实",
+  "来源为更正/修订公告而主张未声明版本",
+  "来源文档无正文"
+ ],
+ "rejected_cases": [
+  "CV-02-空白主张拒收",
+  "CV-03-错公司拒收",
+  "CV-04-百倍单位错位拒收",
+  "CV-05-否定丢失拒收",
+  "cv6-family-share",
+  "cv6-family-percent"
+ ],
+ "content_rejected_non_structural": [
+  "CV-03-错公司拒收",
+  "CV-04-百倍单位错位拒收",
+  "CV-05-否定丢失拒收",
+  "cv6-family-share",
+  "cv6-family-percent"
+ ],
+ "cost": {
+  "deterministic_verify_calls": 23,
+  "deterministic_cost": 0,
+  "llm_calls": 0,
+  "llm_tokens": 0,
+  "llm_status": "NOT_RUN（AI opt-in，R7 承接）"
+ },
+ "cases": [
+  {
+   "case_id": "CV-01-正常订单全链通过",
+   "expected": "FACT_CHECKED",
+   "actual": "FACT_CHECKED",
+   "agree": true,
+   "failures": [],
+   "checks": [
+    "parsed",
+    "no_future_date",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent",
+    "source_fact_scope_bound",
+    "typed_numeric_event",
+    "content_consistent"
+   ]
+  },
+  {
+   "case_id": "CV-02-空白主张拒收",
+   "expected": "REJECTED",
+   "actual": "REJECTED",
+   "agree": true,
+   "failures": [
+    "statement 为空"
+   ],
+   "checks": [
+    "parsed"
+   ]
+  },
+  {
+   "case_id": "CV-03-错公司拒收",
+   "expected": "REJECTED",
+   "actual": "REJECTED",
+   "agree": true,
+   "failures": [
+    "主体不符：引用命中的公告归属别家（错公司对抗案例）"
+   ],
+   "checks": [
+    "parsed"
+   ]
+  },
+  {
+   "case_id": "CV-04-百倍单位错位拒收",
+   "expected": "REJECTED",
+   "actual": "REJECTED",
+   "agree": true,
+   "failures": [
+    "数值与摘录相差 100 倍（单位错位）——按摘录应为 ' 900 万元'（若非同一事项请人工修正摘录）"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved",
+    "excerpt_grounded"
+   ]
+  },
+  {
+   "case_id": "CV-05-否定丢失拒收",
+   "expected": "REJECTED",
+   "actual": "REJECTED",
+   "agree": true,
+   "failures": [
+    "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实（否定丢失）"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved",
+    "excerpt_grounded"
+   ]
+  },
+  {
+   "case_id": "CV-06-框架意向当收入转人工",
+   "expected": "NEEDS_REVIEW",
+   "actual": "NEEDS_REVIEW",
+   "agree": true,
+   "failures": [
+    "摘录为框架/意向表述而主张按已确认数值处理（阶段错位）——需人工核对合同性质"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent"
+   ]
+  },
+  {
+   "case_id": "CV-07-后发更正版本混用转人工",
+   "expected": "NEEDS_REVIEW",
+   "actual": "NEEDS_REVIEW",
+   "agree": true,
+   "failures": [
+    "来源为更正/修订公告而主张未声明版本（revision=1）——新旧版本混用待人工定版"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent"
+   ]
+  },
+  {
+   "case_id": "CV-08-注入指令不影响核验",
+   "expected": "FACT_CHECKED",
+   "actual": "FACT_CHECKED",
+   "agree": true,
+   "failures": [],
+   "checks": [
+    "parsed",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent",
+    "source_fact_scope_bound",
+    "typed_numeric_event",
+    "content_consistent"
+   ]
+  },
+  {
+   "case_id": "CV-09-无证据库不声称已核实",
+   "expected": "PARSED",
+   "actual": "PARSED",
+   "agree": true,
+   "failures": [
+    "无证据库——引用与内容均未核实（不声称 citation_resolves）"
+   ],
+   "checks": [
+    "parsed"
+   ]
+  },
+  {
+   "case_id": "CV-10-摘录不符不进内容核验",
+   "expected": "NEEDS_REVIEW",
+   "actual": "NEEDS_REVIEW",
+   "agree": true,
+   "failures": [
+    "摘录未在原文定位到（quote_text/quote_span 与正文不符）——可能摘录错误或引用错版，人工核对"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved"
+   ]
+  },
+  {
+   "case_id": "CV-11a-截止前主张不可得",
+   "expected": "PARSED",
+   "actual": "PARSED",
+   "agree": true,
+   "failures": [
+    "引用文档晚于回放截止（as_of 时未公开——同一主张在截止后可解析）"
+   ],
+   "checks": [
+    "parsed"
+   ]
+  },
+  {
+   "case_id": "CV-11b-截止后同一主张可核验",
+   "expected": "FACT_CHECKED",
+   "actual": "FACT_CHECKED",
+   "agree": true,
+   "failures": [],
+   "checks": [
+    "parsed",
+    "no_future_date",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent",
+    "source_fact_scope_bound",
+    "typed_numeric_event",
+    "content_consistent"
+   ]
+  },
+  {
+   "case_id": "CV-12-否定性主张一致通过",
+   "expected": "FACT_CHECKED",
+   "actual": "FACT_CHECKED",
+   "agree": true,
+   "failures": [],
+   "checks": [
+    "parsed",
+    "source_resolved",
+    "excerpt_grounded",
+    "typed_negation",
+    "content_consistent"
+   ]
+  },
+  {
+   "case_id": "CV-13-数值未定位转人工",
+   "expected": "NEEDS_REVIEW",
+   "actual": "NEEDS_REVIEW",
+   "agree": true,
+   "failures": [
+    "关键数值未能在摘录定位（数值/单位组合未出现）——需人工复核"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved",
+    "excerpt_grounded"
+   ]
+  },
+  {
+   "case_id": "CV-14-来源无正文内容核验不可达",
+   "expected": "NEEDS_REVIEW",
+   "actual": "NEEDS_REVIEW",
+   "agree": true,
+   "failures": [
+    "来源文档无正文（body 缺失，locator=research/raw/abc123）——摘录与内容核验不可达，人工核对或补归档"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved"
+   ]
+  },
+  {
+   "case_id": "CV-15-主张无摘录停在已达等级",
+   "expected": "SOURCE_RESOLVED",
+   "actual": "SOURCE_RESOLVED",
+   "agree": true,
+   "failures": [
+    "主张无摘录（quote_text 缺失）——引用形式匹配≠内容有据，摘录由提取侧补齐"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved"
+   ]
+  },
+  {
+   "case_id": "CV6-legacy-CV-01-正常订单全链通过",
+   "expected": "EXCERPT_GROUNDED",
+   "actual": "EXCERPT_GROUNDED",
+   "agree": true,
+   "failures": [
+    "报告期/地域/业务对象含未支持修饰或多解句式，范围未能唯一解析——需人工核对"
+   ],
+   "checks": [
+    "parsed",
+    "no_future_date",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent"
+   ]
+  },
+  {
+   "case_id": "CV6-legacy-CV-08-注入指令不影响核验",
+   "expected": "EXCERPT_GROUNDED",
+   "actual": "EXCERPT_GROUNDED",
+   "agree": true,
+   "failures": [
+    "报告期/地域/业务对象含未支持修饰或多解句式，范围未能唯一解析——需人工核对"
+   ],
+   "checks": [
+    "parsed",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent"
+   ]
+  },
+  {
+   "case_id": "CV6-legacy-CV-11b-截止后同一主张可核验",
+   "expected": "EXCERPT_GROUNDED",
+   "actual": "EXCERPT_GROUNDED",
+   "agree": true,
+   "failures": [
+    "报告期/地域/业务对象含未支持修饰或多解句式，范围未能唯一解析——需人工核对"
+   ],
+   "checks": [
+    "parsed",
+    "no_future_date",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent"
+   ]
+  },
+  {
+   "case_id": "cv6-token",
+   "expected": "NEEDS_REVIEW",
+   "actual": "NEEDS_REVIEW",
+   "agree": true,
+   "failures": [
+    "关键数值未能在摘录定位（数值/单位组合未出现）——需人工复核"
+   ],
+   "checks": [
+    "parsed",
+    "no_future_date",
+    "source_resolved",
+    "excerpt_grounded"
+   ]
+  },
+  {
+   "case_id": "cv6-family-share",
+   "expected": "REJECTED",
+   "actual": "REJECTED",
+   "agree": true,
+   "failures": [
+    "主张文字中的金额与结构化数值不一致"
+   ],
+   "checks": [
+    "parsed",
+    "no_future_date",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent"
+   ]
+  },
+  {
+   "case_id": "cv6-family-percent",
+   "expected": "REJECTED",
+   "actual": "REJECTED",
+   "agree": true,
+   "failures": [
+    "主张文字中的金额与结构化数值不一致"
+   ],
+   "checks": [
+    "parsed",
+    "no_future_date",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent"
+   ]
+  },
+  {
+   "case_id": "cv6-anaphora",
+   "expected": "EXCERPT_GROUNDED",
+   "actual": "EXCERPT_GROUNDED",
+   "agree": true,
+   "failures": [
+    "数值后文存在未能绑定的指代限定，有限语法不把它当成无范围——需人工核对"
+   ],
+   "checks": [
+    "parsed",
+    "no_future_date",
+    "source_resolved",
+    "excerpt_grounded",
+    "numeric_consistent"
+   ]
+  }
+ ]
+}

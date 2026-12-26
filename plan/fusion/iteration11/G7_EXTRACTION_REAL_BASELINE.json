@@ -1,0 +1,198 @@
+{
+  "schema": "g7-extraction-baseline.v1",
+  "status": "OFFLINE_DIAGNOSTIC_ONLY",
+  "input_sha256": "25b8ebfab0e7112e55b65c9bcddebc2c739f2b3135ab582a42b3b54420da4f67",
+  "n_documents": 7,
+  "total_chars": 28827,
+  "claims": 7,
+  "numeric_claims": 0,
+  "level_counts": {
+    "REJECTED": 5,
+    "EXCERPT_GROUNDED": 2
+  },
+  "native_cache_miss_calls_first_pass": 7,
+  "native_cache_miss_calls_after_repeat": 7,
+  "elapsed_s": 0.0013,
+  "provider_requests": 0,
+  "paid_tokens": 0,
+  "paid_cost": 0,
+  "cost_per_correct_new_fact": null,
+  "accuracy": null,
+  "rows": [
+    {
+      "id": "000002_2024Q1",
+      "input_characters": 3959,
+      "claim_count": 1,
+      "numeric_claims": 0,
+      "claims": [
+        {
+          "statement": "万科A 2024Q1定期报告（预选原文页）",
+          "value": null,
+          "unit": "",
+          "confidence": null,
+          "excerpt_length": 500,
+          "level": "REJECTED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实（否定丢失）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "000002_2024Q2",
+      "input_characters": 6276,
+      "claim_count": 1,
+      "numeric_claims": 0,
+      "claims": [
+        {
+          "statement": "万科A 2024Q2定期报告（预选原文页）",
+          "value": null,
+          "unit": "",
+          "confidence": null,
+          "excerpt_length": 500,
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "000002_2024Q3",
+      "input_characters": 4531,
+      "claim_count": 1,
+      "numeric_claims": 0,
+      "claims": [
+        {
+          "statement": "万科A 2024Q3定期报告（预选原文页）",
+          "value": null,
+          "unit": "",
+          "confidence": null,
+          "excerpt_length": 500,
+          "level": "REJECTED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实（否定丢失）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "600519_2024Q1",
+      "input_characters": 3594,
+      "claim_count": 1,
+      "numeric_claims": 0,
+      "claims": [
+        {
+          "statement": "贵州茅台 2024Q1定期报告（预选原文页）",
+          "value": null,
+          "unit": "",
+          "confidence": null,
+          "excerpt_length": 500,
+          "level": "REJECTED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实（否定丢失）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "600519_2024Q2",
+      "input_characters": 6088,
+      "claim_count": 1,
+      "numeric_claims": 0,
+      "claims": [
+        {
+          "statement": "贵州茅台 2024Q2定期报告（预选原文页）",
+          "value": null,
+          "unit": "",
+          "confidence": null,
+          "excerpt_length": 500,
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "600519_2024Q3",
+      "input_characters": 2804,
+      "claim_count": 1,
+      "numeric_claims": 0,
+      "claims": [
+        {
+          "statement": "贵州茅台 2024Q3定期报告（预选原文页）",
+          "value": null,
+          "unit": "",
+          "confidence": null,
+          "excerpt_length": 500,
+          "level": "REJECTED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实（否定丢失）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "600519_2023Q1",
+      "input_characters": 1575,
+      "claim_count": 1,
+      "numeric_claims": 0,
+      "claims": [
+        {
+          "statement": "贵州茅台 2023Q1定期报告（预选原文页）",
+          "value": null,
+          "unit": "",
+          "confidence": null,
+          "excerpt_length": 500,
+          "level": "REJECTED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实（否定丢失）"
+          ]
+        }
+      ]
+    }
+  ]
+}
