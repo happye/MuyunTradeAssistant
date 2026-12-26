@@ -4789,31 +4789,57 @@ def plan2_command(rest: list):
     """
     from src.data.horizon_plans import HorizonPlanStore
     store = HorizonPlanStore()
-    if store.corrupted:
-        console.print("[red]⚠ horizon_plans.json 读取失败（损坏保护生效）——"
-                      "本次按空处理且不会覆盖原文件，请手工检查该文件[/red]")
     rest = [p for p in (rest or []) if p.strip()]
     if not rest:
-        plans = store.list_plans()
+        from rich.text import Text
+        from src.core.research_application import describe_plan_slot
+        status, data, gaps = store.read_snapshot()
         console.print("\n[bold cyan]📋 计划V2（中期/长期投资计划）[/bold cyan]")
-        if not plans and not store.list_candidates():
+        if status in ("CORRUPT", "UNREADABLE"):
+            for gap in gaps:
+                console.print(Text(gap, style="yellow"))
+            return
+        if status == "EMPTY":
             console.print("  （还没有计划——plan2 <代码> mid|long <意图描述> 新建）")
             return
-        for p in plans:
-            status = "已激活" if p.activated else "草稿（未激活——只产出复核建议）"
-            console.print(f"  {p.security_id} [{p.horizon.value}] {status} "
-                          f"r{p.revision} ｜ {p.intent[:50]}")
-        # K0c/A1：候选草稿可见（新材料研究产生——不覆盖已接受版本，等显式切换）
-        for c in store.list_candidates():
-            console.print(f"  {c.security_id} [{c.horizon.value}] [yellow]候选草稿"
-                          f"（新材料研究产生——当前接受版本保持 active）[/yellow] "
-                          f"r{c.revision} ｜ {c.intent[:50]}")
-        if store.list_candidates():
-            console.print("  [yellow]plan2 accept <代码> [mid|long] 切换到候选版本"
-                          "（原子替换+接受引用刷新）[/yellow]")
+        plans, refs, candidates = (data.get(n, {}) for n in ("plans", "accepted_refs", "candidates"))
+        has_candidate = False
+        for key in sorted(set(plans) | set(refs) | set(candidates)):
+            sid, sep, horizon = key.partition(":")
+            if not sep or not sid or horizon not in ("MID", "LONG"):
+                console.print(Text(f"  槽位 {key} 无法辨识，待核对修复", style="yellow"))
+                continue
+            tag = f"  {sid} [{horizon}]"
+            entry, plan = describe_plan_slot(plans.get(key), sid, horizon, refs.get(key),
+                present=key in plans, ref_present=key in refs)
+            active = plan is not None and plan.activated and entry["accepted"]
+            if plan is not None:
+                if active:
+                    phase = "已激活（已接受当前精确版本）"
+                elif plan.activated or entry["accepted"]:
+                    phase = "接受或激活状态待核"
+                else:
+                    phase = "草稿（未激活——只产出复核建议）"
+                console.print(Text(f"{tag} {phase} r{plan.revision} ｜ {plan.intent[:50]}"))
+            for gap in entry["gaps"]:
+                console.print(Text(f"{tag} 主计划：{gap}", style="yellow"))
+            if key in candidates:
+                cand_entry, cand = describe_plan_slot(candidates[key], sid, horizon, present=True)
+                if cand is not None:
+                    note = ("当前接受版本保持 active" if active else "主版本接受状态未核实")
+                    console.print(Text(f"{tag} 候选草稿（未接受；{note}） r{cand.revision} ｜ {cand.intent[:50]}", style="yellow"))
+                    if plan is not None and not entry["gaps"]:
+                        has_candidate = True
+                for gap in cand_entry["gaps"]:
+                    console.print(Text(f"{tag} 候选草稿：{gap}", style="yellow"))
+        if has_candidate:
+            console.print("  [yellow]plan2 accept <代码> [mid|long] 切换到候选版本（原子替换+接受引用刷新）[/yellow]")
         console.print("  [dim]plan2 accept <代码> 确认激活[/dim]")
         return
 
+    if store.corrupted:
+        console.print("[red]⚠ horizon_plans.json 读取失败（损坏保护生效）——"
+                      "本次按空处理且不会覆盖原文件，请手工检查该文件[/red]")
     # 双序兼容（审查 P0）：plan2 accept <代码> [mid|long] 与 plan2 <代码> accept 等价
     if rest[0].lower() in ("accept", "rm") and len(rest) > 1:
         rest = [rest[1], rest[0]] + rest[2:]  # 动作统一换到第二位

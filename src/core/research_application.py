@@ -38,6 +38,41 @@ RESEARCH_APPLICATION_VERSION = "g3.research_application_v2"
 UNSUPPORTED_ENTRYPOINTS = ("chat", "web", "tui")
 
 
+def describe_plan_slot(raw, sid, horizon, ref=None, *, present=False, ref_present=False):
+    """Read-only shared slot identity and exact accepted-version description."""
+    from src.core.decision_policy import HorizonPlan
+    entry = {"has_plan": present, "accepted": False,
+             "accepted_ref": ref, "assessment_status": "UNESTABLISHED",
+             "assessment_gaps": [], "gaps": []}
+    if raw is None:
+        if present:
+            entry["assessment_status"] = "REVIEW_REQUIRED"
+            entry["gaps"].append("计划槽存在但记录为空，待核对修复")
+        if ref_present:
+            entry["gaps"].append("接受引用没有对应主计划")
+        return entry, None
+    try:
+        plan = HorizonPlan.model_validate(raw)
+        if plan.security_id != sid or plan.horizon.value != horizon:
+            raise ValueError("slot identity mismatch")
+    except Exception:
+        entry["assessment_status"] = "REVIEW_REQUIRED"
+        entry["gaps"].append("计划记录损坏或证券/周期与槽位错配")
+        return entry, None
+    entry.update(plan_id=plan.plan_id, revision=plan.revision,
+                 content_hash=plan.content_hash(), snapshot_id=plan.snapshot_id,
+                 assessment_id=plan.assessment_id, activated=plan.activated)
+    if isinstance(ref, dict):
+        entry["accepted"] = (ref.get("plan_id") == plan.plan_id
+                             and ref.get("revision") == plan.revision
+                             and ref.get("content_hash") == plan.content_hash())
+        if not entry["accepted"]:
+            entry["gaps"].append("接受引用与计划精确版本不一致")
+    elif ref_present:
+        entry["gaps"].append("接受引用记录损坏")
+    return entry, plan
+
+
 class ResearchRunResult(BaseModel):
     """一次研究运行的回执（CLI 渲染与 --json 共用同一数据——跨入口一致）。"""
     model_config = ConfigDict(extra="allow")
@@ -146,7 +181,6 @@ class ResearchApplicationService:
         No account, quote, archive, fetch or write channel is used. Candidates are
         independent display records and never replace the accepted main slot.
         """
-        from src.core.decision_policy import HorizonPlan
         from src.core.research_service import RESEARCH_SERVICE_VERSION
         from src.core.shadow_diff import _load_verified_assessment
 
@@ -160,35 +194,9 @@ class ResearchApplicationService:
             return view
 
         def describe(raw, horizon, ref=None, *, present=False, ref_present=False):
-            entry = {"has_plan": present, "accepted": False,
-                     "accepted_ref": ref, "assessment_status": "UNESTABLISHED",
-                     "assessment_gaps": [], "gaps": []}
-            if raw is None:
-                if present:
-                    entry["assessment_status"] = "REVIEW_REQUIRED"
-                    entry["gaps"].append("计划槽存在但记录为空，待核对修复")
-                if ref_present:
-                    entry["gaps"].append("接受引用没有对应主计划")
+            entry, plan = describe_plan_slot(raw, sid, horizon, ref, present=present, ref_present=ref_present)
+            if plan is None:
                 return entry
-            try:
-                plan = HorizonPlan.model_validate(raw)
-                if plan.security_id != sid or plan.horizon.value != horizon:
-                    raise ValueError("slot identity mismatch")
-            except Exception:
-                entry["assessment_status"] = "REVIEW_REQUIRED"
-                entry["gaps"].append("计划记录损坏或证券/周期与槽位错配")
-                return entry
-            entry.update(plan_id=plan.plan_id, revision=plan.revision,
-                         content_hash=plan.content_hash(), snapshot_id=plan.snapshot_id,
-                         assessment_id=plan.assessment_id, activated=plan.activated)
-            if isinstance(ref, dict):
-                entry["accepted"] = (ref.get("plan_id") == plan.plan_id
-                                     and ref.get("revision") == plan.revision
-                                     and ref.get("content_hash") == plan.content_hash())
-                if not entry["accepted"]:
-                    entry["gaps"].append("接受引用与计划精确版本不一致")
-            elif ref_present:
-                entry["gaps"].append("接受引用记录损坏")
             asm = _load_verified_assessment(
                 plan, horizon, sid, self.assessment_store,
                 as_of=as_of, gaps=entry["assessment_gaps"])
@@ -225,7 +233,7 @@ class ResearchApplicationService:
             if raw is not None and entry["assessment_status"] != "VALID":
                 view["next_steps"].append(f"{horizon} 逻辑状态 {entry['assessment_status']}，重跑 research {sid} 复核")
             if key in candidates:
-                view["next_steps"].append(f"{horizon} 存在候选草稿，未接受不替换主计划；plan2 diff/accept 显式处理")
+                view["next_steps"].append(f"{horizon} 存在候选草稿，未接受不替换主计划；plan2 查看，plan2 accept {sid} {horizon.lower()} 显式接受")
             view["next_steps"].extend(f"{horizon} 核验节点：{check}" for check in entry.get("next_checks", []))
             view["horizons"][horizon] = entry
         return view
