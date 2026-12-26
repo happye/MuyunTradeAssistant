@@ -441,3 +441,42 @@ def test_today_without_ledger_keeps_legacy_view(tmp_path):
                           proposals_path=str(tmp_path / "proposals.json"))
     view = build_today_view(pm, account=None)
     assert view.account == []
+
+
+def test_caps_backfilled_old_lot_consumed_first_and_same_day_resell_rejected(tmp_path):
+    svc = _svc(tmp_path)
+    old, today = '2026-09-24', '2026-09-25'
+    assert all(r.ok for r in svc.opening_import(opening_cash=10000.,trade_date=old))
+    assert svc.confirm_fill('new',svc.account_version(),_fill(qty=100,price=10.,fee=0.,date=today)).ok
+    assert all(r.ok for r in svc.opening_import(trade_date=old,lots=[{
+        'security_id':'600519','quantity':100,'cost_price':8.,'acquired_at':old}]))
+    sell = _fill(action='SELL',qty=100,price=10.,fee=0.,date=today)
+    assert svc.confirm_fill('sell1',svc.account_version(),sell).status == 'ACCEPTED'
+    snap = svc.snapshot(); h = snap.holdings[0]
+    first = [(x.quantity,x.acquired_at,x.cost_price) for x in h.lots]
+    before = svc.log.path.read_bytes(); version = svc.account_version()
+    second = svc.confirm_fill('sell2',version,sell)
+    assert (first,second.status,svc.snapshot().cash_available) == ([(100,today,10.)],'REJECTED',10000.)
+    assert 'T+1' in second.reason
+    assert svc.log.path.read_bytes() == before and svc.account_version() == version
+    assert h.quantity == 100 and h.avg_cost == 10.
+
+
+def test_caps_legacy_unsellable_event_isolated_without_rewriting(tmp_path):
+    svc = _svc(tmp_path)
+    old, today = '2026-09-24', '2026-09-25'
+    assert all(r.ok for r in svc.opening_import(opening_cash=10000.,trade_date=old))
+    assert svc.confirm_fill('new',svc.account_version(),_fill(qty=100,price=10.,fee=0.,date=today)).ok
+    assert all(r.ok for r in svc.opening_import(trade_date=old,lots=[{
+        'security_id':'600519','quantity':100,'cost_price':8.,'acquired_at':old}]))
+    sell = _fill(action='SELL',qty=100,price=10.,fee=0.,date=today)
+    assert svc.confirm_fill('sell1',svc.account_version(),sell).status == 'ACCEPTED'
+    svc.log.append(AccountEvent(event_id='legacy_bad_sell2',event_type=EventType.SELL,
+        security_id='600519',trade_date=today,quantity=100,price=10.,cash_delta=1000.))
+    before=svc.log.path.read_bytes()
+    snap=svc.snapshot()
+    assert snap.data_completeness=='PARTIAL'
+    assert [(x.quantity,x.acquired_at,x.cost_price) for x in snap.holdings[0].lots]==[(100,today,10.)]
+    assert snap.cash_available==10000.
+    assert any(e.get('event_id')=='legacy_bad_sell2' and 'T+1' in e.get('reason','') for e in snap.isolated_events)
+    assert svc.log.path.read_bytes()==before

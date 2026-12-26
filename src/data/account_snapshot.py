@@ -341,6 +341,12 @@ class AccountEventLog:
                     if e.cash_delta < 0:
                         _isolate(e, f"现金方向与事件类型不符（SELL cash_delta={e.cash_delta} < 0）")
                         continue
+                    sellable = sum(lot.quantity for lot in h.lots if lot.acquired_at < e.trade_date)
+                    if q > sellable:
+                        _isolate(e, f"可卖批次不足（T+1）：可卖 {sellable} 股 < 卖出 {q} 股——整事件隔离待人工核对")
+                        continue
+                    # 补录的历史批次按获取日期先卖；账本事件本身保持原追加顺序。
+                    h.lots.sort(key=lambda lot: lot.acquired_at)
                     if cash is not None:
                         cash = cash + e.cash_delta
                     # 卖出从最早批次扣（T+1/先买先卖）
