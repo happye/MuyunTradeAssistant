@@ -1,0 +1,32 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "PARTIAL_ACCEPTANCE_T1_AND_CONTROLLED_COMBINATION",
+  "task_ids": [
+    "V1-G5-CAPS"
+  ],
+  "base_commit": "764b398f24f937cca07fc79c4ddd335e55c221c9",
+  "delivery_commit": "08bfeeab718df85a42f2dc0c710b480c027a1fdc",
+  "accepted_scope": [
+    "真实临时账本先买当日100股、后补前日100股；原追加顺序导致卖出错扣当天、第二笔错误通过、现金虚增1000元。修后按已核T+1日期稳定FIFO，第二次拒绝，现金10000不变。",
+    "历史实际已落盘矛盾记录只在重放按原N5整事件隔离并标PARTIAL，不覆盖或删除事件原件。",
+    "部分确认卖出100股释放实际现金，受控同一快照现价/净值/净现金→solve_budget→allocate_tradeable_budget；现金10000时700股主板、科创板不足最低数量明确拒绝；实际确认后现金19995、NAV99995，700+399股，均受费用与资金池约束。"
+  ],
+  "validation": {
+    "red_on_base": "两个真实T+1账本反例；2红→2绿",
+    "related": "162相关通过，1组合贯通通过；三类IO0，保护哈希与知识集合不变",
+    "full_final_tree": "5419 passed、14 skipped、0失败、exit0；{'network': 705, 'subprocess': 12, 'real_state': 0}；保护哈希不变",
+    "scope_limit": "规则夹具不冒充正式当日全市场规则；未获得完整真实交易规则、账户实际费用、冻结/可卖资格与生产可申报数量验收。"
+  },
+  "source_references": [
+    "https://docs.static.szse.cn/www/lawrules/rule/stock/trade/W020260424690713155663.pdf（深交所公开规则，2026-07-06生效）",
+    "https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml（上交所现行规则公告；附件正文云机未取得）",
+    "https://edu.sse.com.cn/tib/qa/c/4866268.shtml（2019投资者教育仅作历史参考）"
+  ],
+  "progress": {
+    "engineering": "61/98→61/98",
+    "acceptance": "53/111→53/111",
+    "closed": "23/47 unchanged"
+  },
+  "remaining": "本卡工程/验收保持原状态；原生连续研究额度已接G5-SNAPSHOT，生产可申报数量需核实际规则、账户费率、可卖/冻结等。"
+}

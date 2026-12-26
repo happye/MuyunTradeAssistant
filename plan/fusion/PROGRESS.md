@@ -510,15 +510,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：分配后的逐股数量、可卖份额与组合上限一致，部分成交/未知数据不绕过资金约束。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G5数量与组合上限
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G5数量与组合上限; [plan/fusion/iteration11/G5_CAPS_PARTIAL_ACCEPTANCE.json](../../plan/fusion/iteration11/G5_CAPS_PARTIAL_ACCEPTANCE.json)；定位：T+1账本修复及同快照离散数量受控验收；真实可申报量未核
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G5数量与组合上限
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G5数量与组合上限; [plan/fusion/iteration11/G5_CAPS_PARTIAL_ACCEPTANCE.json](../../plan/fusion/iteration11/G5_CAPS_PARTIAL_ACCEPTANCE.json)；定位：T+1账本修复及同快照离散数量受控验收；真实可申报量未核
 
 依赖：V1-G5-SNAPSHOT, V1-G5-CASH-NAV
 
-- dependency：基于同快照与现金规则补齐数量/上限跨股场景，不先扩策略。；解除条件：分配后的逐股数量、可卖份额与组合上限一致，部分成交/未知数据不绕过资金约束。
+- data：实际交易规则完整原件、账户费率及实时可卖/冻结份额未核，不能把受控规则夹具当生产规则。；解除条件：分配后的逐股数量、可卖份额与组合上限一致，部分成交/未知数据不绕过资金约束。
 
-下一步：基于同快照与现金规则补齐数量/上限跨股场景，不先扩策略。
+下一步：已完成T+1批次恢复及库层跨股资金/数量贯通，余真实日期规则、账户费率、可卖份额/冻结及生产可申报量待核；不重复已有测试。
 
 ### V1-G6-PREREG · 冻结真实观察指标与比较协议
 
