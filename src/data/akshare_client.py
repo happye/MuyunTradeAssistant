@@ -15,6 +15,9 @@ from typing import Optional
 import logging
 import time
 import random
+import tempfile
+import threading
+import os
 
 from src.data.models import StockData
 from src.data.net_guard import circuit_breaker, rate_limiter
@@ -22,6 +25,8 @@ from src.data.timeout_call import call_with_timeout
 from src.data import baostock_session, tencent_history
 
 logger = logging.getLogger(__name__)
+# 仅K线同目录临时文件的最终发布；数据转换/序列化与超时等待不持锁。
+_KLINE_PUBLISH_LOCK = threading.Lock()
 
 # 模块初始化时登录baostock
 _bs_login_status = None
@@ -799,6 +804,7 @@ class AKShareClient:
         if is_call_abandoned():
             logger.debug(f"K线磁盘缓存：调用已放弃，跳过写入 {cache_key}")
             return
+        temporary = None
         try:
             cache_dir = cls._kline_cache_dir()
             path = cache_dir / f"{cache_key}.json"
@@ -809,21 +815,34 @@ class AKShareClient:
                 "dtypes": {c: str(t) for c, t in df.dtypes.items()},
                 "data": df.values.tolist(),
             }
-            tmp = path.with_suffix(".json.tmp")
-            with tmp.open("w", encoding="utf-8") as f:
+            # 每次写入拥有自己的同目录文件，旧线程不得继续写入新线程已发布的 inode。
+            with tempfile.NamedTemporaryFile(dir=cache_dir, prefix=path.name + ".", suffix=".tmp",
+                                             mode="w", encoding="utf-8", delete=False) as f:
+                temporary = Path(f.name)
                 json.dump(entry, f, ensure_ascii=False)
-            import os as _os
-            _os.replace(tmp, path)
+            with _KLINE_PUBLISH_LOCK:
+                if is_call_abandoned():
+                    return
+                os.replace(temporary, path)
             # 卫生：清掉同键前缀（code_period_adjust_*）的过期日期文件
             stem_prefix = "_".join(cache_key.split("_")[:3])
             for old in cache_dir.glob(f"{stem_prefix}_*.json"):
                 if old != path and entry["date"] not in old.name:
-                    try:
-                        old.unlink()
-                    except OSError:
-                        pass
+                    with _KLINE_PUBLISH_LOCK:
+                        if is_call_abandoned():
+                            return  # 已放弃的旧日期任务不得删除更新后的缓存
+                        try:
+                            old.unlink()
+                        except OSError:
+                            pass
         except Exception as e:
             logger.warning(f"K线磁盘缓存写入失败（不影响主流程）: {type(e).__name__}: {e}")
+        finally:
+            if temporary is not None:
+                try:
+                    temporary.unlink(missing_ok=True)
+                except OSError as exc:
+                    logger.debug(f"K线临时缓存清理失败: {exc}")
 
     @classmethod
     def _get_historical_kline_uncached(

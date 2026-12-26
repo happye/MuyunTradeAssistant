@@ -20,6 +20,7 @@ import logging
 import math
 import os
 import tempfile
+import threading
 import time
 from datetime import datetime, timedelta, time as dtime
 from pathlib import Path
@@ -45,6 +46,9 @@ _LOCAL_NETWORK_CONFIG = Path(__file__).resolve().parents[2] / "configs" / "netwo
 # 仅落最贵端点（全市场快照 + 行业/概念成分股）；板块列表等便宜端点维持内存缓存。
 # 逃生开关：MUYUN_DISABLE_DISK_CACHE=1 可整体停用（排障用）。
 _DISK_CACHE_DIR = Path.home() / ".muyun" / "market_cache"
+# 分别只串行同进程磁盘最终发布与短内存写簇；磁盘IO不锁住内存，网络/质检/序列化不持锁。
+_DISK_PUBLISH_LOCK = threading.Lock()
+_MEMORY_PUBLISH_LOCK = threading.Lock()
 
 
 def _disk_key(key: str) -> str:
@@ -123,7 +127,10 @@ def _disk_save(key: str, data) -> bool:
                                          suffix=".tmp", delete=False) as handle:
             temporary = Path(handle.name)
         pd.to_pickle({"ts": time.time(), "data": data}, temporary)
-        os.replace(temporary, p)
+        with _DISK_PUBLISH_LOCK:
+            if not _live_cache_write_allowed():
+                return False  # 序列化期间已放弃；只清本次临时文件
+            os.replace(temporary, p)
         return True
     except Exception as e:
         logger.debug(f"MarketCache: 磁盘缓存写入失败({key}): {e}")
@@ -354,10 +361,13 @@ class MarketCache:
         if not self._snapshot_quality_ok(df):
             logger.warning(f"MarketCache: {source_label}返回无效行情(全零或缺价格列)，拒绝写入缓存")
             return False
-        MarketCache._shared_stock_df = df
-        MarketCache._shared_stock_ts = time.time()
-        MarketCache._shared_stock_count = len(df)
-        MarketCache._shared_fail_ts = 0.0
+        with _MEMORY_PUBLISH_LOCK:
+            if not _live_cache_write_allowed():
+                return False  # 质量检查期间调用方可能已放弃
+            MarketCache._shared_stock_df = df
+            MarketCache._shared_stock_ts = time.time()
+            MarketCache._shared_stock_count = len(df)
+            MarketCache._shared_fail_ts = 0.0
         _disk_save("stocks_df", df)  # 磁盘 L2（v0.8.7.9）：新浪/efinance 两源成功路径唯一入口，落一次盘
         logger.info(f"MarketCache: A股行情获取成功({len(df)}只, {source_label})")
         return True
@@ -696,12 +706,13 @@ class MarketCache:
             with self._without_proxy():
                 df = ak.fund_etf_spot_em()
             if df is not None and not df.empty:
-                if not _live_cache_write_allowed():
-                    logger.info("MarketCache: ETF结果在调用方已放弃后到达，跳过写入缓存")
-                    return df
-                MarketCache._shared_etf_df = df
-                MarketCache._shared_etf_ts = time.time()
-                MarketCache._shared_etf_count = len(df)
+                with _MEMORY_PUBLISH_LOCK:
+                    if not _live_cache_write_allowed():
+                        logger.info("MarketCache: ETF结果在调用方已放弃后到达，跳过写入缓存")
+                        return df
+                    MarketCache._shared_etf_df = df
+                    MarketCache._shared_etf_ts = time.time()
+                    MarketCache._shared_etf_count = len(df)
                 logger.info(f"MarketCache: ETF行情获取成功({MarketCache._shared_etf_count}只)")
                 return df
             return pd.DataFrame()
@@ -845,11 +856,12 @@ class MarketCache:
                 df = ak.stock_board_industry_name_ths()
             if df is not None and not df.empty:
                 df = df.rename(columns={"name": "板块名称"})
-                if not _live_cache_write_allowed():
-                    logger.info("MarketCache: 行业板块结果在调用方已放弃后到达，跳过写入缓存")
-                    return df
-                MarketCache._shared_industry_df = df
-                MarketCache._shared_industry_ts = time.time()
+                with _MEMORY_PUBLISH_LOCK:
+                    if not _live_cache_write_allowed():
+                        logger.info("MarketCache: 行业板块结果在调用方已放弃后到达，跳过写入缓存")
+                        return df
+                    MarketCache._shared_industry_df = df
+                    MarketCache._shared_industry_ts = time.time()
                 logger.info(f"MarketCache: 行业板块获取成功(THS, {len(df)}个)")
                 return df
             return pd.DataFrame()
@@ -921,13 +933,14 @@ class MarketCache:
                 raise _err[0]
             codes = _res[0]
             if codes:
-                if not _live_cache_write_allowed():
-                    logger.info(
-                        f"MarketCache: 行业成分股结果在调用方已放弃后到达，跳过写入缓存({industry_name})"
-                    )
-                    return codes
-                MarketCache._shared_industry_stocks[industry_name] = codes
-                MarketCache._shared_industry_stocks_ts[industry_name] = time.time()
+                with _MEMORY_PUBLISH_LOCK:
+                    if not _live_cache_write_allowed():
+                        logger.info(
+                            f"MarketCache: 行业成分股结果在调用方已放弃后到达，跳过写入缓存({industry_name})"
+                        )
+                        return codes
+                    MarketCache._shared_industry_stocks[industry_name] = codes
+                    MarketCache._shared_industry_stocks_ts[industry_name] = time.time()
                 _disk_save(f"industry_stocks_{industry_name}", codes)  # 磁盘 L2
                 logger.info(f"MarketCache: 行业成分股获取成功(THS, {industry_name}, {len(codes)}只)")
                 return codes
@@ -963,11 +976,12 @@ class MarketCache:
                              stale_max=30 * 86400, timeout=12, retries=1)
             if df is not None and not df.empty:
                 df = df.rename(columns={"name": "板块名称"})
-                if not _live_cache_write_allowed():
-                    logger.info("MarketCache: 概念板块结果在调用方已放弃后到达，跳过写入缓存")
-                    return df
-                MarketCache._shared_concept_df = df
-                MarketCache._shared_concept_ts = time.time()
+                with _MEMORY_PUBLISH_LOCK:
+                    if not _live_cache_write_allowed():
+                        logger.info("MarketCache: 概念板块结果在调用方已放弃后到达，跳过写入缓存")
+                        return df
+                    MarketCache._shared_concept_df = df
+                    MarketCache._shared_concept_ts = time.time()
                 logger.info(f"MarketCache: 概念板块获取成功(THS, {len(df)}个)")
                 return df
             return pd.DataFrame()
@@ -1013,13 +1027,14 @@ class MarketCache:
                 raise _err2[0]
             codes = _res2[0]
             if codes:
-                if not _live_cache_write_allowed():
-                    logger.info(
-                        f"MarketCache: 概念成分股结果在调用方已放弃后到达，跳过写入缓存({concept_name})"
-                    )
-                    return codes
-                MarketCache._shared_concept_stocks[concept_name] = codes
-                MarketCache._shared_concept_stocks_ts[concept_name] = time.time()
+                with _MEMORY_PUBLISH_LOCK:
+                    if not _live_cache_write_allowed():
+                        logger.info(
+                            f"MarketCache: 概念成分股结果在调用方已放弃后到达，跳过写入缓存({concept_name})"
+                        )
+                        return codes
+                    MarketCache._shared_concept_stocks[concept_name] = codes
+                    MarketCache._shared_concept_stocks_ts[concept_name] = time.time()
                 _disk_save(f"concept_stocks_{concept_name}", codes)  # 磁盘 L2
                 logger.info(f"MarketCache: 概念成分股获取成功(THS, {concept_name}, {len(codes)}只)")
                 return codes
