@@ -35,6 +35,7 @@ src/cli/action_view.py            # 统一行动卡投影；chat/Web/TUI共用�
 | schema_version / decision_id | 版本、唯一ID | 决策记录不可变，重算是新记录；相同请求可幂等复用 |
 | security_id / exchange | 规范证券ID | 股票代码不依赖任意字符串切割，名称仅展示 |
 | as_of / market_phase | 带时区时间；盘前/盘中/收盘 | 决策截止时点，非“生成日期”等价 |
+| quote_as_of | Optional来源原时点 | 行情提供方附带的合法时点，缺失则不补造；现存legacy构建器的as_of仍为决策记录时刻，不能冒充行情截止 |
 | snapshot_id / portfolio_revision | 内容hash、账户版本 | 复现依据；批量结果来自同一账户快照 |
 | policy_id / parameter_version | 如legacy_v1 / fusion_mid_v2 | 说明采用哪套策略与参数；不混用分数 |
 | plan_id / plan_revision / horizon | ID、版本、LEGACY/MID/LONG | 绑定已确认的持有意图 |

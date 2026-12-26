@@ -13,6 +13,11 @@ def case_account(tmp_path, monkeypatch):
     monkeypatch.setattr(portfolio, 'DEFAULT_PORTFOLIO_PATH', str(tmp_path / 'portfolio.yaml'))
     monkeypatch.setattr(account_service, 'DEFAULT_LEDGER_PATH', tmp_path / 'account.jsonl')
     monkeypatch.setattr(proposals, 'DEFAULT_PROPOSALS_PATH', str(tmp_path / 'proposals.json'))
+    from src.cli import evidence
+    (tmp_path / 'evidence').mkdir()
+    monkeypatch.setattr(evidence, '_STATE_DIR', tmp_path / 'evidence')
+    monkeypatch.setattr(evidence, '_EVIDENCE_FILE', tmp_path / 'evidence' / 'analysis.jsonl')
+    monkeypatch.setattr(evidence, '_REPORT_DIR', tmp_path / 'evidence' / 'cards')
     def build(case):
         pm = portfolio.PortfolioManager()
         if case in {'ratio', 'aliases', 'partial', 'failure_zero', 'failure_positive'}:
@@ -92,12 +97,15 @@ def test_analysis_real_account_inputs_and_final_html(case_account, monkeypatch, 
         contexts.append(kw['account_context'])
         return original_state(code, **kw)
     monkeypatch.setattr(pm, 'to_strategy_state', state)
-    stock = NS(stock_code='600519', stock_name='测试股', price=10, quote_as_of='2026-09-30',
+    from src.data.models import (StockData, DecisionResult, MarketState, SignalType,
+        StrategyDecision, StrategyState, PositionAction, TradeLifecycle)
+    stock = StockData(stock_code='600519', stock_name='测试股', price=10, volume=100, quote_as_of='2026-09-30',
                change_pct=0, ma5=None)
     monkeypatch.setattr(AKShareClient, 'calculate_indicators', lambda _: stock)
     received, writes = [], []
-    sd = NS(position_action=NS(value='HOLD_POSITION'))
-    dr = NS(state=NS(value='neutral'), decision=NS(value='HOLD'), score=0, signals=[])
+    sd = StrategyDecision(decision=SignalType.HOLD, position_action=PositionAction.HOLD_POSITION,
+        lifecycle_before=TradeLifecycle.HOLD, lifecycle_after=TradeLifecycle.HOLD, new_state=StrategyState())
+    dr = DecisionResult(stock=stock, state=MarketState.TRANSITION, decision=SignalType.HOLD, score=0, signals=[])
     monkeypatch.setattr(web, '_orchestrator', NS(analyze=lambda data, **kw: (received.append(kw) or dr, sd, None, None)))
     monkeypatch.setattr(pm, 'record_analysis_observation', lambda *a: writes.append('observation') or True)
     monkeypatch.setattr(pm, 'record_proposal', lambda *a, **kw: writes.append('proposal'))
@@ -266,7 +274,8 @@ def test_next_request_refreshes_real_ledger(case_account, monkeypatch, consumer)
 
 def test_alias_observation_and_proposal_persist_without_confirming_trade(case_account, monkeypatch):
     from copy import deepcopy
-    from src.data.models import StrategyState, SignalType
+    from src.data.models import (StrategyState, SignalType, StockData, DecisionResult,
+        MarketState, PositionAction, StrategyDecision, TradeLifecycle)
 
     pm, calls = case_account('ratio')
     record = pm._data['positions'].pop('600519')
@@ -274,16 +283,18 @@ def test_alias_observation_and_proposal_persist_without_confirming_trade(case_ac
     pm._data['positions']['sh600519'] = record
     assert pm._save().ok
     before = deepcopy(record)
-    stock = NS(stock_code='600519', stock_name='测试股', price=12,
+    stock = StockData(stock_code='600519', stock_name='测试股', price=12, volume=100,
                quote_as_of='2026-09-30', change_pct=0, ma5=None)
     monkeypatch.setattr(AKShareClient, 'calculate_indicators', lambda _: stock)
     # 建议刻意带不同仓位/成本/日期；观察白名单不得把它们当成交回写。
-    sd = NS(position_action=NS(value='ADD'), action_semantic='ADD', position_ratio=.8,
+    sd = StrategyDecision(decision=SignalType.BUY, position_action=PositionAction.ADD,
+            lifecycle_before=TradeLifecycle.HOLD, lifecycle_after=TradeLifecycle.HOLD,
+            action_semantic='ADD', position_ratio=.8,
             strategy_reasons=['测试加仓建议'], sell_path=None, entry_exit={'highest_since_entry': 13},
             new_state=StrategyState(current_position_ratio=.8, entry_price=99,
                                     entry_date='2026-10-01', inertia_counter=3,
                                     last_decision=SignalType.BUY))
-    dr = NS(state=NS(value='neutral'), decision=NS(value='BUY'), score=0, signals=[])
+    dr = DecisionResult(stock=stock, state=MarketState.TRANSITION, decision=SignalType.BUY, score=0, signals=[])
     monkeypatch.setattr(web, '_orchestrator', NS(analyze=lambda *a, **kw: (dr, sd, None, None)))
     result = web._analyze_work('600519')
     ctx = result['account_context']

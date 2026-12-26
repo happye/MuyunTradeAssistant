@@ -665,3 +665,57 @@ def test_g1_genuine_removed_position_keeps_orphan_rejection(env):
     assert env.disk()['event_count'] == 2 and env.disk()['held_qty'] == 1000
     assert before == (env.ledger.read_bytes(), env.portfolio.read_bytes())
     assert any('建议已随之作废' in line for line in env.lines())
+
+
+@pytest.mark.parametrize('fault',['book','projection'])
+def test_g1_g2_hold_recovery(env, monkeypatch, fault):
+    import src.data.proposals as proposals_module
+    from src.core.analysis_service import build_decision_packet
+    from src.data.account_valuation import priced_snapshot
+    import test_p_action_explanation as gold
+    import start as start_module
+    env.seed(action='ADD', target_ratio=.15, held=300)
+    pm=env.new_pm(); old=pm._proposals.get_pending(CODE)
+    old.authority_protocol='iss117-v1'; assert pm._proposals._save()
+    parsed=start_module.parse_input(f'pos confirm {CODE} --qty 100 --price 15 --date {TRADE_DATE}')
+    with monkeypatch.context() as m:
+        if fault=='book':
+            m.setattr(proposals_module,'_atomic_write_json',lambda *a,**k:False)
+        else:
+            m.setattr(PortfolioManager,'_save',lambda self:SaveResult(ok=False))
+        start_module.run_cli(*parsed)
+    interrupted=env.disk(); assert interrupted['event_count']==3 and interrupted['held_qty']==400
+    assert interrupted['proposal_status']=='PROPOSED' and interrupted['has_fill_book']==[]
+    assert interrupted['applied_fills']==(['gp#1'] if fault=='book' else [])
+    before=env.ledger.read_bytes(); version=env.svc().account_version()
+    pm=env.new_pm(); snap=priced_snapshot(env.svc().snapshot(),quote_fn=lambda codes:{CODE:{'price':15.,'effective_at':TRADE_DATE}})
+    facts=pm.request_account_facts(account_snapshot=snap)
+    ctx=facts.context_for(CODE,price=15.,price_as_of=TRADE_DATE)
+    target=ctx.confirmed_weight if ctx.confirmed_weight is not None else .15
+    _,dr,sd,ev,_=gold.case('ADD','ELIGIBLE',ctx.confirmed_weight or .1,target)
+    packet=build_decision_packet(dr,sd,ev,confirmed_ratio=ctx.confirmed_weight,position_state=ctx.position_state,account_version=ctx.account_version,source='l')
+    assert packet.desired_action.value=='HOLD'
+    assert pm.record_proposal(CODE,'测试股',sd,source='l',packet=packet) is None
+    mid=env.disk(); env.mark()
+    assert mid['proposal_status']=='PROPOSED' and env.new_pm()._proposals.get_pending(CODE).recovery_only
+    from src.cli.today_service import build_today_view, render_today
+    today=render_today(build_today_view(env.new_pm()))
+    assert '原成交已入账' in today and '建议加仓' not in today
+    files=(env.portfolio,env.proposals,env.ledger)
+    kept=[p.read_bytes() for p in files]
+    for wrong in (f'pos confirm {CODE} --qty 101 --price 15 --date {TRADE_DATE}',
+                  f'pos confirm {CODE} --qty 100 --price 15 --fee 5 --date {TRADE_DATE}',
+                  f'pos confirm {CODE} --price 15 --date {TRADE_DATE}'):
+        start_module.run_cli(*start_module.parse_input(wrong))
+        assert [p.read_bytes() for p in files]==kept
+        assert env.svc().account_version()==version
+        assert env.new_pm()._proposals.get_pending(CODE).recovery_only
+    env.mark()
+    start_module.run_cli(*parsed)
+    repaired=env.disk()
+    assert repaired['has_fill_book']==repaired['applied_fills']==['gp#1'], (mid,repaired,env.lines())
+    assert repaired['held_qty']==400 and repaired['proposal_status']=='EXPIRED'
+    assert env.new_pm().pending_proposals(CODE)==[]
+    assert env.ledger.read_bytes()==before and env.svc().account_version()==version
+    assert any('不重复入账' in line for line in env.lines())
+    assert '建议加仓' not in render_today(build_today_view(env.new_pm()))

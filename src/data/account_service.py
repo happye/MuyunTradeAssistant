@@ -528,6 +528,23 @@ def pick_reusable_fill_id(events: list, prefix: str, payload_fingerprint: str,
     return f"{prefix}1"
 
 
+def _unfinished_quantity_event(pm, events, target, stock_code):
+    prefix = f"{target.proposal_id}#"
+    last = max((e for e in events if str(e.related_fill_id or "").startswith(prefix)),
+               key=lambda e: _fill_seq(e.related_fill_id), default=None)
+    action = EventType.SELL if target.position_action in ("REDUCE", "CLOSE_ALL") else EventType.BUY
+    if (last is not None and last.security_id == stock_code and last.event_type == action
+            and last.event_id == f"fill_{last.related_fill_id}"
+            and not (pm.has_applied_fill(last.related_fill_id) and pm._proposals.has_fill(last.related_fill_id))):
+        return last
+    return None
+
+
+def unfinished_quantity_confirmation(pm, target, stock_code):
+    """Existing economic event whose projection/bookkeeping must still be repaired."""
+    return _unfinished_quantity_event(pm, AccountService(DEFAULT_LEDGER_PATH).log.events(), target, stock_code)
+
+
 def _unfinished_projected_sell(pm, events, prefix, stock_code, held_before):
     """Return the most recent exact projected sell still missing bookkeeping."""
     same_proposal = [e for e in events if str(e.related_fill_id or "").startswith(prefix)]
@@ -645,7 +662,11 @@ def confirm_quantity_from_proposal(pm, target, stock_code, fill_action, qty, pri
         st["fill_id"] = fill_id
         prior_events = [e for e in events
                         if str(e.related_fill_id or "") == fill_id]
-        if recovery_only:
+        if target.recovery_only:
+            last = _unfinished_quantity_event(pm, events, target, stock_code)
+            if last is None or fill_id != last.related_fill_id:
+                return QuantityConfirmOutcome(status="RECOVERY_MISMATCH", **base, **st)
+        elif recovery_only:
             last = _unfinished_projected_sell(pm, events, prefix, stock_code, held_before)
             if fill_action != "SELL" or last is None:
                 return QuantityConfirmOutcome(status="ORPHAN_PROPOSAL", **base, **st)
@@ -678,7 +699,7 @@ def confirm_quantity_from_proposal(pm, target, stock_code, fill_action, qty, pri
         st.update(held_after=held_after, avg_cost_after=avg_cost_after)
         # 投影同步（比例视图）——事实驱动：部分卖出保留记录、剩余 0 股才清仓
         projection_note = note or ""
-        if recovery_only and st.get("recovered"):
+        if (recovery_only or target.recovery_only) and st.get("recovered"):
             projection_note = "" if payload.note == f"proposal={target.proposal_id}" else payload.note
         result = pm.apply_quantity_fill(
             stock_code, fill_action, quantity=int(qty),

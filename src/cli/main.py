@@ -212,7 +212,7 @@ def analyze_json(json_path: str):
     return decision_result
 
 
-def display_result(result, strategy_decision=None, execution_eval=None, ai_result=None):
+def display_result(result, strategy_decision=None, execution_eval=None, ai_result=None, *, packet=None):
     """格式化显示分析结果（v0.8.0 含AI调节层信息）"""
     # 信号颜色映射
     signal_colors = {
@@ -240,15 +240,18 @@ def display_result(result, strategy_decision=None, execution_eval=None, ai_resul
     }
     pos_action_cn = pos_action_map.get(result.position_action.value, result.position_action.value)
 
-    # 主决策面板
-    title_str = "[bold]分析结果[/bold]"
+    from src.cli.action_view import packet_lines
+    from rich.text import Text
+    console.print(Text("\n".join(packet_lines(packet))))
+    # 旧聚合/仓位信号仅作诊断，不是第二个终态
+    title_str = "[bold]技术诊断[/bold]"
     content_str = (
         f"[bold]股票:[/bold] {result.stock.stock_name} ({result.stock.stock_code})\n"
         f"[bold]当前价:[/bold] {result.stock.price}\n"
         f"[bold]市场状态:[/bold] [{state_color}]{result.state.value}[/{state_color}]\n"
-        f"[bold {signal_color}]决策: {result.decision.value}[/]\n"
+        f"[bold {signal_color}]技术聚合（诊断）: {result.decision.value}[/]\n"
         f"[bold]综合评分:[/bold] {result.score:.2f}\n"
-        f"[bold]仓位动作:[/bold] {pos_action_cn}"
+        f"[bold]旧聚合仓位动作（诊断）:[/bold] {pos_action_cn}"
     )
     console.print(Panel.fit(content_str, title=title_str, border_style=signal_color))
 
@@ -313,7 +316,7 @@ def display_result(result, strategy_decision=None, execution_eval=None, ai_resul
     # v0.8.3: 买卖点信息
     if strategy_decision and hasattr(strategy_decision, "entry_exit") and strategy_decision.entry_exit:
         ee = strategy_decision.entry_exit
-        console.print(f"\n[bold yellow]买卖点：[/bold yellow]")
+        console.print(f"\n[bold yellow]买卖点（诊断）：[/bold yellow]")
         if ee.get("entry_triggered"):
             entry_ratio_pct = int(ee.get('entry_ratio', 0) * 100)
             console.print(f"  [green]▶ 买点·建仓{entry_ratio_pct}%:[/green] {ee.get('entry_reason', '')}")
@@ -340,7 +343,7 @@ def display_result(result, strategy_decision=None, execution_eval=None, ai_resul
 
 # v0.7.2: 策略层信息
     if strategy_decision:
-        console.print(f"\n[bold magenta]策略层：[/bold magenta]")
+        console.print(f"\n[bold magenta]旧策略层（诊断）：[/bold magenta]")
         lifecycle_colors = {
             TradeLifecycle.FLAT: "dim",
             TradeLifecycle.OPEN: "green",
@@ -494,7 +497,10 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
     if _incomplete:
         console.print("[yellow]  ⚠ 账本/持仓库读取异常——持仓清单可能不完整，待对账（不当作空仓）[/yellow]")
 
-    results = []  # (pos, stock_data, decision_result, strategy_decision, ai_result)
+    results = []
+    packets = {}
+    pos_action_map = {"OPEN": "建仓", "ADD": "加仓", "REDUCE": "减仓", "EXIT": "清仓",
+                      "HOLD": "持仓", "WAIT": "观望", "REVIEW": "复核"}  # (pos, stock_data, decision_result, strategy_decision, ai_result)
 
     if not_started:
         _stop_after_list("持仓清单形成后（尚未加载配置/编排器）")
@@ -651,6 +657,7 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
                     source="la")
             except Exception as e:
                 logger.info(f"DecisionPacket 构造失败（证据卡将缺终态字段，不影响分析）: {e}")
+            packets[pos.stock_code] = _packet
             try:
                 _evidence.record_evidence(decision_result, strategy_decision,
                                           source="analyze_live", packet=_packet,
@@ -680,9 +687,10 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
                         stock_data.stock_name or pos.stock_code,
                         strategy_decision, stock_data):
                     logger.warning(f"观察量未落盘({pos.stock_code}): 持仓文件被外部修改或写入失败")
-                pm.record_proposal(acct_facts.storage_key_for(pos.stock_code) or pos.stock_code,
-                                   stock_data.stock_name or pos.stock_code,
-                                   strategy_decision, source="la")
+                if _packet is not None:
+                    pm.record_proposal(acct_facts.storage_key_for(pos.stock_code) or pos.stock_code,
+                                       stock_data.stock_name or pos.stock_code,
+                                       strategy_decision, source="la", packet=_packet)
             except Exception as e:
                 logger.warning(f"观察量/建议记录失败(不影响分析主流程，持仓文件未改动): {e}")
             if hasattr(strategy_decision,'entry_exit') and strategy_decision.entry_exit:
@@ -692,16 +700,9 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
                         pos.high_since_entry = ee['highest_since_entry']
 
             # 单只股票简要输出
-            signal_colors = {
-                SignalType.BUY: "green", SignalType.SELL: "red",
-                SignalType.HOLD: "yellow", SignalType.WATCH: "cyan"
-            }
-            sig_color = signal_colors.get(decision_result.decision, "white")
-            pos_action_map = {
-                "OPEN": "建仓", "ADD": "加仓", "REDUCE": "减仓",
-                "CLOSE_ALL": "清仓", "HOLD_POSITION": "持仓", "STAY_OUT": "观望"
-            }
-            pos_action_cn = pos_action_map.get(strategy_decision.position_action.value, strategy_decision.position_action.value)
+            from src.cli.action_view import packet_lines
+            pos_action_cn = (pos_action_map[_packet.desired_action.value]
+                             if _packet is not None else "终态未生成")
             # 不显示具体目标仓位数值——当前算法未考虑组合总仓位，
             # 单股目标仓位叠加后容易超过100%，展示这个数字会误导决策
 
@@ -732,9 +733,11 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
             console.print(
                 f"  {display_name} 现价 {stock_data.price}  "
                 f"涨跌 {stock_data.change_pct}%{pnl_str}  "
-                f"决策:[{sig_color}]{decision_result.decision.value}[/{sig_color}]  "
+                f"技术聚合（诊断）: {decision_result.decision.value}  "
                 f"仓位:[bold]{pos_action_cn}[/bold]"
             )
+            from rich.text import Text
+            console.print(Text("\n".join(packet_lines(_packet))))
             if ai_str:
                 console.print(f"  {ai_str}")
             # M1/N2（W2 用户收益）：降级行情如实说明来源时点（la 批量与 l 同口径）
@@ -747,6 +750,7 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
 
             # 买卖点信息
             if strategy_decision and strategy_decision.entry_exit:
+                console.print("  技术买卖点（诊断）：")
                 ee = strategy_decision.entry_exit
                 # 持仓分析里直接输出“建仓/清仓/减仓”的中文语义，不再把内部字段原样暴露给用户。
                 # 用户关心的是“现在该怎么做”，不是内部动作枚举叫什么。
@@ -807,19 +811,11 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
     summary_table.add_column("涨跌%", justify="right", width=7)
     summary_table.add_column("浮盈%", justify="right", width=7)
     summary_table.add_column("仓位", justify="right", width=6)
-    summary_table.add_column("决策", width=6)
+    summary_table.add_column("终态", width=8)
     summary_table.add_column("动作", width=8)
-    summary_table.add_column("语义", width=6)
+    summary_table.add_column("资格", width=10)
     summary_table.add_column("AI情绪", width=12)
 
-    signal_colors = {
-        SignalType.BUY: "green", SignalType.SELL: "red",
-        SignalType.HOLD: "yellow", SignalType.WATCH: "cyan"
-    }
-    pos_action_map = {
-        "OPEN": "建仓", "ADD": "加仓", "REDUCE": "减仓",
-        "CLOSE_ALL": "清仓", "HOLD_POSITION": "持仓", "STAY_OUT": "观望"
-    }
 
     for pos, stock_data, decision_result, strategy_decision, ai_result in results:
         if not stock_data:
@@ -857,18 +853,18 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
             ai_str += " [dim]📊[/dim]"
 
         if decision_result and strategy_decision:
-            sig_color = signal_colors.get(decision_result.decision, "white")
-            pos_action_cn = pos_action_map.get(strategy_decision.position_action.value, strategy_decision.position_action.value)
+            packet = packets.get(pos.stock_code)
+            pos_action_cn = pos_action_map.get(packet.desired_action.value) if packet is not None else "终态未生成"
             # 优先用portfolio.yaml中的stock_name（用户手动维护），备选stock_data
             display_name = pos.stock_name or stock_data.stock_name or stock_data.stock_code
             summary_table.add_row(
                 pos.stock_code, display_name,
                 f"{stock_data.price:.2f}", chg_str, pnl_str,
                 # O0/Y2：账本独有持仓无投影比例——显示 "-"（不伪造 0%）
-                (f"{pos.current_ratio:.0%}" if pos.current_ratio is not None else "-"),
-                f"[{sig_color}]{decision_result.decision.value}[/{sig_color}]",
+                (f"{packet.confirmed_weight:.0%}" if packet is not None and packet.confirmed_weight is not None else "-"),
+                (packet.desired_action.value if packet is not None else "未核"),
                 pos_action_cn,
-                strategy_decision.action_semantic or "-",
+                (packet.execution_status.value if packet is not None else "未核"),
                 ai_str
             )
         else:
@@ -891,14 +887,10 @@ def analyze_portfolio(ai_overrides: dict = None, ai_debug: bool = False, *, budg
             console.print("[yellow]本次没有完成分析的持仓（全部为预算未开始，不是分析失败）[/yellow]")
 
     # 操作建议汇总
-    actions_summary = {"建仓": 0, "加仓": 0, "持仓": 0, "减仓": 0, "清仓": 0, "观望": 0}
-    for _, _, decision_result, strategy_decision, _ in results:
-        if strategy_decision:
-            pos_action_cn = pos_action_map.get(strategy_decision.position_action.value, "观望")
-            if pos_action_cn in actions_summary:
-                actions_summary[pos_action_cn] += 1
-            else:
-                actions_summary["观望"] += 1
+    actions_summary = {"建仓": 0, "加仓": 0, "持仓": 0, "减仓": 0, "清仓": 0, "观望": 0, "复核": 0}
+    for packet in packets.values():
+        if packet is not None:
+            actions_summary[pos_action_map[packet.desired_action.value]] += 1
 
     action_parts = []
     action_style = {"建仓": "green", "加仓": "green", "减仓": "yellow", "清仓": "red", "持仓": "cyan", "观望": "dim"}
@@ -1194,23 +1186,28 @@ def analyze_live(stock_code: str, ai_overrides: dict = None, ai_debug: bool = Fa
                         stock_data.stock_name or pos.stock_code,
                         strategy_decision, stock_data):
                     logger.warning(f"观察量未落盘({stock_code}): 持仓文件被外部修改或写入失败")
-                pm.record_proposal(getattr(pos, "raw_storage_key", None) or stock_code,
-                                   stock_data.stock_name or pos.stock_code,
-                                   strategy_decision, source="l")
+                if _packet is not None:
+                    pm.record_proposal(getattr(pos, "raw_storage_key", None) or stock_code,
+                                       stock_data.stock_name or pos.stock_code,
+                                       strategy_decision, source="l", packet=_packet)
             except Exception as e:
                 logger.warning(f"观察量/建议记录失败(不影响分析主流程，持仓文件未改动): {e}")
         # v0.8.7.1: 人话摘要面板（白话结论在最前；渲染失败不影响主流程）
         # F2：传 execution_eval——摘要第一节以终态+执行可行性判定（PROBES A/B 修复）
         try:
-            _print_plain_summary(result, strategy_decision, stock_data, pos,
-                                 watch_info=_watch_info, execution_eval=execution_eval,
-                                 account_context=acct_ctx, packet=_packet)
+            if _packet is None:
+                from src.cli.action_view import packet_lines
+                console.print("\n".join(packet_lines(None)))
+            else:
+                _print_plain_summary(result, strategy_decision, stock_data, pos,
+                                     watch_info=_watch_info, execution_eval=execution_eval,
+                                     account_context=acct_ctx, packet=_packet)
         except Exception as e:
             logger.debug(f"人话摘要渲染失败(不影响主流程): {e}")
 
         _print_daily_research_view(stock_code)
         if not compact:
-            display_result(result, strategy_decision, execution_eval, ai_result)
+            display_result(result, strategy_decision, execution_eval, ai_result, packet=_packet)
             # v0.8.6.2: l 命令末尾追加笨总评分摘要（缓存优先，避免每次 l 都 6 次 AI 调用）
             _print_benzong_summary(stock_code, stock_data.stock_name)
         return LiveOutcome.COMPLETE
@@ -2152,29 +2149,31 @@ def _print_plain_summary(result, strategy_decision, sd, pos=None, watch_info=Non
     else:
         lines.append(("dim", "笨总评分：今日未评（跑 bz <代码> 可评，约30-60秒）"))
 
-    if strategy_decision is not None or packet is not None:
-        source = packet if packet is not None else strategy_decision
-        decisive = getattr(source, "decision_basis", None)
-        if decisive:
-            lines.append((None, "采用依据：" + "；".join(decisive)))
-        elif decisive is None:
-            lines.append(("dim", "采用依据：当时未记录结构化依据；策略过程见详细报告。"))
-        for environment in getattr(source, "strategy_environment", None) or []:
-            lines.append((None, "策略环境：" + environment))
-        evaluation = getattr(source, "condition_evaluation", None)
-        if evaluation and evaluation["value"] == "UNKNOWN":
-            lines.append(("yellow", "失效条件待复核：" + "；".join(evaluation["gaps"])))
-        if packet is None:
-            lines.append(("dim", "旧调用未提供统一决策包；按末端意图展示。"))
-    risk_reminders = (packet.risk_reminders if packet is not None else getattr(result, "warnings", [])) or []
-    gaps = (packet.data_gaps if packet is not None else getattr(result, "data_gaps", [])) or []
-    for reminder in risk_reminders:
-        lines.append(("yellow", "风险提醒：" + reminder))
-    for gap in gaps:
-        lines.append(("yellow", "待核事项：" + gap))
+    if packet is None:
+        if strategy_decision is not None or packet is not None:
+            source = packet if packet is not None else strategy_decision
+            decisive = getattr(source, "decision_basis", None)
+            if decisive:
+                lines.append((None, "采用依据：" + "；".join(decisive)))
+            elif decisive is None:
+                lines.append(("dim", "采用依据：当时未记录结构化依据；策略过程见详细报告。"))
+            for environment in getattr(source, "strategy_environment", None) or []:
+                lines.append((None, "策略环境：" + environment))
+            evaluation = getattr(source, "condition_evaluation", None)
+            if evaluation and evaluation["value"] == "UNKNOWN":
+                lines.append(("yellow", "失效条件待复核：" + "；".join(evaluation["gaps"])))
+            if packet is None:
+                lines.append(("dim", "旧调用未提供统一决策包；按末端意图展示。"))
+        risk_reminders = (packet.risk_reminders if packet is not None else getattr(result, "warnings", [])) or []
+        gaps = (packet.data_gaps if packet is not None else getattr(result, "data_gaps", [])) or []
+        for reminder in risk_reminders:
+            lines.append(("yellow", "风险提醒：" + reminder))
+        for gap in gaps:
+            lines.append(("yellow", "待核事项：" + gap))
     if packet is not None:
-        for diagnostic in packet.execution_diagnostics or []:
-            lines.append(("yellow", "执行说明：" + diagnostic))
+        from src.cli.action_view import packet_lines
+        lines.extend((None, item) for item in packet_lines(packet, include_headline=False))
+        lines.append(("dim", f"技术聚合（诊断）: {result.decision.value}"))
     if strategy_decision is not None and v["bucket"] in ("OPEN", "ADD"):
         mas = [getattr(sd, name, None) for name in ("ma5", "ma20", "ma60")]
         if all(x is not None for x in mas) and 0 < mas[0] < mas[1] < mas[2]:
@@ -2878,8 +2877,14 @@ def manage_positions(action: str, stock_code: str = "", name: str = "", price: f
         # F1（plan/fusion ADR-F03）：待确认建议区——分析建议不是成交事实，等用户确认
         pend = pm.pending_proposals()
         if pend:
-            console.print(f"\n[bold yellow]📌 待确认建议（{len(pend)} 条）——这是建议，尚未记为成交[/bold yellow]")
+            if any(p.recovery_only for p in pend):
+                console.print(f"\n[bold yellow]📌 待处理建议/成交恢复（{len(pend)} 条）[/bold yellow]")
+            else:
+                console.print(f"\n[bold yellow]📌 待确认建议（{len(pend)} 条）——这是建议，尚未记为成交[/bold yellow]")
             for p in pend:
+                if p.recovery_only:
+                    console.print(f"  {p.stock_code} {p.note}")
+                    continue
                 tgt = f" → 目标仓位 {p.target_ratio:.0%}" if p.target_ratio is not None else ""
                 stale = f" ｜ {p.created_at[:16]} 来自 {p.source or '?'}" if p.created_at else ""
                 console.print(
@@ -2919,6 +2924,9 @@ def manage_positions(action: str, stock_code: str = "", name: str = "", price: f
         # 数量路径可能已经完成事实清仓，仅剩建议/成交簿记没写完。
         fill_action = "SELL" if target.position_action in ("REDUCE", "CLOSE_ALL") else "BUY"
         qty_mode = qty is not None and int(qty) > 0
+        if target.recovery_only and not qty_mode:
+            console.print("[yellow]⚠ 已入账成交尚待恢复，输入与原数量命令不一致——请重跑原命令，不会新入账[/yellow]")
+            return
         if pos_now is None and not qty_mode:
             from src.data.account_service import has_unfinished_projected_sell
             if has_unfinished_projected_sell(pm, target, stock_code):
@@ -4709,6 +4717,18 @@ def diff_evidence_cmd(stock_code: str, use_ai: bool = False):
     old, new = d["old"], d["new"]
     console.print(f"\n[bold cyan]🔍 分析对比 - {code} {new.get('name') or ''}[/bold cyan]")
     console.print(f"  上次: {old['ts']}（{old.get('source')}）  ｜  本次: {new['ts']}（{new.get('source')}）")
+    from src.core.decision_contract import DecisionPacket
+    from src.cli.action_view import packet_lines
+    from rich.text import Text
+    for label, row in (("上次终态", old), ("本次终态", new)):
+        if row.get("decision_packet") is not None:
+            try:
+                packet = DecisionPacket.model_validate(row["decision_packet"])
+                console.print(Text(label + "\n" + "\n".join(packet_lines(packet))))
+            except ValueError:
+                console.print(label + "：保存的决策包不能核验；保留旧记录，不能重建终态。")
+        else:
+            console.print(label + "：当时未记录完整统一决策包（原始证据保留）。")
     for field, label, fmt in (("price", "价格", "{:.2f}"), ("score", "评分", "{:.3f}"),
                               ("target_weight", "目标仓位", "{:.0%}")):
         ch = d["changes"].get(field)

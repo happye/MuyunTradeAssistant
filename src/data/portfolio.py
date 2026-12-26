@@ -34,11 +34,12 @@ from typing import NamedTuple, Optional
 import yaml
 
 from src.core.source_time import parse_source_time as _source_time_parse
+from src.core.decision_contract import DecisionPacket
 from src.data.models import (
     StrategyState, TradeLifecycle, SignalType, TradePlan
 )
 from src.data.proposals import (
-    FillRecord, FillResult, Proposal, ProposalStore,
+    FillRecord, FillResult, Proposal, ProposalStore, ProposalStatus, QUANTITY_RECOVERY_NOTE,
 )
 
 logger = logging.getLogger(__name__)
@@ -1332,6 +1333,7 @@ class PortfolioManager:
         stock_name: str,
         strategy_decision,  # StrategyDecision
         source: str = "",
+        *, packet: Optional[DecisionPacket] = None,
     ) -> Optional[Proposal]:
         """把分析建议入账（F1，ADR-F03）：状态 PROPOSED，用户可见"这是建议，尚未记为成交"。
 
@@ -1339,9 +1341,26 @@ class PortfolioManager:
         （含"开仓候选"）返回 None——候选类建议属 F4 候选谱系范围，F1 不伪造
         "已可建仓"的建议。建议写入独立账本（~/.muyun/proposals.json），不改 portfolio.yaml。
         """
-        pos_action = strategy_decision.position_action.value
-        if pos_action not in ("ADD", "REDUCE", "CLOSE_ALL"):
-            self._proposals.refresh()
+        if packet is not None:
+            if _normalize_stock_code(stock_code) != packet.security_id:
+                logger.warning("建议证券与决策包不一致，本次未写建议")
+                return None
+            pos_action = {"EXIT": "CLOSE_ALL"}.get(packet.desired_action.value, packet.desired_action.value)
+        else:
+            pos_action = strategy_decision.position_action.value
+        self._proposals.refresh()
+        target = self._proposals.get_pending(stock_code)
+        no_change = pos_action not in ("ADD", "REDUCE", "CLOSE_ALL")
+        if target is not None and (no_change or target.recovery_only):
+            from src.data.account_service import unfinished_quantity_confirmation
+            if unfinished_quantity_confirmation(self, target, stock_code) is not None:
+                if not target.recovery_only:
+                    target.note = QUANTITY_RECOVERY_NOTE
+                    if not self._proposals._save():
+                        logger.warning("恢复提示写入失败；保留原建议，重跑原确认")
+                logger.warning(QUANTITY_RECOVERY_NOTE)
+                return None
+        if no_change:
             if self._proposals.expire_pending(stock_code, "最新分析无仓位变更建议；历史成交保持"):
                 if not self._proposals._save():
                     logger.warning("最新分析无操作建议，旧待办过期写入失败；请重跑分析复核待办")
@@ -1354,23 +1373,27 @@ class PortfolioManager:
             return None  # 非持仓不产生建议（TASKS F1：所有分析入口都不能伪造持仓）
         # L1：position_ratio=None（权重未知）→ 建议不带伪造目标（target_ratio 本就可空）
         raw_ratio = strategy_decision.position_ratio
-        if pos_action == "CLOSE_ALL":
-            target_ratio: Optional[float] = 0.0
+        if packet is not None:
+            target_ratio = packet.target_weight
+        elif pos_action == "CLOSE_ALL":
+            target_ratio = 0.0
         elif raw_ratio is not None and raw_ratio > 0:
             target_ratio = raw_ratio
         else:
             target_ratio = strategy_decision.new_state.current_position_ratio
-        reasons = getattr(strategy_decision, "strategy_reasons", None) or []
+        reasons = ((packet.decision_basis or packet.reason_codes) if packet is not None
+                   else getattr(strategy_decision, "strategy_reasons", None)) or []
         prop = Proposal(
             authority_protocol="iss117-v1",
             stock_code=stock_code,
             stock_name=existing.stock_name if existing and existing.stock_name else (stock_name or stock_code),
             source=source,
             position_action=pos_action,
-            action_semantic=strategy_decision.action_semantic,
+            action_semantic=(packet.desired_action.value if packet is not None else strategy_decision.action_semantic),
             sell_path=getattr(strategy_decision, "sell_path", None),
             target_ratio=target_ratio,
-            current_ratio=existing.current_ratio if existing else 0.0,
+            current_ratio=(packet.confirmed_weight if packet is not None else existing.current_ratio),
+            decision_packet=packet,
             reason=reasons[0] if reasons else (strategy_decision.action_semantic or pos_action),
             cooldown_days=(strategy_decision.new_state.cooldown_remaining or 0)
                           if pos_action == "CLOSE_ALL" else 0,
@@ -1763,6 +1786,10 @@ class PortfolioManager:
             if pending:
                 self._proposals.mark_confirmed(proposal.proposal_id, partial=False)
             proposal.note = f"实际清仓达成（本笔卖出{quantity}股，剩余0股）"
+        elif pending and proposal.recovery_only:
+            proposal.status = ProposalStatus.EXPIRED
+            proposal.decided_at = datetime.now().isoformat(timespec="seconds")
+            proposal.note = "原成交投影及簿记已恢复；最新分析无仓位变更建议。"
         elif pending:
             verb = "卖出" if action == "SELL" else "买入"
             proposal.note = (f"本笔{verb}{quantity}股，现持有{quantity_after}股"

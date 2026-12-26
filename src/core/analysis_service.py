@@ -199,9 +199,12 @@ def build_decision_packet(
     else:
         research_status = ResearchStatus.COMPLETE
 
+    from src.core.source_time import parse_source_time
+    quote_as_of = getattr(decision_result.stock, "quote_as_of", None)
     packet = DecisionPacket(
         security_id=str(decision_result.stock.stock_code),
         as_of=datetime.now().astimezone(),
+        quote_as_of=(str(quote_as_of) if parse_source_time(quote_as_of) is not None else None),
         # F2 审查 P2 登记：收盘评估口径——盘中跑 l 时 phase 语义与 as_of 有张力，
         # 盘中/收盘 market_phase 区分留 F3（证据快照层随行情时点贯通）
         market_phase=MarketPhase.CLOSE,

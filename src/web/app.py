@@ -136,6 +136,17 @@ def _analyze_work(code):
         high_since_entry=pos.high_since_entry if pos else None,
         trade_plan=acct_ctx.trade_plan,
     )
+    packet = None
+    try:
+        from src.core.analysis_service import build_decision_packet
+        packet = build_decision_packet(dr, sd, ee, confirmed_ratio=acct_ctx.confirmed_weight,
+            position_state=acct_ctx.position_state, account_version=acct_ctx.account_version, source="web")
+    except Exception as e:
+        logger.info("web 统一决策包构造失败，仅展示诊断: %s", e)
+    if packet is not None:
+        from src.cli.evidence import record_evidence
+        record_evidence(dr, sd, source="web", packet=packet,
+                        position_state=acct_ctx.position_state, account_version=acct_ctx.account_version)
     # v0.8.9.5（彻查批 A-4）：持仓股回写观察量（chat/CLI 同款行为平价）——
     # F1（plan/fusion ADR-F03）：不再把建议当持仓回写；只写观察量+建议入账，
     # 用户确认成交才改持仓事实
@@ -146,12 +157,15 @@ def _analyze_work(code):
             if not _portfolio.record_analysis_observation(
                     storage_key, stock_data.stock_name or pos.stock_code, sd, stock_data):
                 logger.warning(f"web 观察量未落盘({pos.stock_code}): 持仓文件被外部修改或写入失败")
-            _portfolio.record_proposal(storage_key,
-                                       stock_data.stock_name or pos.stock_code, sd, source="web")
+            if packet is not None:
+                _portfolio.record_proposal(storage_key, stock_data.stock_name or pos.stock_code,
+                                           sd, source="web", packet=packet)
         except Exception as e:
             logger.warning(f"web 回写策略状态失败({pos.stock_code}): {e}")
+    from src.cli.action_view import packet_lines
     return {"stock_data": stock_data, "dr": dr, "sd": sd, "ee": ee, "ai": ai,
-            "account_context": acct_ctx, "account_warnings": account_warnings}
+            "account_context": acct_ctx, "account_warnings": account_warnings,
+            "packet_lines": packet_lines(packet)}
 
 
 def _backtest_work(code, start, end, capital):

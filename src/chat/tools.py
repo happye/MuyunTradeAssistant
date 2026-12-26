@@ -388,10 +388,12 @@ def _analyze_stock_single(stock_code: str) -> str:
         except Exception as e:
             logger.warning(f"影子差异捕获失败(不影响分析主流程): {e}")
 
+        from src.cli.action_view import packet_lines
+        print("\n[系统终态行动包（非 AI 解读）]\n" + "\n".join(packet_lines(_packet)))
         from src.chat.formatter import format_analysis_result
         result = format_analysis_result(
             stock_data, decision_result, strategy_decision,
-            execution_eval, ai_result, packet=_packet
+            execution_eval, ai_result, packet=_packet, require_packet=True
         )
         # M1/N2（W2 用户收益）：降级行情如实说明来源时点（chat 与 l/la 同口径）
         if getattr(stock_data, "price_source", None) in ("baostock", "kline_only"):
@@ -422,8 +424,9 @@ def _analyze_stock_single(stock_code: str) -> str:
                 if not _portfolio_manager.record_analysis_observation(
                         _key, _stock_name, strategy_decision, stock_data):
                     logger.warning(f"chat观察量未落盘({_key}): 持仓文件被外部修改或写入失败")
-                _prop = _portfolio_manager.record_proposal(_key, _stock_name,
-                                                           strategy_decision, source="chat")
+                _prop = (_portfolio_manager.record_proposal(_key, _stock_name, strategy_decision,
+                                                           source="chat", packet=_packet)
+                         if _packet is not None else None)
                 if _prop is not None:
                     result += (
                         f"\n\n📌 持仓建议已记录（**尚未记为成交**）：建议 {_prop.position_action}"

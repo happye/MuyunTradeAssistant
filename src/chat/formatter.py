@@ -38,17 +38,20 @@ def format_basic_quote(stock_data) -> str:
 
 def format_analysis_result(
     stock_data, decision_result, strategy_decision,
-    execution_eval, ai_result, *, packet=None
+    execution_eval, ai_result, *, packet=None, require_packet=False
 ) -> str:
     """格式化完整分析结果（纯文本版本）"""
     lines = []
 
     # 基本信息
     lines.append(f"=== {stock_data.stock_name} ({stock_data.stock_code}) 分析报告 ===")
-    from src.cli.action_view import action_headline, terminal_verdict
+    from src.cli.action_view import action_headline, terminal_verdict, packet_lines
     verdict = terminal_verdict(strategy_decision, execution_eval, packet=packet)
-    lines.append(action_headline(verdict))
-    if packet is None:
+    if packet is not None or require_packet:
+        lines.extend(packet_lines(packet))
+    else:
+        lines.append(action_headline(verdict))
+    if packet is None and not require_packet:
         lines.append("旧调用未提供统一决策包；只展示末端意图。")
     lines.append("")
     lines.append(f"当前价: {stock_data.price}  涨跌幅: {stock_data.change_pct}%")
@@ -70,7 +73,7 @@ def format_analysis_result(
         "CLOSE_ALL": "全部清仓", "HOLD_POSITION": "维持仓位", "STAY_OUT": "空仓观望"
     }
     pos_action = verdict["cn"]
-    lines.append(f"仓位动作: {pos_action}")
+    lines.append(f"{'旧末端动作（诊断）' if packet is None and require_packet else '仓位动作'}: {pos_action}")
 
     # 技术指标
     indicators = []
@@ -135,7 +138,7 @@ def format_analysis_result(
     # 策略层信息
     if strategy_decision:
         lines.append("")
-        lines.append("--- 策略层 ---")
+        lines.append("--- 旧策略层（诊断） ---")
         lines.append(
             f"  生命周期: {strategy_decision.lifecycle_before.value} "
             f"→ {strategy_decision.lifecycle_after.value}"

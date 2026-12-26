@@ -125,15 +125,31 @@ def build_today_view(pm: PortfolioManager, *, watch_entries: Optional[list[dict]
             bucket="needs_action",
         )
         for prop in props:
-            tgt = f" → 目标仓位 {prop.target_ratio:.0%}" if prop.target_ratio is not None else ""
-            action_cn = _ACTION_CN.get(prop.position_action, prop.position_action)
+            if prop.recovery_only:
+                card.lines.append(prop.note)
+                continue
+            packet = prop.decision_packet
+            target = packet.target_weight if packet is not None else prop.target_ratio
+            tgt = f" → 目标仓位 {target:.0%}" if target is not None else ""
+            action = ({"EXIT": "CLOSE_ALL"}.get(packet.desired_action.value, packet.desired_action.value)
+                      if packet is not None else prop.position_action)
+            action_cn = _ACTION_CN.get(action, action)
             status = "" if prop.status.value == "PROPOSED" else f"（{prop.status.value}：部分已成交，剩余待办）"
             card.lines.append(
                 f"建议{action_cn}{tgt}{status} ｜ {prop.reason[:40]}"
                 f" ｜ {prop.created_at[:10]} 来自 {prop.source or '?'}"
                 f" ｜ 实际成交后: pos confirm {code}")
+            if packet is None:
+                card.lines.append("历史未记录统一决策包；成交资格待核。")
+            else:
+                from src.cli.action_view import packet_lines
+                card.lines.extend(packet_lines(packet))
+                if packet.portfolio_revision != (view.account_version or None):
+                    card.lines.append("原建议账户版本与当前不一致或未记录——请复核；原建议不改写。")
         if pos is not None:
-            card.lines.append(holding_detail(card, code) + "（记录未变——建议尚未记为成交）")
+            suffix = ("（原成交已入账，待恢复）" if any(p.recovery_only for p in props)
+                      else "（记录未变——建议尚未记为成交）")
+            card.lines.append(holding_detail(card, code) + suffix)
         view.needs_action.append(card)
 
     # 继续持有：无待办的持仓
@@ -257,7 +273,11 @@ def render_today(view: TodayView) -> str:
         for line in view.account:
             out.append(f"  {line}")
     if view.needs_action:
-        out.append(f"\n[bold yellow]🟠 需要处理（{len(view.needs_action)}）——这是建议，尚未记为成交[/bold yellow]")
+        from src.data.proposals import QUANTITY_RECOVERY_NOTE
+        if any(QUANTITY_RECOVERY_NOTE in card.lines for card in view.needs_action):
+            out.append(f"\n[bold yellow]🟠 需要处理（{len(view.needs_action)}）——建议／成交恢复分别列示[/bold yellow]")
+        else:
+            out.append(f"\n[bold yellow]🟠 需要处理（{len(view.needs_action)}）——这是建议，尚未记为成交[/bold yellow]")
         for card in view.needs_action:
             out.append(f"  [cyan]{card.stock_code}[/cyan] {card.stock_name}")
             for line in card.lines:

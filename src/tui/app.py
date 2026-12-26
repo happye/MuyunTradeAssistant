@@ -36,7 +36,7 @@ class MuyunTUI(App):
     BINDINGS = [
         Binding("s", "scan", "扫描"),
         Binding("enter", "analyze", "分析"),
-        Binding("a", "add_pos", "加仓"),
+        Binding("a", "add_pos", "手工持仓登记"),
         Binding("q", "quit", "退出"),
     ]
 
@@ -233,6 +233,17 @@ class MuyunTUI(App):
             high_since_entry=pos.high_since_entry if pos else None,
             trade_plan=acct_ctx.trade_plan,
         )
+        packet = None
+        try:
+            from src.core.analysis_service import build_decision_packet
+            packet = build_decision_packet(dr, sd, ee, confirmed_ratio=acct_ctx.confirmed_weight,
+                position_state=acct_ctx.position_state, account_version=acct_ctx.account_version, source="tui")
+        except Exception as e:
+            logger.info("tui 统一决策包构造失败，仅展示诊断: %s", e)
+        if packet is not None:
+            from src.cli.evidence import record_evidence
+            record_evidence(dr, sd, source="tui", packet=packet,
+                            position_state=acct_ctx.position_state, account_version=acct_ctx.account_version)
         # v0.8.9.5（彻查批 A-4）：持仓股回写观察量（chat/CLI/web 同款行为平价）
         # F1（plan/fusion ADR-F03）：不再把建议当持仓回写；只写观察量+建议入账
         if has_position and pos is not None:
@@ -242,11 +253,12 @@ class MuyunTUI(App):
                         pos.raw_storage_key or pos.stock_code,
                         stock_data.stock_name or pos.stock_code, sd, stock_data):
                     logger.warning(f"TUI 观察量未落盘({pos.stock_code}): 持仓文件被外部修改或写入失败")
-                self._portfolio.record_proposal(pos.raw_storage_key or pos.stock_code,
-                                                stock_data.stock_name or pos.stock_code, sd, source="tui")
+                if packet is not None:
+                    self._portfolio.record_proposal(pos.raw_storage_key or pos.stock_code,
+                                                    stock_data.stock_name or pos.stock_code, sd, source="tui", packet=packet)
             except Exception as e:
                 logger.warning(f"TUI 回写策略状态失败({pos.stock_code}): {e}")
-        return stock_data, dr, sd, ee, ai, account_note
+        return stock_data, dr, sd, ee, ai, account_note, packet
 
     @work
     async def action_add_pos(self) -> None:
@@ -301,19 +313,21 @@ class MuyunTUI(App):
             text += "；清单可能不全，不能证明其他股票空仓"
         return text
 
-    def _render_analysis(self, stock_data, dr, sd, ee, ai, account_note="") -> str:
+    def _render_analysis(self, stock_data, dr, sd, ee, ai, account_note="", packet=None) -> str:
         """渲染分析结果（结构化字段 -> 文本，不走 formatter）"""
         lines = []
         lines.append(f"=== {stock_data.stock_name} ({stock_data.stock_code}) ===")
         if account_note:
             lines.append(account_note)
         lines.append(f"价:{stock_data.price}  涨跌:{stock_data.change_pct}%")
-        lines.append(f"市场:{dr.state.value}  决策:{dr.decision.value}  评分:{dr.score:.2f}")
+        from src.cli.action_view import packet_lines
+        lines.extend(packet_lines(packet))
+        lines.append(f"市场:{dr.state.value}  技术聚合（诊断）: {dr.decision.value}  评分:{dr.score:.2f}")
         pos_map = {
             "OPEN": "试探建仓", "ADD": "加仓", "REDUCE": "减仓",
             "CLOSE_ALL": "清仓", "HOLD_POSITION": "维持", "STAY_OUT": "空仓观望",
         }
-        lines.append(f"仓位动作:{pos_map.get(sd.position_action.value, sd.position_action.value)}")
+        lines.append(f"旧末端动作（诊断）:{pos_map.get(sd.position_action.value, sd.position_action.value)}")
         if stock_data.ma5:
             lines.append(
                 f"MA5={stock_data.ma5:.2f} MA20={stock_data.ma20 or 0:.2f} MA60={stock_data.ma60 or 0:.2f}"

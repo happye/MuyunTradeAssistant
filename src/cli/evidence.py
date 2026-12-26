@@ -89,6 +89,7 @@ def record_evidence(decision_result, strategy_decision, *, source: str,
             # F2 终态字段：追加式，不改旧字段语义（ADR-F09 缺字段=未记录）
             rec.update({
                 "decision_id": packet.decision_id,
+                "decision_packet": packet.model_dump(mode="json"),
                 "desired_action": packet.desired_action.value,
                 "target_weight": packet.target_weight,
                 "execution_status": packet.execution_status.value,
@@ -166,6 +167,10 @@ def _write_card(rec: dict, decision_result) -> None:
         L.append(f"- {s['skill']}：{s['signal']}（置信度 {s['conf']:.2f}）")
     if not rec.get("signals"):
         L.append("- （无信号记录）")
+    if rec.get("decision_packet") is not None:
+        from src.core.decision_contract import DecisionPacket
+        from src.cli.action_view import packet_lines
+        L.extend(["", "## 统一决策包", ""] + packet_lines(DecisionPacket.model_validate(rec["decision_packet"])))
     L.extend(["", "## 采用依据", ""])
     if rec.get("decision_basis") is not None:
         L.extend("- " + r for r in rec["decision_basis"])
@@ -175,7 +180,7 @@ def _write_card(rec: dict, decision_result) -> None:
     L.extend("- 待核事项：" + r for r in rec.get("data_gaps") or [])
     if rec.get("execution_status"):
         L.append("- 成交资格：" + rec["execution_status"] + "（建议不等于成交）")
-    L.extend("- " + r for r in rec.get("execution_diagnostics", []))
+    L.extend("- " + r for r in (rec.get("execution_diagnostics") or []))
     evaluation = rec.get("condition_evaluation")
     if evaluation:
         L.append("- 失效条件：" + evaluation["value"])

@@ -45,7 +45,8 @@ import src.core.analysis_service as analysis_mod
 import src.core.benzong.batch_scorer as batch_scorer_mod  # noqa: F401  先于假钟导入
 import src.core.shadow_diff as shadow_mod
 import src.data.akshare_client as akshare_mod
-from src.data.models import SignalType, StockData
+from src.data.models import (SignalType, StockData, DecisionResult, MarketState,
+                             PositionAction, StrategyDecision, StrategyState, TradeLifecycle)
 
 T0 = 1000.0
 BUDGET = 600.0          # 默认截止 = T0 + 600 = 1600
@@ -120,10 +121,11 @@ class _Orch:
 
     def analyze(self, stock_data, **kwargs):
         self._rig.fire(f"analyze:{stock_data.stock_code}")
-        decision = SimpleNamespace(decision=SignalType.HOLD)
-        strategy = SimpleNamespace(
-            position_action=SimpleNamespace(value="HOLD_POSITION"),
-            action_semantic="持有观察", entry_exit=None, divergence=None)
+        decision = DecisionResult(stock=stock_data, state=MarketState.TRANSITION,
+                                  decision=SignalType.HOLD, score=.5, data_gaps=[])
+        strategy = StrategyDecision(decision=SignalType.HOLD, position_action=PositionAction.HOLD_POSITION,
+            lifecycle_before=TradeLifecycle.HOLD, lifecycle_after=TradeLifecycle.HOLD,
+            position_ratio=.1, action_semantic="持有观察", new_state=StrategyState(current_position_ratio=.1))
         return decision, strategy, None, None
 
 
@@ -217,7 +219,6 @@ def rig(monkeypatch):
     monkeypatch.setattr(akshare_mod, "get_stock_data", r.fake_get_stock_data)
     monkeypatch.setattr(akshare_mod, "AKShareClient", _FakeAK)
     monkeypatch.setattr(akshare_mod, "_baostock_logout", r.fake_logout)
-    monkeypatch.setattr(analysis_mod, "build_decision_packet", lambda *a, **k: None)
     monkeypatch.setattr(shadow_mod, "capture_shadow", lambda *a, **k: None)
     monkeypatch.setattr(cli_main._evidence, "record_evidence", lambda *a, **k: None)
 
@@ -585,6 +586,10 @@ def test_no_budget_complete_run_matches_never_expiring_budget(rig, monkeypatch):
     assert rig2.business() == events_plain, "永不到期的预算必须与无预算同一业务序列"
 
     def core(text):
+        import re
+        # 每次真实构造新决策 ID 与记录时点，不影响相同输入的业务输出比较。
+        text = re.sub(r"决策ID: [0-9a-f]{32}", "决策ID: <ID>", text)
+        text = re.sub(r"决策记录时点: [^（\n]+", "决策记录时点: <TIME>", text)
         return [ln for ln in text.splitlines()
                 if not any(k in ln for k in ("启动预算", "可选时限", "盘中模式", "盘后模式"))]
 
@@ -708,7 +713,7 @@ def test_iss135_display_failure_after_analyze_keeps_single_summary_row(rig):
     raised = []
 
     def hook(text):
-        if "决策:" in text and not raised:
+        if "技术聚合（诊断）:" in text and not raised:
             raised.append(text)
             raise RuntimeError("展示异常（测试）")
 

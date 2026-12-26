@@ -211,6 +211,7 @@ class DecisionPacket(BaseModel):
     exchange: Optional[str] = Field(default=None, description="SH/SZ/BJ；缺省按代码段推导")
     as_of: datetime = Field(description="决策截止时点（带时区）——非『生成日期』等价")
     market_phase: MarketPhase = Field(default=MarketPhase.CLOSE)
+    quote_as_of: Optional[str] = Field(default=None, description="行情来源自带时点；历史缺失不补造，不等于决策记录时刻")
 
     # ── 复现依据（DESIGN §2.2 snapshot/revision）──
     snapshot_id: Optional[str] = Field(default=None, description="数据快照内容hash")

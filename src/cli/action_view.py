@@ -81,6 +81,8 @@ def terminal_verdict(strategy_decision, execution_eval=None, has_position: bool 
     blocked_reason = (getattr(execution_eval, "block_reason", "") or "") if blocked else ""
     status = getattr(execution_eval, "execution_status", None)
     status = getattr(status, "value", status) or ("BLOCKED" if blocked else "UNKNOWN")
+    if status == "ELIGIBLE":
+        status = "UNKNOWN"  # 没有终态包，旧评估不能冒充成交许可
 
     mapping = {
         "CLOSE_ALL": VERDICT_EXIT,
@@ -152,3 +154,54 @@ def render_action_card(verdict: dict, *, reasons: Optional[list[str]] = None,
     if verdict.get("packet_missing"):
         lines.append("（旧调用未提供统一决策包；只展示末端意图，不能补造未记录的资格。）")
     return "\n".join(lines)
+
+
+def packet_lines(packet, *, include_headline: bool = True) -> list[str]:
+    """统一终态只读投影；缺失字段不伪造，包时点不冒充行情源时点。"""
+    if packet is None:
+        return ["统一决策包未生成；以下仅为诊断，不提供可执行建议。"]
+    verdict = terminal_verdict(None, packet=packet)
+    lines = [action_headline(verdict)] if include_headline else []
+    lines.extend([
+        f"终态: {packet.desired_action.value} ｜ 成交资格: {packet.execution_status.value}",
+        f"决策ID: {packet.decision_id} ｜ 周期/策略: {packet.horizon.value}/{packet.policy_id}",
+        f"决策记录时点: {packet.as_of.isoformat()}（非行情源时点）",
+        f"行情源时点: {packet.quote_as_of or '未记录/不可核对'}",
+        f"账户版本: {packet.portfolio_revision or '未记录'}",
+        f"研究状态: {packet.research_status.value} ｜ 逻辑: {packet.thesis_status.value} ｜ 口径: {packet.research_scope}",
+    ])
+    def weight(value):
+        return f"{value:.2%}" if value is not None else "未记录/待核"
+    lines.append(f"确认权重: {weight(packet.confirmed_weight)} ｜ 参考目标: {weight(packet.target_weight)}"
+                 f" ｜ 参考变化: {weight(packet.delta_weight)}（非成交指令）")
+    if packet.plan_id:
+        lines.append(f"计划: {packet.plan_id} ｜ 版本: {packet.plan_revision if packet.plan_revision is not None else '未记录'}")
+    if packet.snapshot_id:
+        lines.append("数据快照: " + packet.snapshot_id)
+    if packet.parameter_version:
+        lines.append("参数版本: " + packet.parameter_version)
+    if packet.decision_basis:
+        lines.append("采用依据：" + "；".join(packet.decision_basis))
+    elif packet.decision_basis is None:
+        lines.append("采用依据：当时未记录结构化依据；策略过程见详细报告。")
+    if packet.reason_codes:
+        lines.append("决策依据/约束：" + "；".join(packet.reason_codes))
+    lines.extend("策略环境：" + item for item in packet.strategy_environment or [])
+    lines.extend("阻塞：" + item.detail for item in packet.blockers)
+    lines.extend("风险提醒：" + item for item in packet.risk_reminders or [])
+    lines.extend("待核事项：" + item for item in packet.data_gaps or [])
+    lines.extend("执行说明：" + item for item in packet.execution_diagnostics or [])
+    evaluation = packet.condition_evaluation
+    if evaluation:
+        lines.append("失效条件：" + str(evaluation.get("value", "未记录")))
+        if evaluation.get("value") == "UNKNOWN":
+            lines.append("失效条件待复核：" + "；".join(evaluation.get("gaps", [])))
+    lines.extend(f"失效条件 {item.rule_id}: {item.condition}（{item.evaluation.value}）"
+                 for item in packet.invalidation_rules)
+    if packet.evidence_ids:
+        lines.append("支持证据：" + "、".join(packet.evidence_ids))
+    if packet.dissent_ids:
+        lines.append("反证：" + "、".join(packet.dissent_ids))
+    if packet.next_check is not None:
+        lines.append(f"下次复核：{packet.next_check.due} ｜ {packet.next_check.reason}")
+    return lines

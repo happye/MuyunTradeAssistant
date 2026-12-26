@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import NamedTuple, Optional
 
 from pydantic import BaseModel, Field
+from src.core.decision_contract import DecisionPacket
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +50,7 @@ DEFAULT_PROPOSALS_PATH = os.path.join(
 
 # 未决建议保留天数：超时自动 EXPIRED（价格/证据已过期，确认前应重新分析）
 PROPOSAL_TTL_DAYS = 7
+QUANTITY_RECOVERY_NOTE = "原成交已入账，投影或簿记待恢复；最新分析无仓位变更建议，请重跑原数量确认命令（不新增成交）"
 
 # 建议存储上限（防无限膨胀；fill 账本保留更多供幂等去重）
 MAX_PROPOSALS = 200
@@ -78,12 +80,17 @@ class Proposal(BaseModel):
     action_semantic: Optional[str] = None
     sell_path: Optional[str] = None
     target_ratio: Optional[float] = None   # 建议目标仓位 0-1；CLOSE_ALL=0.0
-    current_ratio: float = 0.0             # 建议时的已确认仓位（快照）
+    current_ratio: Optional[float] = 0.0   # 建议时的已确认仓位；None=未知
     reason: str = ""                       # 人话一句话（终态语义，取策略层理由）
     cooldown_days: int = 0                 # 确认清仓后应启动的冷却天数（策略层建议值）
     status: ProposalStatus = ProposalStatus.PROPOSED
     decided_at: Optional[str] = None       # CONFIRMED/PARTIAL/REJECTED/EXPIRED 时间
     note: str = ""                         # 状态变化说明（如"被新建议取代"）
+    decision_packet: Optional[DecisionPacket] = None  # 原终态；历史记录缺失不补造
+
+    @property
+    def recovery_only(self) -> bool:
+        return self.note == QUANTITY_RECOVERY_NOTE
 
 
 class FillRecord(BaseModel):
@@ -211,7 +218,8 @@ class ProposalStore:
                 "内存已恢复为磁盘最新版本——请重跑一次分析重新生成建议")
             return False
         data = {
-            "proposals": [p.model_dump() for p in self._proposals[-MAX_PROPOSALS:]],
+            "proposals": [p.model_dump(mode="json", exclude={"decision_packet"} if p.decision_packet is None else None)
+                          for p in self._proposals[-MAX_PROPOSALS:]],
             "fills": [f.model_dump() for f in self._fills[-MAX_FILLS:]],
         }
         if not _atomic_write_json(self.path, data):
@@ -250,6 +258,7 @@ class ProposalStore:
                 old.action_semantic = prop.action_semantic
                 old.cooldown_days = prop.cooldown_days
                 old.source = prop.source or old.source
+                old.decision_packet = prop.decision_packet
                 return old
             # 不同动作（如昨天建议 ADD 今天建议 CLOSE_ALL）：旧建议过期
             old.status = ProposalStatus.EXPIRED
