@@ -27,6 +27,7 @@ from enum import Enum
 from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
+from src.core.source_time import parse_source_time
 
 EXPERIMENT_FRAMEWORK_VERSION = "f8.v1"
 
@@ -371,8 +372,12 @@ DATED_RULES: list[DatedRuleEntry] = [
 
 def rule_at(rule_id: str, as_of: str, board: str = "") -> Optional[DatedRuleEntry]:
     """取某规则在 as_of 时点对某板块生效的最新条目（切换日边界判定）。"""
+    parsed = parse_source_time(as_of)
+    if parsed is None or parsed[1]:
+        return None
+    day = parsed[0].date().isoformat()
     cands = [r for r in DATED_RULES
-             if r.rule_id == rule_id and r.effective_from <= as_of
+             if r.rule_id == rule_id and r.effective_from <= day
              and (not r.board_scope or board in r.board_scope)]
     if not cands:
         return None

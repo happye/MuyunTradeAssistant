@@ -57,11 +57,12 @@ def _line(code="600519", add=0.1, current=0.0):
 def _snap(cash=100_000.0, nav=1_000_000.0, reserved=0.0):
     return AccountSnapshot(as_of=datetime(2026, 9, 25, tzinfo=timezone.utc),
                            cash_available=cash, cash_reserved=reserved, nav=nav,
+                           nav_priced_at=datetime(2026, 9, 25, tzinfo=timezone.utc),
                            data_completeness="QUANTITY_LEVEL")
 
 
 def _prices(price=10.0):
-    return lambda code: price
+    return lambda code: (price, "2026-09-25")
 
 
 # ── 1. 现金 None ≠ 0 ──────────────────────────────────────

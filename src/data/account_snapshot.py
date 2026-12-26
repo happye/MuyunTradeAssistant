@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Callable, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
+from src.core.source_time import parse_source_time, source_time_in_future
 
 logger = logging.getLogger(__name__)
 
@@ -464,14 +465,14 @@ def allocate_tradeable_budget(lines: list, snapshot: AccountSnapshot,
                               price_provider: Optional[Callable] = None) -> list[TradeAllocation]:
     """连续 indicative 额度 → 离散可行分配（RESEARCH_LOOP §5 六步；验收1/2/4/6）。
 
-    - cash/NAV 未知 → CONDITIONAL + blocked_field（不给可买金额或股数——None≠0）
+    - cash/NAV 未知或非有效正数、数量账户未核定 → CONDITIONAL（None≠0）；规则须有证券/生效日期/来源。
     - 预算含费不足最低申报量 → REJECTED + released_budget_weight（额度释放回池）
     - 数量 = 可承担金额按 lot_step 向下取整；浮点不借取整突破上限
     - 卖出零股规则独立（buy 用 min_order_qty/lot_step；本函数只管新增买入——
       卖出数量由持仓批次与 R6 规则裁决）
     - 已持仓风险占用在 solve_budget 的压力约束内（不在此重复实现）；"未来回撤参数"
       无法输入：本函数不接收任何未来窗口回撤输入（参数表里没有它的位置——验收6）
-    - price_provider(security_id) -> (price, priced_at)：价格缺失 → CONDITIONAL
+    - price_provider(security_id) -> (price, priced_at)：报价/NAV需有限、与本次申请日匹配且不晚于快照时点；缺失、旧值或未核定日期不推算精确可买股数。
     """
     out: list[TradeAllocation] = []
     # J2/N5：账本存在未生效事件 → 现金/持仓事实可能失真——精确新增冻结
@@ -493,6 +494,7 @@ def allocate_tradeable_budget(lines: list, snapshot: AccountSnapshot,
     deployable = snapshot.cash_deployable
     remaining_cash = deployable  # **串行扣减的现金池**（监督员 P1：多行合计不得超可用）
     nav = snapshot.nav
+    request_day = parse_source_time(as_of)
     for line in lines:
         indicative = float(getattr(line, "add_weight", 0.0) or 0.0)
         if indicative <= 1e-9:
@@ -501,41 +503,65 @@ def allocate_tradeable_budget(lines: list, snapshot: AccountSnapshot,
                                        allocation_state=AllocationState.REJECTED,
                                        rejected_reason="无可新增额度（solve_budget 已拒）"))
             continue
-        lr = rules.lot_rules(line.stock_code, as_of)
-        if lr is None:
-            out.append(TradeAllocation(stock_code=line.stock_code,
-                                       indicative_weight=indicative,
-                                       allocation_state=AllocationState.CONDITIONAL,
-                                       blocked_field="交易规则未知（该板块/日期无已核验规则）"))
-            continue
-        price = price_provider(line.stock_code) if price_provider else None
-        if isinstance(price, (tuple, list)):
-            p = price[0] if price else None
+        blocked = ""
+        lr = None
+        p = None
+        price_time = None
+        rules_source = ""
+        if request_day is None or request_day[1]:
+            blocked = "交易日期缺失或非法（不能核定生效规则）"
         else:
-            p = price
-        if not isinstance(p, (int, float)) or isinstance(p, bool) or p <= 0:
+            trade_day = request_day[0].date().isoformat()
+            lr = rules.lot_rules(line.stock_code, trade_day)
+            effective = parse_source_time(lr.effective_from) if lr is not None else None
+            if (lr is None or lr.security_id != line.stock_code or not lr.source.strip()
+                    or effective is None or effective[1]
+                    or effective[0].date() > request_day[0].date()):
+                blocked = "交易规则未知或不适用（证券/日期/来源未核定）"
+            else:
+                rules_source = lr.source
+        if not blocked:
+            raw_price = price_provider(line.stock_code) if price_provider else None
+            if isinstance(raw_price, (tuple, list)):
+                p = raw_price[0] if raw_price else None
+                price_time = raw_price[1] if len(raw_price) > 1 else None
+            else:
+                p = raw_price
+            if (not isinstance(p, (int, float)) or isinstance(p, bool)
+                    or not math.isfinite(p) or p <= 0):
+                p = None
+                blocked = "价格缺失或形状非法（不能编造估值输入）"
+        if not blocked:
+            if nav is None or not math.isfinite(nav) or nav <= 0:
+                blocked = "账户净值未知或非有效正数（不能把权重推成金额）"
+            elif remaining_cash is None:
+                blocked = "可用现金未知（现金缺失≠0，不给可买金额/股数）"
+            elif snapshot.data_completeness != "QUANTITY_LEVEL":
+                blocked = "数量账户事实未核定（不从比例或不完整账户推算可买数量）"
+        if not blocked:
+            price_at = parse_source_time(price_time)
+            nav_at = parse_source_time(snapshot.nav_priced_at)
+            snapshot_at = parse_source_time(snapshot.as_of)
+            if price_at is None or nav_at is None or snapshot_at is None:
+                blocked = "行情或NAV时点缺失/非法（无法核定同日价格）"
+            elif (price_at[0].date() != nav_at[0].date()
+                  or price_at[0].date() != request_day[0].date()
+                  or snapshot_at[0].date() != request_day[0].date()
+                  or source_time_in_future(price_time, snapshot.as_of)
+                  or source_time_in_future(snapshot.nav_priced_at, snapshot.as_of)):
+                blocked = "价格、NAV、账户快照与申请日期不一致或在未来（无法核定同日数量）"
+        if not blocked:
+            fee_m = rules.fee_model(line.stock_code, trade_day)
+            if not math.isfinite(fee_m.commission_rate) or not math.isfinite(fee_m.min_commission):
+                blocked = "买入佣金规则非有限（不能估算含费资金）"
+        if blocked:
             out.append(TradeAllocation(stock_code=line.stock_code,
                                        indicative_weight=indicative,
                                        allocation_state=AllocationState.CONDITIONAL,
-                                       blocked_field="价格缺失或形状非法（不能编造估值输入）",
-                                       rules_source=lr.source))
-            continue
-        if nav is None:
-            out.append(TradeAllocation(stock_code=line.stock_code,
-                                       indicative_weight=indicative,
-                                       allocation_state=AllocationState.CONDITIONAL,
-                                       blocked_field="账户净值未知（不能把权重推成金额）",
-                                       price_used=p, rules_source=lr.source))
-            continue
-        if remaining_cash is None:
-            out.append(TradeAllocation(stock_code=line.stock_code,
-                                       indicative_weight=indicative,
-                                       allocation_state=AllocationState.CONDITIONAL,
-                                       blocked_field="可用现金未知（现金缺失≠0，不给可买金额/股数）",
-                                       price_used=p, rules_source=lr.source))
+                                       blocked_field=blocked,
+                                       price_used=p, rules_source=rules_source))
             continue
         budget_amount = indicative * nav
-        fee_m = rules.fee_model(line.stock_code, as_of)
         # 可承担数量：预算与**剩余现金池**的较小者（前序行已扣减——多行合计不超可用），
         # 按 lot_step 向下取整（含费试算）
         affordable_cash = min(budget_amount, remaining_cash)

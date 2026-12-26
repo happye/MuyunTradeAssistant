@@ -181,6 +181,7 @@ def test_d2_fault_injection_before_append_zero_write(tmp_path, monkeypatch):
 def _snap(cash, reserved=0.0, nav=1_000_000.0):
     return AccountSnapshot(as_of=datetime(2026, 9, 25, tzinfo=timezone.utc),
                            cash_available=cash, cash_reserved=reserved, nav=nav,
+                           nav_priced_at=datetime(2026, 9, 25, tzinfo=timezone.utc),
                            data_completeness="QUANTITY_LEVEL")
 
 
@@ -212,7 +213,7 @@ def test_d7_allocation_uses_full_net_cash_with_reserved():
     1000 股@10（10000+5 佣金=10005 恰好够）；旧实现错减成 9805 只够 900 股。"""
     out = allocate_tradeable_budget([_Line()], _snap(cash=10005.0, reserved=200.0),
                                     _Rules(), as_of="2026-09-25",
-                                    price_provider=lambda c: 10.0)
+                                    price_provider=lambda c: (10.0, "2026-09-25"))
     a = out[0]
     assert a.allocation_state == AllocationState.FEASIBLE
     assert a.quantity == 1000, f"reserved 不得二次扣减: {a.quantity}"

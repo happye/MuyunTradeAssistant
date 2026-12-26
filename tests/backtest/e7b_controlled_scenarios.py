@@ -131,17 +131,21 @@ def budget_cases():
     """四个预算案例（VALIDATION E7b 要求全命中）。"""
     cases = {}
     rules = _FixtureRules()
-    prices = lambda code: 10.0
+    prices = lambda code: (10.0, UNIVERSAL_AS_OF)
     # ① 可行新增
     ok_snap = AccountSnapshot(as_of=datetime(2026, 9, 25, tzinfo=timezone.utc),
-                              cash_available=200_000.0, nav=1_000_000.0)
+                              cash_available=200_000.0, nav=1_000_000.0,
+                           nav_priced_at=datetime(2026, 9, 25, tzinfo=timezone.utc),
+                           data_completeness="QUANTITY_LEVEL")
     out = allocate_tradeable_budget([BudgetLine(stock_code="000001", current_weight=0.0,
                                                 add_weight=0.05, target_weight=0.05, horizon="MID")],
                                     ok_snap, rules, as_of=UNIVERSAL_AS_OF, price_provider=prices)
     cases["可行新增"] = {"state": out[0].allocation_state.value, "quantity": out[0].quantity}
     # ② 不足最低合法申报（预算 900 < 100 股含费）
     tight = AccountSnapshot(as_of=datetime(2026, 9, 25, tzinfo=timezone.utc),
-                            cash_available=900.0, nav=1_000_000.0)
+                            cash_available=900.0, nav=1_000_000.0,
+                           nav_priced_at=datetime(2026, 9, 25, tzinfo=timezone.utc),
+                           data_completeness="QUANTITY_LEVEL")
     out2 = allocate_tradeable_budget([BudgetLine(stock_code="000001", current_weight=0.0,
                                                  add_weight=0.0009, target_weight=0.0009,
                                                  horizon="MID")],
@@ -151,7 +155,9 @@ def budget_cases():
                                  "reason_head": out2[0].rejected_reason[:30]}
     # ③ 现金不足（0 现金——与缺失分开）
     zero = AccountSnapshot(as_of=datetime(2026, 9, 25, tzinfo=timezone.utc),
-                           cash_available=0.0, nav=1_000_000.0)
+                           cash_available=0.0, nav=1_000_000.0,
+                           nav_priced_at=datetime(2026, 9, 25, tzinfo=timezone.utc),
+                           data_completeness="QUANTITY_LEVEL")
     out3 = allocate_tradeable_budget([BudgetLine(stock_code="000001", current_weight=0.0,
                                                  add_weight=0.05, target_weight=0.05,
                                                  horizon="MID")],

@@ -314,40 +314,38 @@
       },
       "phase": "S3",
       "engineering": {
-        "status": "met",
+        "status": "unknown",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T02剩余条款未整体验收"
-          },
-          {
-            "path": "plan/fusion/iteration11/G2_READ_ACCEPTANCE.json",
-            "anchor": "G2-READ-1 真实REPL只读与接受版本精确判定"
           }
         ],
-        "basis": "2026-12-26 G2-READ-1 原生查询与接受/候选独立范围及既有M2/R3证据通过"
+        "basis": "current_plan_record"
       },
       "acceptance": {
-        "status": "met",
+        "status": "unknown",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T02剩余条款未整体验收"
-          },
-          {
-            "path": "plan/fusion/iteration11/G2_READ_ACCEPTANCE.json",
-            "anchor": "G2-READ-1 真实REPL只读与接受版本精确判定"
           }
         ],
-        "basis": "2026-12-26 G2-READ-1 原生查询与接受/候选独立范围及既有M2/R3证据通过"
+        "basis": "current_plan_record"
       },
-      "blockers": [],
+      "blockers": [
+        {
+          "type": "verification",
+          "reason": "把M2已验与T02剩余消费者分列，核对真实调用链，证据不足项先复核。",
+          "release_condition": "T02核定消费者查询不写研究、候选不覆盖接受态、l/la共用研究视图；逐条有接线证据。"
+        }
+      ],
       "depends_on": [
         "V1-G2-ENTRY"
       ],
-      "next_action": "已闭合，跨入口完整研究/行动包归V1-G2-PACKET。"
+      "next_action": "把M2已验与T02剩余消费者分列，核对真实调用链，证据不足项先复核。"
     },
     {
       "id": "V1-G2-PACKET",
@@ -3282,57 +3280,6 @@
       },
       "evidence": [
         "plan/fusion/iteration11/G1_TXN_ACCEPTANCE.json"
-      ]
-    },
-    {
-      "id": "G2-READ-1-20261226",
-      "date": "2026-12-26",
-      "type": "progress",
-      "scope_revision": "V1-progress-1",
-      "task_ids": [
-        "V1-G2-RESEARCH-READ"
-      ],
-      "reason": "计划查询精确版本、损坏记录和候选只读展示完成；6反例转绿，225相关和5355全量通过。工程+2、验收+2，21/47闭合。",
-      "before": {
-        "engineering": {
-          "denominator": 98,
-          "met": 50,
-          "unknown": 43,
-          "lower": 51.02040816326531,
-          "upper": 94.89795918367346
-        },
-        "acceptance": {
-          "denominator": 111,
-          "met": 45,
-          "unknown": 5,
-          "lower": 40.54054054054054,
-          "upper": 45.04504504504504
-        },
-        "lower": 45.780474351902924,
-        "upper": 69.97150211435925,
-        "closed": false
-      },
-      "after": {
-        "engineering": {
-          "denominator": 98,
-          "met": 52,
-          "unknown": 41,
-          "lower": 53.06122448979592,
-          "upper": 94.89795918367346
-        },
-        "acceptance": {
-          "denominator": 111,
-          "met": 47,
-          "unknown": 3,
-          "lower": 42.34234234234234,
-          "upper": 45.04504504504504
-        },
-        "lower": 47.701783416069134,
-        "upper": 69.97150211435925,
-        "closed": false
-      },
-      "evidence": [
-        "plan/fusion/iteration11/G2_READ_ACCEPTANCE.json"
       ]
     }
   ],
