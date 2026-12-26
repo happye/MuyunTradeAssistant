@@ -16,8 +16,8 @@
 |---|---|---|---|---|---|---|---|
 | 1 | G5-SOLVER-1 | V1-G5-SOLVER（2） | 验收 unknown→met（+2） | 弱（验收与缺陷修复） | 是 | 无 | 已验收闭合 |
 | 2 | G1-TXN-1 | V1-G1-TRANSACTION-MATRIX（3） | 工程 unknown→met（+3）、验收 unmet→met（+3） | 是：`pos confirm`/today/l/la 成交事实一致 | 是 | 已满足 | 已验收闭合 |
-| 3 | G2-READ-1 | V1-G2-RESEARCH-READ（2） | 工程/验收 unknown→met（+2/+2） | 是：l/la 共用研究视图 | 是 | 已满足 | 待写合同 |
-| 4 | G5-CASHNAV-1 | V1-G5-CASH-NAV（3） | 工程 unknown→met（+3）、验收 unmet→met（+3） | 是：现金/NAV/价格时点缺失时条件化显示 | 是 | G1-TXN-1 | 待写合同 |
+| 3 | G2-READ-1 | V1-G2-RESEARCH-READ（2） | 工程/验收 unknown→met（+2/+2） | 是：l/la 共用研究视图 | 是 | 已满足 | 已验收闭合 |
+| 4 | G5-CASHNAV-1 | V1-G5-CASH-NAV（3） | 工程 unknown→met（+3）、验收 unmet→met（+3） | 是：现金/NAV/价格时点缺失时条件化显示 | 是 | G1-TXN-1 | 已验收闭合 |
 | 5 | G5-SNAPSHOT-1 | V1-G5-SNAPSHOT（3） | +3/+3（可能分两期） | 是：多候选不逐股满额 | 是 | G5-SOLVER-1 | 待写合同 |
 | 6 | G2-PACKET-1 | V1-G2-PACKET（3） | 首期不动（消费者矩阵+黄金场景），二期 +3/+3 | 是：today/l/la/chat 同一终态包 | 是（Web 需 preview 验证） | G2-READ-1 | 待写合同 |
 | — | MAINT-1 | 无条款（维护） | 不动 | 是：小缺陷修复 | 是 | 无 | 随时插空 |
@@ -45,7 +45,7 @@
 
 - **G1-TXN-1**：验收条件“核定的部分成交、异常恢复和并发更新场景不丢失/重复成交事实，各业务入口一致；组合资金规则另计 G5”。先把既有场景映射列全（起点 `tests/core/test_p0_account_exception_matrix.py`、`test_j2_account_service.py`、`test_t04a_confirm_golden.py`、`test_k0a_account_integrity.py`），只对缺口补反例与实现；“并发”以单用户本地单写者为支持范围，跨进程明示排除。
 - **G2-READ-1**：验收条件“T02 核定消费者查询不写研究、候选不覆盖接受态、l/la 共用研究视图；逐条有接线证据”。先分列 M2 已验与剩余消费者，按真实调用链补接线测试（parse_input→run_cli 全链与单元直调并存，见 AGENTS 死坑第 10 条）。
-- **G5-CASHNAV-1**：验收条件“净现金/NAV/价格时点/日期化交易规则在核定范围齐备，缺失时条件化，不把未知变零或伪精确可执行”。对照现有账户字段建规则与时点矩阵，含 ISS-138。
+- **G5-CASHNAV-1**：验收条件“净现金/NAV/价格时点/日期化交易规则在核定范围齐备，缺失时条件化，不把未知变零或伪精确可执行”。对照现有账户字段建规则与时点矩阵，含 ISS-138。2026-12-26 已通过29个新合同用例及全量验证，见 [G5-CASHNAV验收](G5_CASHNAV_ACCEPTANCE.json)。跨候选生产接线另归G5-SNAPSHOT。
 - **G5-SNAPSHOT-1**：验收条件“同轮候选基于同一合法组合事实快照求解，不能逐股各自满额，不伪造未知持仓”。先写混用快照/缺持仓反例；决定 `solve_budget` 的第一个生产消费者（候选：`scan market deep` 的排名后分配展示或 today 待确认建议），必要时分两期。
 - **G2-PACKET-1**：验收条件“支持范围内 today/l/la/chat/Web/TUI 对同一终态 packet 展示一致”。首期只固定跨入口消费者矩阵与黄金场景（台账不动，合同里写明），二期迁移不一致路径。
 
@@ -92,3 +92,5 @@
 - G5-SOLVER-1 库层与账本有限合同验收通过，19个新增测试12红→绿、114相关/5337全量通过。[回执](G5_SOLVER_ACCEPTANCE.json)。验收40/111→42/111，19/47闭合；下一 G1-TXN-1。
 
 - G1-TXN-1 真实清仓簿记失败恢复、错经济参数拒绝、公开入口读取一致。36最终定向及5348全量通过；[回执](G1_TXN_ACCEPTANCE.json)。20/47、工程50/98、验收45/111。下一 G2-READ-1。
+
+- G2-READ-1 真实只读计划查询与M2接受版本一致，6红→绿、225相关/5355全量通过。[回执](G2_READ_ACCEPTANCE.json)。21/47；下一 G5-CASHNAV-1。

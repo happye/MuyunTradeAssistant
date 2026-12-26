@@ -1,0 +1,40 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_G5_CASH_NAV_SUPPORTED_SCOPE",
+  "task_ids": [
+    "V1-G5-CASH-NAV"
+  ],
+  "base_commit": "e2b1be6636fe75468d3e872f7ce93e96bfd71dc1",
+  "contract_reference": "第十一轮 G5-CASHNAV-1 既有合同和 ISS-138",
+  "delivery_commit": "bbe5b25043161e9bac5365c1c884c033ff05a510",
+  "roles": {
+    "implementation": "三名原生助手及主控",
+    "independent_review": "两名助手独立复现同一账户时点倒灌缺陷并核经济断言"
+  },
+  "accepted_scope": [
+    "报价、NAV与账户快照须匹配申请交易日；报价或NAV时点不能晚于快照",
+    "价格/NAV非有限或非正、账户仅比例或不完整、交易日期非法、规则证券/生效日期/来源缺失、佣金非有限：CONDITIONAL且不产生数量、估算或虚假释放",
+    "已核定现金0或资金不足保持明确拒绝；净现金已扣冻结，不重复扣除，不计入未确认卖出；原费用与数量算术不改",
+    "日期规则注册表按合法日期筛选，现有四类规则保持原数据，不扩全市场规则"
+  ],
+  "validation": {
+    "runner": "plan/fusion/iteration9/review_test_runner.py",
+    "red_on_base": "25例24红1绿；另3个原时点及费用反例红；两独立复核发现次日账户快照倒灌，新增1红；总28红1绿",
+    "green_related": "133 passed，29新例；网络/子进程/real_state皆0，保护哈希和知识文件集合不变",
+    "full_final_tree": "5384 passed、14 skipped、0失败、exit0；{'network': 705, 'subprocess': 12, 'real_state': 0}；保护哈希/集合不变",
+    "controlled_scenarios": "E7b四实际函数场景：4900股可行，900元不足释放0.0009，零现金拒绝，未确认卖出100000净现金不释放，确认后99995。独立正常例900股/9000元/5元费用不变。",
+    "not_verified": "全市场实时规则及正常行情真实数据、实盘/真实持仓、跨候选预算生产接线不属于本卡"
+  },
+  "known_followups": [
+    "V1-G5-SNAPSHOT 原生消费者一次统一预算",
+    "V1-G2-PACKET 同一终态包"
+  ],
+  "progress": {
+    "engineering": "52/98→55/98",
+    "acceptance": "47/111→50/111",
+    "contract_index": "47.7%→50.6% lower",
+    "closed": "21/47→22/47"
+  },
+  "remaining": "本卡核定库层范围闭合，跨候选生产消费另验。"
+}

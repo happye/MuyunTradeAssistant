@@ -314,38 +314,40 @@
       },
       "phase": "S3",
       "engineering": {
-        "status": "unknown",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T02剩余条款未整体验收"
+          },
+          {
+            "path": "plan/fusion/iteration11/G2_READ_ACCEPTANCE.json",
+            "anchor": "G2-READ-1 真实REPL只读与接受版本精确判定"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G2-READ-1 原生查询与接受/候选独立范围及既有M2/R3证据通过"
       },
       "acceptance": {
-        "status": "unknown",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T02剩余条款未整体验收"
+          },
+          {
+            "path": "plan/fusion/iteration11/G2_READ_ACCEPTANCE.json",
+            "anchor": "G2-READ-1 真实REPL只读与接受版本精确判定"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G2-READ-1 原生查询与接受/候选独立范围及既有M2/R3证据通过"
       },
-      "blockers": [
-        {
-          "type": "verification",
-          "reason": "把M2已验与T02剩余消费者分列，核对真实调用链，证据不足项先复核。",
-          "release_condition": "T02核定消费者查询不写研究、候选不覆盖接受态、l/la共用研究视图；逐条有接线证据。"
-        }
-      ],
+      "blockers": [],
       "depends_on": [
         "V1-G2-ENTRY"
       ],
-      "next_action": "把M2已验与T02剩余消费者分列，核对真实调用链，证据不足项先复核。"
+      "next_action": "已闭合，跨入口完整研究/行动包归V1-G2-PACKET。"
     },
     {
       "id": "V1-G2-PACKET",
@@ -1179,38 +1181,40 @@
       },
       "phase": "S3",
       "engineering": {
-        "status": "unknown",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G5资金、NAV、价格和日期规则未完整验收"
+          },
+          {
+            "path": "plan/fusion/iteration11/G5_CASHNAV_ACCEPTANCE.json",
+            "anchor": "29个真实函数合同样例，含现金净额、数量/NAV/报价日期及现有规则资格"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G5-CASHNAV-1 净现金、净值及日期资格的库层合同通过；生产批次接线另归G5-SNAPSHOT"
       },
       "acceptance": {
-        "status": "unmet",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G5资金、NAV、价格和日期规则未完整验收"
+          },
+          {
+            "path": "plan/fusion/iteration11/G5_CASHNAV_ACCEPTANCE.json",
+            "anchor": "29个真实函数合同样例，含现金净额、数量/NAV/报价日期及现有规则资格"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G5-CASHNAV-1 净现金、净值及日期资格的库层合同通过；生产批次接线另归G5-SNAPSHOT"
       },
-      "blockers": [
-        {
-          "type": "verification",
-          "reason": "对照现有账户字段建立规则与时点矩阵，区分已实现但未验与真实缺陷。",
-          "release_condition": "净现金/NAV/价格时点/日期化交易规则在核定范围齐备，缺失时条件化，不把未知变零或伪精确可执行。"
-        }
-      ],
+      "blockers": [],
       "depends_on": [
         "V1-G1-TRANSACTION-MATRIX"
       ],
-      "next_action": "对照现有账户字段建立规则与时点矩阵，区分已实现但未验与真实缺陷。"
+      "next_action": "核定库层闭合；生产多候选统一预算归G5-SNAPSHOT；不宣称全市场实时规则表或真实成交授权。"
     },
     {
       "id": "V1-G5-CAPS",
@@ -3280,6 +3284,108 @@
       },
       "evidence": [
         "plan/fusion/iteration11/G1_TXN_ACCEPTANCE.json"
+      ]
+    },
+    {
+      "id": "G2-READ-1-20261226",
+      "date": "2026-12-26",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G2-RESEARCH-READ"
+      ],
+      "reason": "计划查询精确版本、损坏记录和候选只读展示完成；6反例转绿，225相关和5355全量通过。工程+2、验收+2，21/47闭合。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 50,
+          "unknown": 43,
+          "lower": 51.02040816326531,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 45,
+          "unknown": 5,
+          "lower": 40.54054054054054,
+          "upper": 45.04504504504504
+        },
+        "lower": 45.780474351902924,
+        "upper": 69.97150211435925,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 52,
+          "unknown": 41,
+          "lower": 53.06122448979592,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 47,
+          "unknown": 3,
+          "lower": 42.34234234234234,
+          "upper": 45.04504504504504
+        },
+        "lower": 47.701783416069134,
+        "upper": 69.97150211435925,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G2_READ_ACCEPTANCE.json"
+      ]
+    },
+    {
+      "id": "G5-CASHNAV-1-20261226",
+      "date": "2026-12-26",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G5-CASH-NAV"
+      ],
+      "reason": "同日现金/NAV/价格/规则资格，28反例转绿、133相关和5384全量通过，工程+3验收+3，22/47闭合。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 52,
+          "unknown": 41,
+          "lower": 53.06122448979592,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 47,
+          "unknown": 3,
+          "lower": 42.34234234234234,
+          "upper": 45.04504504504504
+        },
+        "lower": 47.701783416069134,
+        "upper": 69.97150211435925,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 55,
+          "unknown": 38,
+          "lower": 56.12244897959184,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 50,
+          "unknown": 3,
+          "lower": 45.04504504504504,
+          "upper": 47.747747747747745
+        },
+        "lower": 50.58374701231844,
+        "upper": 71.32285346571061,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G5_CASHNAV_ACCEPTANCE.json"
       ]
     }
   ],
