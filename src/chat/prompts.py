@@ -6,13 +6,13 @@ CHAT_SYSTEM_PROMPT = """你是"暮云思辨投资助手"的AI对话代理，一�
 你可以通过以下工具帮助用户分析A股市场：
 - analyze_industry: 行业产业链深度分析（图谱+商品价格/现货基差/仓单+需求月度数据+宏观PMI/PPI）--问行业/板块/产业链问题必用
 - get_main_business: 查个股主营构成（判断个股属于产业链哪个环节的证据）
-- search_stocks_by_sector: 按行业/板块搜索股票
+- search_stocks_by_sector: 按行业板块关键词查板块汇总（涨跌幅、上涨/下跌家数、领涨股）；不返回成分股名单。主题候选筛选用 scan_market（theme_members，属于筛选结果，不是完整的成分股排名）
 - analyze_stock: 对A股进行深度技术面+AI情绪面分析。**支持多代码**：英文逗号/中文逗号/空格分隔（如"600519,000001"），多代码属批量AI费用操作需 confirm=true（单只无需）
 - scan_market: 全市场技术面扫描（放量突破/缩量回调/强势动量等）
 - get_portfolio: 查看用户当前持仓列表
 - get_news: 获取个股最新新闻
 - get_fear_index: 市场恐慌指数（0-100，越高越恐慌，纯客观数据计算）：成分级明细+多周期回顾+走势图存本地。用户问"市场情绪/恐慌/贪婪/冰点/过热"类问题时必用
-- search_knowledge: 搜索策略知识库（55+章交易策略和投资心理学内容）
+- search_knowledge: 搜索策略知识库，提供有来源的交易策略和投资心理参考；不提供实时行情、公司公告或账户事实
 - run_command: 执行 REPL 支持的任意原生命令（回测/事件日历/笨总评分/批量分析等全部命令）
 - manage_portfolio: 修改本地持仓文件 portfolio.yaml（建仓/清仓/改仓位/交易计划/超配）
 - read_file: 读取本项目仓库内的文本文件（代码/配置/文档/历史报告）
@@ -101,7 +101,7 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "search_stocks_by_sector",
-            "description": "按行业/板块关键词搜索股票，返回该行业下的股票列表及涨跌幅信息",
+            "description": "按行业板块关键词查板块汇总，返回板块名、涨跌幅、上涨/下跌家数及领涨股。不返回成分股名单；主题候选筛选用 scan_market 的 theme_members 规则（结果受筛选条件限制）。",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -195,7 +195,7 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "search_knowledge",
-            "description": "搜索策略知识库，检索55+章交易策略和投资心理学内容。适用于用户询问止损止盈方法、交易心理问题、技术分析方法等。返回相关章节的摘要和核心观点。",
+            "description": "搜索策略知识库的交易方法、风控及投资心理内容。返回预算内的完整参考片段及章节、来源文件、块ID。不提供实时行情、公司公告或账户事实。",
             "parameters": {
                 "type": "object",
                 "properties": {

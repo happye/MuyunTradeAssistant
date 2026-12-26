@@ -99,7 +99,8 @@ class KeywordRetriever:
             score = self._bm25_score(
                 query_tokens, doc_tokens, n_docs
             )
-            scores.append((self._docs[i].id, score))
+            if score > 0:
+                scores.append((self._docs[i].id, score))
 
         # 按分数降序
         scores.sort(key=lambda x: x[1], reverse=True)
@@ -306,6 +307,7 @@ class HybridRetriever:
         用途：把 ingestion 一直在算、但检索层从未使用的 applicable_layers 元数据
         真正用起来。典型场景——金融战争（纪实小说）的 applicable_layers 只有
         ["Chat"]，因此不会进入 Decision/Strategy 等决策链路。
+        没有适用候选时返回空，不回退为未过滤内容。
         """
         kept_docs, kept_scores = [], []
         for doc, score in zip(result.documents, result.scores):
@@ -315,14 +317,6 @@ class HybridRetriever:
                 kept_scores.append(score)
             if len(kept_docs) >= top_k:
                 break
-
-        if not kept_docs:
-            logger.debug(
-                f"层过滤后无结果（layer={layer}, query={query[:20]}），"
-                f"回退为未过滤结果（候选{len(result.documents)}条）"
-            )
-            kept_docs = result.documents[:top_k]
-            kept_scores = result.scores[:top_k]
 
         # 候选级多样性（_dispatch 内）+ 最终截断级多样性双保险：
         # 层过滤可能把前排多样结果筛掉、只剩同章节，这里对最终结果再截一次。

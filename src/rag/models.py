@@ -75,24 +75,24 @@ class RetrievalResult(BaseModel):
         Returns:
             格式化的策略知识上下文
         """
-        if not self.documents:
-            return ""
-
         parts = []
         total_len = 0
+        separator = "\n\n---\n\n"
 
-        for i, doc in enumerate(self.documents):
-            score = self.scores[i] if i < len(self.scores) else 0.0
-            chapter = doc.chapter or "未知章节"
-            snippet = doc.content[:300]  # 每段最多300字
-
-            entry = f"【{chapter}】(相关度:{score:.2f})\n{snippet}"
-            entry_len = len(entry)
-
+        for doc in self.documents:
+            # 用可回查的块标识替代不可校准的排序分数；完整呈现已有检索块。
+            origin = doc.source_file.replace("\\", "/").rsplit("/", 1)[-1]
+            labels = [doc.chapter or "未知章节", doc.id]
+            if origin:
+                labels.append(origin)
+            if doc.metadata.get("series") == "war":
+                labels.append("纪实小说，仅供对话参考")
+            entry = f"【{' | '.join(labels)}】\n{doc.content}"
+            entry_len = len(entry) + (len(separator) if parts else 0)
             if total_len + entry_len > max_length:
                 break
 
             parts.append(entry)
             total_len += entry_len
 
-        return "\n\n---\n\n".join(parts)
+        return separator.join(parts)

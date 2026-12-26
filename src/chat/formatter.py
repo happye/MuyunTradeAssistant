@@ -8,7 +8,7 @@
 
 def format_industry_list(industries: list[dict], keyword: str) -> str:
     """格式化行业板块列表"""
-    lines = [f"行业板块（搜索'{keyword}'，共{len(industries)}个）："]
+    lines = [f"行业板块汇总（搜索'{keyword}'，共{len(industries)}个；不含成分股明细）："]
     for ind in industries[:30]:
         change = ind.get("change_pct", 0)
         arrow = "+" if change > 0 else ""

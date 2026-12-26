@@ -613,7 +613,9 @@ def search_knowledge(query: str) -> str:
             return f"未找到与'{query}'相关的策略知识"
 
         context = build_chat_context(result, max_length=3000)
-        header = f"找到 {len(result.documents)} 条相关策略知识：\n\n"
+        if not context:
+            return "有策略知识候选，但当前上下文预算无法容纳完整片段"
+        header = f"检索到 {len(result.documents)} 个策略知识候选块，以下是预算内的完整参考片段（不是行情或事实核验结果）：\n\n"
         return header + context
 
     except Exception as e:

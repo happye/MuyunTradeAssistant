@@ -36,7 +36,7 @@ QUERY = "熊市怎么控制仓位"
 
 
 def _make_docs():
-    """构造单章霸榜场景：6 块同章节高匹配 + 4 块其他章节弱匹配"""
+    """构造单章霸榜场景：6 块同章节高匹配 + 4 块真实命中关键词的其他章节弱匹配。"""
     docs = []
     for i in range(6):
         docs.append(RAGDocument(
@@ -54,7 +54,7 @@ def _make_docs():
     ]
     for did, chap, text in others:
         docs.append(RAGDocument(
-            id=did, content=text,
+            id=did, content="熊市背景。" + text,
             metadata={"chapter": chap, "series": "cognition",
                       "applicable_layers": ["Chat", "Decision"]},
         ))
