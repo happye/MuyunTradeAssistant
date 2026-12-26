@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope_revision": "V1-progress-1",
-  "as_of": "2026-10-28",
+  "as_of": "2026-12-26",
   "product_base_commit": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
   "basis": "existing_contracts_and_acceptance_records_not_full_code_audit",
   "scope_fingerprint": "acac4bccdafe6b60e96c8c7e7ec05ba0a1093e33ea7c750f89317705a40d5dd1",
@@ -1025,30 +1025,32 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G5已有求解/事件账本，但整体部分完成"
+          },
+          {
+            "path": "plan/fusion/iteration11/G5_SOLVER_ACCEPTANCE.json",
+            "anchor": "G5-SOLVER-1有限合同独立验收"
           }
         ],
         "basis": "historical_acceptance_record；2026-10-28核定：solve_budget在src内无生产调用，工程met仅指库层实现，生产接线归V1-G5-SNAPSHOT（与ROLLOUT.md一致）"
       },
       "acceptance": {
-        "status": "unknown",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G5已有求解/事件账本，但整体部分完成"
+          },
+          {
+            "path": "plan/fusion/iteration11/G5_SOLVER_ACCEPTANCE.json",
+            "anchor": "G5-SOLVER-1有限合同独立验收"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G5-SOLVER-1独立验收；仅库层S1–S7和账本L2/L3，不计生产路径统一分配"
       },
-      "blockers": [
-        {
-          "type": "verification",
-          "reason": "找到既有预算/账本实现的独立验收证据，只有缺口才补测或修复。",
-          "release_condition": "已有预算求解和事件账本实现，按明示支持范围补齐独立验收映射；本条不计同快照分配/资金规则。"
-        }
-      ],
+      "blockers": [],
       "depends_on": [],
-      "next_action": "按第十一轮计划G5-SOLVER-1合同执行（plan/fusion/iteration11/PLAN.md第3节）：求解器库层不变量S1–S7补测、账本明示语义L2/L3锁定与L1/L4明示排除、性质→测试映射与独立复核；产品路径跨候选消费归V1-G5-SNAPSHOT。"
+      "next_action": "已闭合；产品路径跨候选消费归V1-G5-SNAPSHOT，资金规则归V1-G5-CASH-NAV。"
     },
     {
       "id": "V1-G5-RECALL",
@@ -3174,6 +3176,57 @@
       "evidence": [
         "plan/fusion/WORKFLOW.md",
         "plan/fusion/iteration11/PLAN.md"
+      ]
+    },
+    {
+      "id": "G5-SOLVER-1-20261226",
+      "date": "2026-12-26",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G5-SOLVER"
+      ],
+      "reason": "独立验收通过：S1–S7及L2/L3明确支持范围；新增19项，12红转绿及114相关/5337全量通过。工程48.0%不变，验收40/111→42/111，19/47闭合。未接生产统一分配，不增加其他条款。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 47,
+          "unknown": 46,
+          "lower": 47.95918367346939,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 40,
+          "unknown": 7,
+          "lower": 36.03603603603604,
+          "upper": 42.34234234234234
+        },
+        "lower": 41.99760985475271,
+        "upper": 68.6201507630079,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 47,
+          "unknown": 46,
+          "lower": 47.95918367346939,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 42,
+          "unknown": 5,
+          "lower": 37.83783783783784,
+          "upper": 42.34234234234234
+        },
+        "lower": 42.89851075565362,
+        "upper": 68.6201507630079,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G5_SOLVER_ACCEPTANCE.json"
       ]
     }
   ],

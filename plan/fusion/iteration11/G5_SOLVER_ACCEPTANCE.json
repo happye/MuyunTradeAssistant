@@ -1,0 +1,55 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_G5_SOLVER_LIBRARY_AND_LEDGER_CONTRACT",
+  "task_ids": [
+    "V1-G5-SOLVER"
+  ],
+  "base_commit": "1e85a64b34e388de3b55d833b8de7df71bee8665",
+  "contract_commit": "984dd03",
+  "delivery_commit": "7d9b8c75e24205dffc29c3e63d5f0e7710e94cf1",
+  "roles": {
+    "implementation": "原生 GPT-6.2 Sol Ultra",
+    "independent_review": "两名原生助手独立映射/24排列反例及测试审查",
+    "controller": "Dot主控",
+    "model_metadata_verified": false
+  },
+  "accepted_scope": [
+    "S1 单股上限、S2已持扣减",
+    "S3周期预算、S4零压力未知",
+    "S5同股只补差值、并列排序/指纹稳定",
+    "S6零现金/未知现金明确区分、S7无效释放额度入口拒绝",
+    "L2已成交负现金事实保留、L3期初后置锚定及重放"
+  ],
+  "validation": {
+    "runner": "plan/fusion/iteration9/review_test_runner.py",
+    "red_on_base": "新增19项12红（4平局/8非法资金）7绿",
+    "green_related": "114 passed exit0, network/subprocess/real_state0, 保护哈希不变",
+    "full_final_tree": "5337 passed、14 skipped、exit0，network705/subprocess12守卫阻断，real_state0，保护哈希/知识文件集合不变；与合入主线生产代码相同，远端额外验收文档不影响运行",
+    "repl_smoke": "真实临时账本：先成交100股、现金未知→导入3000→再成交100股现金1995、总200股→重复及重开一致；库层无生产调用",
+    "independent_review": "S1–S7/L2/L3映射由两名助手复核；混合平局24种排列JSON一致",
+    "not_verified": "原合同排除跨进程、停牌、统一快照分配、费用/T+1/整手及实盘"
+  },
+  "test_map": {
+    "S1": "tests/core/test_g5_solver_acceptance.py::test_s1_per_stock_cap_is_binding_not_plan_target",
+    "S2": "test_s2_existing_holding_subtracted_from_target",
+    "S3": "test_s3_horizon_caps_consume_existing_and_new_weights_per_horizon",
+    "S4": "test_s4_zero_pressure_is_unknown_not_unlimited_budget",
+    "S5": "test_s5_same_stock_only_incremental_weight_and_order_invariant + test_s5_equal_priority_same_stock_and_target_has_canonical_tie_order (4)",
+    "S6": "test_s6_known_zero_cash_reason_not_unknown_cash",
+    "S7": "test_s7_invalid_eligible_sell_cash_rejected_at_solver_entry (8)",
+    "L2": "tests/core/test_account_snapshot.py::test_event_log_idempotent_and_replay",
+    "L3": "test_l3_opening_cash_after_existing_fills_is_new_cash_anchor"
+  },
+  "known_followups": [
+    "V1-G5-SNAPSHOT 生产跨候选统一分配",
+    "V1-G5-CASH-NAV 真实资金资格"
+  ],
+  "progress": {
+    "engineering": "47/98 unchanged",
+    "acceptance": "40/111→42/111",
+    "contract_index": "42.0%→42.9% (lower); upper 68.6% unchanged",
+    "closed": "18/47→19/47"
+  },
+  "remaining": "G5-SOLVER-1库层独立合同闭合，其他G5条款未自动关闭；下一G1-TXN-1。"
+}
