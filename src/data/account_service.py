@@ -528,12 +528,38 @@ def pick_reusable_fill_id(events: list, prefix: str, payload_fingerprint: str,
     return f"{prefix}1"
 
 
+def _unfinished_projected_sell(pm, events, prefix, stock_code, held_before):
+    """Return the most recent exact projected sell still missing bookkeeping."""
+    same_proposal = [e for e in events if str(e.related_fill_id or "").startswith(prefix)]
+    last = max(same_proposal, key=lambda e: _fill_seq(e.related_fill_id), default=None)
+    if (last is not None and held_before == 0 and last.security_id == stock_code
+            and last.event_type == EventType.SELL
+            and last.event_id == f"fill_{last.related_fill_id}"
+            and pm.has_applied_fill(last.related_fill_id)
+            and not pm._proposals.has_fill(last.related_fill_id)):
+        return last
+    return None
+
+
+def has_unfinished_projected_sell(pm, target, stock_code):
+    """Read-only check before rejecting a missing-position proposal without qty."""
+    if target.position_action not in ("REDUCE", "CLOSE_ALL"):
+        return False
+    svc = AccountService(DEFAULT_LEDGER_PATH)
+    held = next((h.quantity for h in svc.snapshot().holdings if h.security_id == stock_code), 0)
+    return _unfinished_projected_sell(
+        pm, svc.log.events(), f"{target.proposal_id}#", stock_code, held
+    ) is not None
+
+
 @dataclass(frozen=True)
 class QuantityConfirmOutcome:
     """T04-A：pos confirm 数量路径的结构化结果（CLI 只渲染，不再编排）。
 
     **消费者必须先看 status**：
     - MISSING_PRICE：缺成交价，未碰账本。
+    - ORPHAN_PROPOSAL：无比例记录且无已消费未簿记的原成交。
+    - RECOVERY_MISMATCH：未簿记原成交存在，经济参数不同，未写入。
     - LEDGER_FAILED：receipt 非 ok（含 PERSIST_UNKNOWN），账本/投影均未再动。
     - APPLIED：账本已入账（或幂等 DUPLICATE），投影同步结果见 projection（其 ok 另判）。
     - ERROR_BEFORE_LEDGER：账本入账前（含 confirm_fill 自身抛异常）出错——不保证未写；
@@ -551,6 +577,7 @@ class QuantityConfirmOutcome:
     active_horizon: str = ""
     has_active_ref: bool = False
     recovered: bool = False
+    bookkeeping_recovery: bool = False
     receipt: object = None
     held_before: int = 0
     held_after: int = 0
@@ -563,7 +590,7 @@ class QuantityConfirmOutcome:
 def confirm_quantity_from_proposal(pm, target, stock_code, fill_action, qty, price, *,
                                    fee=None, trade_date=None, note=None,
                                    ledger_path=None,
-                                   plans_store=None) -> QuantityConfirmOutcome:
+                                   plans_store=None, recovery_only=False) -> QuantityConfirmOutcome:
     """数量级确认编排（J2/K0a/K0c-5，自 CLI manage_positions confirm 下沉，T04-A）。
 
     事件账本先入账（唯一事实源）→ 账户快照派生事实 → pm.apply_quantity_fill 把事实
@@ -610,13 +637,20 @@ def confirm_quantity_from_proposal(pm, target, stock_code, fill_action, qty, pri
                             note=(note or f"proposal={target.proposal_id}")
                                  + (f"；偏离：建议清仓，本笔卖出{int(qty)}/{held_before}股"
                                     if deviation else ""))
-        fill_id = pick_reusable_fill_id(svc.log.events(), prefix,
+        events = svc.log.events()
+        fill_id = pick_reusable_fill_id(events, prefix,
                                         payload.core_fingerprint(),
                                         has_fill_fn=lambda rid: pm._proposals.has_fill(rid)
                                         and pm.has_applied_fill(rid))
         st["fill_id"] = fill_id
-        prior_events = [e for e in svc.log.events()
+        prior_events = [e for e in events
                         if str(e.related_fill_id or "") == fill_id]
+        if recovery_only:
+            last = _unfinished_projected_sell(pm, events, prefix, stock_code, held_before)
+            if fill_action != "SELL" or last is None:
+                return QuantityConfirmOutcome(status="ORPHAN_PROPOSAL", **base, **st)
+            if fill_id != last.related_fill_id:
+                return QuantityConfirmOutcome(status="RECOVERY_MISMATCH", **base, **st)
         if fill_id in {str(e.related_fill_id) for e in prior_events}:
             # K0a 审查 P1-1：恢复态从已入账事件回读 payload（deviation 位以在账
             # 事件为准——崩溃后 held_before 变化会让重算翻转，回读保证完整指纹
@@ -628,6 +662,7 @@ def confirm_quantity_from_proposal(pm, target, stock_code, fill_action, qty, pri
                 "note": str(pdump.get("fill_note") or "") or payload.note,
                 "plan_ref": str(pdump.get("plan_ref") or "") or payload.plan_ref})
             st["recovered"] = True
+            st["bookkeeping_recovery"] = pm.has_applied_fill(fill_id)
         receipt = svc.confirm_fill(fill_id, svc.account_version(), payload)
         st["receipt"] = receipt
         if not receipt.ok:
@@ -642,11 +677,14 @@ def confirm_quantity_from_proposal(pm, target, stock_code, fill_action, qty, pri
         avg_cost_after = holding_after.avg_cost if holding_after else None
         st.update(held_after=held_after, avg_cost_after=avg_cost_after)
         # 投影同步（比例视图）——事实驱动：部分卖出保留记录、剩余 0 股才清仓
+        projection_note = note or ""
+        if recovery_only and st.get("recovered"):
+            projection_note = "" if payload.note == f"proposal={target.proposal_id}" else payload.note
         result = pm.apply_quantity_fill(
             stock_code, fill_action, quantity=int(qty),
             price=float(price) if price and price > 0 else None,
             trade_date=eff_date, fill_id=fill_id,
-            proposal_id=target.proposal_id, note=note or "",
+            proposal_id=target.proposal_id, note=projection_note,
             quantity_before=held_before, quantity_after=held_after,
             avg_cost=avg_cost_after)
         return QuantityConfirmOutcome(status="APPLIED", projection=result, **base, **st)

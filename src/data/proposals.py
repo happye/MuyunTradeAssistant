@@ -109,6 +109,7 @@ class FillResult(NamedTuple):
     ok: bool
     duplicate: bool = False
     message: str = ""
+    bookkeeping_pending: bool = False
 
     def __bool__(self) -> bool:  # 调用方 bool 判断保持"成功才 True"直觉
         return self.ok

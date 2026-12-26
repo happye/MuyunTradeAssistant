@@ -1662,7 +1662,7 @@ class PortfolioManager:
                     f"持仓未重复变动，重复提交同 fill_id 可再次补记，请检查 {self._proposals.path}")
                 return FillResult(True, True,
                                   f"fill_id {fill_id} 已入账过，幂等跳过（持仓未重复变动）；"
-                                  "账本补记写入失败，重跑可再补")
+                                  "账本补记写入失败，重跑可再补", bookkeeping_pending=True)
             return FillResult(True, True,
                               f"fill_id {fill_id} 已入账过，幂等跳过（持仓未重复变动）"
                               + ("；账本已补记" if repaired else ""))
@@ -1748,6 +1748,8 @@ class PortfolioManager:
                 f"建议/成交账本写入失败（{stock_code} {action} {quantity}股）——"
                 f"持仓与水位已落盘，重复提交同 fill_id 可幂等补记（不会重复变动持仓），"
                 f"请检查 {self._proposals.path}")
+            return FillResult(True, False, "数量事实与比例投影已落盘，建议/成交簿记未同步",
+                              bookkeeping_pending=True)
         msg = (f"已记录{('买入' if action == 'BUY' else '卖出')} {quantity} 股"
                f"（{stock_code}，{trade_date}，fill_id={fill_id[:8]}）")
         return FillResult(True, False, msg)

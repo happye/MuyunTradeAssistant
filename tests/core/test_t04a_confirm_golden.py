@@ -581,3 +581,87 @@ def test_golden_base_exception_in_projection_after_ledger_written(env, monkeypat
         last=_ev(event_id="fill_gp#1", type="SELL", quantity=300, price=12.0,
                  cash_delta=3600.0, related_fill_id="gp#1"),
         applied=[], status="PROPOSED", note="")
+
+
+@pytest.mark.parametrize('qty', [300, 1000])
+@pytest.mark.parametrize('fault', ['false', 'raise'])
+def test_g1_quantity_after_projection_before_book_recovery(env, monkeypatch, qty, fault):
+    import src.data.proposals as proposals_module
+    import start as start_module
+    env.seed(action='CLOSE_ALL', target_ratio=0.0, held=1000)
+    cmd = f'pos confirm {CODE} --qty {qty} --price 12 --fee 5 --date {TRADE_DATE}'
+    parsed = start_module.parse_input(cmd)
+    assert parsed and parsed[0] == 'pos_confirm'
+    def fail(path, data, *args, **kwargs):
+        assert path == env.proposals
+        if fault == 'raise':
+            raise OSError('proposal book atomic write failed')
+        return False
+    book_before = env.proposals.read_bytes()
+    with monkeypatch.context() as m:
+        m.setattr(proposals_module, '_atomic_write_json', fail)
+        if fault == 'raise':
+            with pytest.raises(OSError, match='proposal book atomic write failed'):
+                env.confirm(qty=qty, price=12., fee=5.)
+        else:
+            start_module.run_cli(*parsed)
+    first = env.mark()
+    interrupted = env.disk()
+    assert interrupted['event_count'] == 3
+    assert interrupted['held_qty'] == 1000 - qty
+    assert interrupted['applied_fills'] == ['gp#1']
+    assert interrupted['has_fill_book'] == []
+    assert interrupted['proposal_status'] == 'PROPOSED'
+    assert env.proposals.read_bytes() == book_before
+    if qty == 1000:
+        assert interrupted['projection'] is None
+    else:
+        assert interrupted['projection']['quantity_fact']['quantity'] == 700
+    assert env.svc().snapshot().cash_available == 100000 + qty * 12 - 5
+    ledger_bytes, projection_bytes = env.ledger.read_bytes(), env.portfolio.read_bytes()
+    version = env.svc().account_version()
+    start_module.run_cli(*parsed)
+    repaired = env.disk()
+    assert repaired['proposal_status'] == ('CONFIRMED' if qty == 1000 else 'PROPOSED')
+    assert repaired['applied_fills'] == repaired['has_fill_book'] == ['gp#1']
+    assert repaired['held_qty'] == 1000 - qty
+    assert env.ledger.read_bytes() == ledger_bytes
+    assert env.portfolio.read_bytes() == projection_bytes
+    assert env.svc().account_version() == version
+    assert any('不重复入账' in line for line in env.lines())
+    if fault == 'false':
+        assert any('簿记' in line and '未' in line for line in first)
+
+
+@pytest.mark.parametrize('changed', [dict(qty=999), dict(qty=None), dict(price=11.0), dict(fee=6.0), dict(trade_date='2026-09-22')])
+def test_g1_missing_projection_recovery_rejects_changed_economic_input(env, monkeypatch, changed):
+    import src.data.proposals as proposals_module
+    env.seed(action='CLOSE_ALL', target_ratio=0.0, held=1000)
+    original = dict(qty=1000, price=12.0, fee=5.0, trade_date=TRADE_DATE)
+    with monkeypatch.context() as m:
+        m.setattr(proposals_module, '_atomic_write_json', lambda *a, **k: False)
+        env.confirm(**original)
+    env.mark()
+    state = env.disk()
+    assert state['projection'] is None and state['proposal_status'] == 'PROPOSED'
+    assert state['applied_fills'] == ['gp#1'] and state['has_fill_book'] == []
+    before = (env.ledger.read_bytes(), env.portfolio.read_bytes(), env.proposals.read_bytes())
+    env.confirm(**{**original, **changed})
+    assert env.disk() == state
+    assert before == (env.ledger.read_bytes(), env.portfolio.read_bytes(), env.proposals.read_bytes())
+    assert any('不一致' in line for line in env.mark())
+    env.confirm(**original)
+    assert env.disk()['proposal_status'] == 'CONFIRMED'
+    assert env.disk()['has_fill_book'] == ['gp#1']
+    assert before[:2] == (env.ledger.read_bytes(), env.portfolio.read_bytes())
+
+
+def test_g1_genuine_removed_position_keeps_orphan_rejection(env):
+    env.seed(action='CLOSE_ALL', target_ratio=0.0, held=1000)
+    assert env.new_pm().remove_position(CODE)
+    before = env.ledger.read_bytes(), env.portfolio.read_bytes()
+    env.confirm(qty=300, price=12.)
+    assert env.disk()['proposal_status'] == 'REJECTED'
+    assert env.disk()['event_count'] == 2 and env.disk()['held_qty'] == 1000
+    assert before == (env.ledger.read_bytes(), env.portfolio.read_bytes())
+    assert any('建议已随之作废' in line for line in env.lines())

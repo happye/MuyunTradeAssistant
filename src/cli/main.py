@@ -2916,15 +2916,19 @@ def manage_positions(action: str, stock_code: str = "", name: str = "", price: f
                           f"手动建仓/删仓请用 pos add / pos rm[/yellow]")
             return
         pos_now = pm.get_position(stock_code)
-        if pos_now is None:
+        # 数量路径可能已经完成事实清仓，仅剩建议/成交簿记没写完。
+        fill_action = "SELL" if target.position_action in ("REDUCE", "CLOSE_ALL") else "BUY"
+        qty_mode = qty is not None and int(qty) > 0
+        if pos_now is None and not qty_mode:
+            from src.data.account_service import has_unfinished_projected_sell
+            if has_unfinished_projected_sell(pm, target, stock_code):
+                console.print("[yellow]⚠ 已入账成交的簿记未完成，本次输入与原数量命令不一致——请重跑原命令，不会新入账[/yellow]")
+                return
             # F1 审查 P1-5：建议账本独立于持仓文件，pos rm/外部删除后建议仍在
             console.print(f"[yellow]⚠ {stock_code} 持仓记录已删除（pos rm 或外部编辑），"
                           f"待确认建议已随之作废（REJECTED）——如重新建仓请重跑分析[/yellow]")
             pm.reject_pending_proposal(stock_code, note="持仓记录已删除，建议作废")
             return
-        # 方向：卖出类建议 → SELL；加仓建议 → BUY
-        fill_action = "SELL" if target.position_action in ("REDUCE", "CLOSE_ALL") else "BUY"
-        qty_mode = qty is not None and int(qty) > 0
         if qty_mode:
             # K0a/D4：数量路径不用建议目标反推仓位变化——实际股数事实来自账户事件账本
             change = None
@@ -2959,7 +2963,15 @@ def manage_positions(action: str, stock_code: str = "", name: str = "", price: f
             from src.data.account_service import confirm_quantity_from_proposal
             oc = confirm_quantity_from_proposal(
                 pm, target, stock_code, fill_action, qty, price,
-                fee=fee, trade_date=trade_date, note=note)
+                fee=fee, trade_date=trade_date, note=note, recovery_only=pos_now is None)
+            if oc.status == "ORPHAN_PROPOSAL":
+                console.print(f"[yellow]⚠ {stock_code} 持仓记录已删除（pos rm 或外部编辑），"
+                              f"待确认建议已随之作废（REJECTED）——如重新建仓请重跑分析[/yellow]")
+                pm.reject_pending_proposal(stock_code, note="持仓记录已删除，建议作废")
+                return
+            if oc.status == "RECOVERY_MISMATCH":
+                console.print("[yellow]⚠ 存在已入账但簿记未完成的成交，输入与原成交不一致——请重跑原命令，不会新入账[/yellow]")
+                return
             if oc.status == "MISSING_PRICE":
                 console.print("[red]✗ 数量级确认需成交价（--qty 与成交价成对给）——未入账[/red]")
                 return
@@ -2970,7 +2982,7 @@ def manage_positions(action: str, stock_code: str = "", name: str = "", price: f
             receipt = oc.receipt
             if oc.recovered:
                 console.print(f"[yellow]↩ 检测到未完成的确认（fill {fill_id} 已入账、"
-                              "投影未同步）——按崩溃恢复补做，不重复入账[/yellow]")
+                              f"{'簿记' if oc.bookkeeping_recovery else '投影'}未同步）——按崩溃恢复补做，不重复入账[/yellow]")
             if oc.status == "ERROR_BEFORE_LEDGER":
                 raise oc.error  # 账本入账前出错：已发生的行已渲染，异常原样上抛
             if oc.status == "LEDGER_FAILED":
@@ -3012,6 +3024,8 @@ def manage_positions(action: str, stock_code: str = "", name: str = "", price: f
                     console.print("[green]✓ 比例视图已同步[/green]"
                                   + (" ｜ 持仓现状: 记录已删除（清仓完成）" if after is None
                                      else f" ｜ 持仓现状 {after.current_ratio:.0%} ｜ 生命周期 {after.lifecycle}"))
+                if result.bookkeeping_pending:
+                    console.print("[yellow]⚠ 建议/成交簿记未同步——重跑同一命令可幂等补记（账本不会重复入账）[/yellow]")
             else:
                 console.print(f"[yellow]⚠ 数量级事实已入账（fill_id={fill_id}），"
                               f"但比例投影同步失败: {result.message}[/yellow]")
