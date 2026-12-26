@@ -1,0 +1,138 @@
+{
+  "issuer": "贵州茅台600519",
+  "periods": [
+    {
+      "file": "600519_2022Q1.pdf",
+      "report_period": "2022Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-04-27/1213142918.PDF",
+      "published_date": "2022-04-27",
+      "published_time": null,
+      "bytes": 361809,
+      "sha256": "0cbbf5cf40e9f1ded2e48563b3f21ca294b75b5a94a25e29e1b47b8cd3370f12",
+      "pages": 11,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2022H1.pdf",
+      "report_period": "2022H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-08-03/1214203817.PDF",
+      "published_date": "2022-08-03",
+      "published_time": null,
+      "bytes": 2518881,
+      "sha256": "e331829196d257817d204b534bcbb2ca4172ec67b6c908b994ab05feb848acfb",
+      "pages": 95,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2022Q3.pdf",
+      "report_period": "2022Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-10-17/1214804759.PDF",
+      "published_date": "2022-10-17",
+      "published_time": null,
+      "bytes": 417956,
+      "sha256": "9d0e46a4bf55bc300083eb63045dc846078a68a4a702ff28ffd91f211bfee03b",
+      "pages": 11,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2022FY.pdf",
+      "report_period": "2022FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+      "published_date": "2023-03-31",
+      "published_time": null,
+      "bytes": 3320339,
+      "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+      "pages": 127,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2023Q1.pdf",
+      "report_period": "2023Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595064.PDF",
+      "published_date": "2023-04-26",
+      "published_time": null,
+      "bytes": 426232,
+      "sha256": "70cc980307009fad33d485d6bd570dc1e7f03507b5e13dc56d7fad652d8d7f73",
+      "pages": 14,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2023H1.pdf",
+      "report_period": "2023H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-03/1217453695.PDF",
+      "published_date": "2023-08-03",
+      "published_time": null,
+      "bytes": 2762665,
+      "sha256": "68e0f9f282227e9502ae201320c8358d98dfce25643f7d595a1a869eeea5c222",
+      "pages": 102,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2023Q3.pdf",
+      "report_period": "2023Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-10-21/1218110141.PDF",
+      "published_date": "2023-10-21",
+      "published_time": null,
+      "bytes": 649832,
+      "sha256": "cd3dfa7c07f692a2173639acd08e2153ba80a4e9070a5e189fcf16831050a7d3",
+      "pages": 15,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2023FY.pdf",
+      "report_period": "2023FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-03/1219506510.PDF",
+      "published_date": "2024-04-03",
+      "published_time": null,
+      "bytes": 3563819,
+      "sha256": "2125ff97a452ea79b0d784e2432f7d224b6aecc330b644b593477d69e22f4ed1",
+      "pages": 143,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2024Q1.pdf",
+      "report_period": "2024Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219875828.PDF",
+      "published_date": "2024-04-27",
+      "published_time": null,
+      "bytes": 380443,
+      "sha256": "b706e237e25ff54a0bde7070a13b019a5e1eec7f412eb9d0baf33e750a7c32e2",
+      "pages": 12,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2024H1.pdf",
+      "report_period": "2024H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-09/1220825189.PDF",
+      "published_date": "2024-08-09",
+      "published_time": null,
+      "bytes": 3058620,
+      "sha256": "898b37d6529d0042aa66461bae11b84a47f9337c2ff1d572155bfa71fca77c58",
+      "pages": 105,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2024Q3.pdf",
+      "report_period": "2024Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-10-26/1221523519.PDF",
+      "published_date": "2024-10-26",
+      "published_time": null,
+      "bytes": 511257,
+      "sha256": "ebeccbbe12b5b1a9dfa5ada16c956cba6fa30a6fb917f95856da16c1a719ce98",
+      "pages": 11,
+      "issuer_identity": "MATCHED_COVER"
+    },
+    {
+      "file": "600519_2024FY.pdf",
+      "report_period": "2024FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "published_date": "2025-04-03",
+      "published_time": null,
+      "bytes": 3626217,
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+      "pages": 143,
+      "issuer_identity": "MATCHED_COVER"
+    }
+  ],
+  "qualifier": "连续12报告期原始资料完整，年报兼Q4；不是12个独立季度或TTM字段已完整核定；未核逐期历史行业与更正链、精确时点。"
+}
