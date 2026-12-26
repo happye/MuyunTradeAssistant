@@ -1,0 +1,44 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_RAG_V2_ENGINEERING_SCOPE_ONLY",
+  "task_ids": [
+    "V1-G7-RAG-QUALITY"
+  ],
+  "base_commit": "9fc66375ddb9628418bf865032bed0e48272f8db",
+  "contract_commit": null,
+  "contract_reference": "2026-12-26 20:08用户批准财经 RAG V2",
+  "delivery_commit": "8bfcc4ee607c73a6b0fd58b628714ab93e3c9ee5",
+  "roles": {
+    "implementation": "Dot GPT-6.2 Sol Ultra",
+    "independent_review": "另一原生子智能体及主控",
+    "model_metadata_verified": false
+  },
+  "accepted_scope": [
+    "严格适用层：36次真实调用9次45片越界→0，正向内容保持",
+    "Chat完整块带来源/块ID与小说标签，27题排名不变，完整片段9/135→135/135",
+    "14策略完整8→10，4多证据1→2；属于本轮诊断非独立质量验收",
+    "BM25三个实际代码零分候选15→0，止损正向排序保持",
+    "工具说明与原生板块汇总/策略资料保持一致，不假称当前事实查询"
+  ],
+  "validation": {
+    "runner": "原生BGE+FAISS 837块/项目守卫runner",
+    "red_on_base": "严格14失败，完整证据3失败、BM25 3失败、工具合同3失败",
+    "green_related": "196 passed; 233 network attempts guarded; protected hashes unchanged",
+    "full_final_tree": "5288 passed、14 skipped、0失败，exit0；705 network、12 subprocess attempted guarded，real_state 0; protected hashes unchanged",
+    "repl_smoke": "27财经题和36非Chat层原生实测，无真实DeepSeek调用；诊断上下文平均字数1612→2596，实际费用延迟未测",
+    "independent_review": "独立复核两份核心diff与真实入口边界，无P0/P1",
+    "not_verified": "付费模型真实工具选择、实时事实获取、独立标注及D4正式验收"
+  },
+  "known_followups": [
+    "D4 独立标签/盲验",
+    "DeepSeek密钥恢复后端到端选路；仅存在工具能力不等于可答8道实时事实"
+  ],
+  "progress": {
+    "engineering": "47/98 unchanged",
+    "acceptance": "40/111 unchanged",
+    "contract_index": "42.0%–68.6% unchanged",
+    "closed": "18/47"
+  },
+  "remaining": "V1-G7-RAG-QUALITY 正式独立检索及引用质量门未满足; no false closure."
+}
