@@ -1703,6 +1703,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T04剩余候选需产品判断，机械拆分暂缓"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_D2_LIMITED_RULING.md",
+            "anchor": "scan/chat/noai-debug等83既有测试及LEG081真实TRIM反例；不机械拆分"
           }
         ],
         "basis": "current_plan_record"
@@ -1717,7 +1721,7 @@
       "depends_on": [
         "V1-G7-DISPATCH"
       ],
-      "next_action": "提交有限必要性裁决；若细分工单，子权重合计必须仍为2。"
+      "next_action": "已独立核机械拆分无用户收益；真实LEG081短期TRIM被单日确认降为HOLD，须按既有ISS081原策略A/B/授权，再确认为何保留或调整。"
     },
     {
       "id": "V1-G7-WAIT-EXIT",
@@ -1838,27 +1842,25 @@
         "reason": "本条为数据、观察或裁决交付，不另计工程实现；其验收点仍计入V1。"
       },
       "acceptance": {
-        "status": "unknown",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "E3保留guard-check-to-write race限制"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_WRITE_RACE_ACCEPTANCE.json",
+            "anchor": "真实旧市场缓存覆盖新、快照内存磁盘不一致、K线共享tmp、发布中超时/旧清理删除新窗口"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 原D2有限风险独立裁决；5真实超时竞态反例修复、原超时机制与短锁保持、全量验收"
       },
-      "blockers": [
-        {
-          "type": "decision",
-          "reason": "先给一个有限反例或有依据的边界裁决，再决定是否需工程变更。",
-          "release_condition": "对已保留检查后竞态给出可验证的风险判断；有真实用户风险则限定修复，无实证不无限追加探针。"
-        }
-      ],
+      "blockers": [],
       "depends_on": [
         "V1-G7-LATE-CACHE"
       ],
-      "next_action": "先给一个有限反例或有依据的边界裁决，再决定是否需工程变更。"
+      "next_action": "有限真实风险裁决闭合；OS已开始替换无法物理撤销、跨进程及无后续写微窗不在本次承诺，不追加无穷探针。"
     },
     {
       "id": "V1-G7-SESSION",
@@ -3515,6 +3517,58 @@
       "evidence": [
         "plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json",
         "plan/fusion/iteration11/G7_SCAN_PERF_RECEIPT.md"
+      ]
+    },
+    {
+      "id": "G7-WRITE-RACE-D2-20261226",
+      "date": "2026-12-26",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G7-WRITE-RACE"
+      ],
+      "reason": "五个独立实际迟到写入/清理竞态反例转绿，361相关、5424全量；原D2有限风险接受，验收+1，24/47。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 53,
+          "unknown": 3,
+          "lower": 47.747747747747745,
+          "upper": 50.450450450450454
+        },
+        "lower": 54.99632285346571,
+        "upper": 72.67420481706196,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 54,
+          "unknown": 2,
+          "lower": 48.648648648648646,
+          "upper": 50.450450450450454
+        },
+        "lower": 55.44677330391616,
+        "upper": 72.67420481706196,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G7_WRITE_RACE_ACCEPTANCE.json",
+        "plan/fusion/iteration11/G7_D2_LIMITED_RULING.md"
       ]
     }
   ],

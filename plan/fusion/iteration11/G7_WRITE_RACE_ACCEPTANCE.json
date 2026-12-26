@@ -1,0 +1,30 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_D2_LIMITED_WRITE_RISK",
+  "task_ids": [
+    "V1-G7-WRITE-RACE"
+  ],
+  "base_commit": "ada87f0ca078982b25dbd9dfb9e56adc5a773c99",
+  "delivery_commit": "cae0bd051c00c3cbb95bcde2e0bda7d381b312bb",
+  "contract_reference": "V1-G7-WRITE-RACE；原D2允许独立裁决真实风险与有限修复",
+  "accepted_scope": [
+    "真实被取消的旧worker序列化后覆盖新缓存old/new、质检后内存旧价10而盘新12，修后保留new/12",
+    "K线同名tmp可能污染后续已发布文件，改每次唯一临时文件，清理只删除自己的临时",
+    "旧原子替换已开始时超时，后续有效新发布受窄最终发布锁保证胜出；调用方超时不等待锁/worker",
+    "旧放弃worker后续清理曾删新日期窗口，修复短锁检查弃用再unlink；正常原清理仍工作",
+    "不改行情源、请求频率、策略、TTL、正常缓存资格；不声称物理撤销已开始系统调用或跨进程全面同步"
+  ],
+  "validation": {
+    "red_green": "原4红+独立旧清理1红→5绿；28紧邻、361相关通过（2既有网络尝试守卫阻断）；根定向通过、真实IO0",
+    "full_final_tree": "5424 passed、14 skipped、0失败、exit0；{'network': 705, 'subprocess': 12, 'real_state': 0}；保护哈希和集合不变",
+    "independent": "两名原生助手独立核短锁仅最终发布、序列化和质检均在锁外、timeout_call未改；实际旧删除反例补测。",
+    "not_covered": "跨进程、最后一次OS调用已启动而无更新写的微窗；不宣称全局取消。LEG081 真实TRIM风险另归原策略验证。"
+  },
+  "progress": {
+    "engineering": "61/98→61/98（本条N/A）",
+    "acceptance": "53/111→54/111",
+    "contract_index": "55.0%→55.4% lower",
+    "closed": "23/47→24/47"
+  }
+}
