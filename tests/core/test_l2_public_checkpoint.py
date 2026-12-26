@@ -19,7 +19,7 @@ import json
 import os
 import sys
 from contextlib import redirect_stdout
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 import pytest
@@ -103,9 +103,16 @@ def _window_value(assessment_id: str) -> str:
     return w.evaluation.value
 
 
+@pytest.fixture
+def future_review_at():
+    """The positive REPL scenarios must not become expired with the wall clock."""
+    replay_at = datetime(2026, 10, 14, 8, tzinfo=timezone.utc)
+    return (max(datetime.now(timezone.utc), replay_at) + timedelta(days=16)).isoformat()
+
+
 # ── V4 正例：全链 research --ref → accept --primary → l → 影子/报告 ──
 
-def test_v4_full_chain_research_accept_shadow(tmp_path, monkeypatch):
+def test_v4_full_chain_research_accept_shadow(tmp_path, monkeypatch, future_review_at):
     _isolate(tmp_path, monkeypatch)
     claims = _claims_file(tmp_path)
     # 第 1 跑：未给引用 → 列可选证据（JSON 暴露稳定 ID），命题 UNKNOWN（不自动绑定）
@@ -119,7 +126,7 @@ def test_v4_full_chain_research_accept_shadow(tmp_path, monkeypatch):
     # 第 2 跑：命令本身带齐引用、风险确认和三个复核参数。helper 不补旗标。
     out2 = _repl(f"research {CODE} --claims {claims} --checkpoint 到期复核 "
                  f"--confirm-risk --ref {cid} "
-                 f"--review-at 2026-10-30T16:00:00+08:00 "
+                 f"--review-at {future_review_at} "
                  f"--refute-if 合同取消 --on-expiry REVIEW_REQUIRED --json")
     r2 = json.loads(out2[out2.index("{"):])
     assert r2["verified_claim_ids"] == r1["verified_claim_ids"], \
@@ -251,7 +258,7 @@ def test_v4_unconfirmed_risk_stays_unknown(tmp_path, monkeypatch):
 
 # ── 重启恢复与双槽（变更新候选未接受）────────────────────────────
 
-def test_v4_restart_persists_accepted_state(tmp_path, monkeypatch):
+def test_v4_restart_persists_accepted_state(tmp_path, monkeypatch, future_review_at):
     """重启（全新存储实例读盘）：已激活计划、评估引用、命题真值全部恢复。"""
     _isolate(tmp_path, monkeypatch)
     claims = _claims_file(tmp_path)
@@ -260,7 +267,7 @@ def test_v4_restart_persists_accepted_state(tmp_path, monkeypatch):
     cid = json.loads(out1[out1.index("{"):])["verified_claim_ids"][0]
     out2 = _repl(f"research {CODE} --claims {claims} --checkpoint 到期复核 "
                  f"--confirm-risk --ref {cid} "
-                 f"--review-at 2026-10-30T16:00:00+08:00 "
+                 f"--review-at {future_review_at} "
                  f"--refute-if 合同取消 --on-expiry REVIEW_REQUIRED --json")
     aid = json.loads(out2[out2.index("{"):])["assessment_ids"]["MID"]
     _repl(f"plan2 accept {CODE} mid --primary")

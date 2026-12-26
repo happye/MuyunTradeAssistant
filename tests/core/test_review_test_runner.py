@@ -1,5 +1,6 @@
 """Review IO guard boundaries, including Windows realpath prefix races."""
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -74,6 +75,34 @@ def test_resolved_unc_prefix_is_an_alias(tmp_path, monkeypatch):
         return original(path, *args, **kwargs)
     monkeypatch.setattr(Path, "resolve", resolved)
     assert runner._resolved_path(target) == Path(r"\\server\share\root\child")
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux /proc dir_fd resolution")
+def test_guard_checks_actual_dir_fd_target(tmp_path):
+    root = tmp_path / "allowed"
+    child = root / "child"
+    outside = tmp_path / "outside"
+    child.mkdir(parents=True)
+    outside.mkdir()
+    (child / "linked").symlink_to(outside, target_is_directory=True)
+    inside_fd = os.open(child, os.O_RDONLY | os.O_DIRECTORY)
+    outside_fd = os.open(outside, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        runner._require_writable("new.txt", root, inside_fd)
+        runner._require_writable(root / "absolute.txt", root, outside_fd)
+        (child / "new.txt").write_text("test", encoding="utf-8")
+        (child / "empty").mkdir()
+        # These actual dir_fd operations must also pass under the runner's audit hook.
+        os.unlink("new.txt", dir_fd=inside_fd)
+        os.rmdir("empty", dir_fd=inside_fd)
+        assert not (child / "new.txt").exists() and not (child / "empty").exists()
+        for path, fd in (("new.txt", outside_fd), ("../../outside/new.txt", inside_fd),
+                         ("linked/new.txt", inside_fd)):
+            with pytest.raises(RuntimeError, match="outside temporary root"):
+                runner._require_writable(path, root, fd)
+    finally:
+        os.close(inside_fd)
+        os.close(outside_fd)
 
 
 def test_guard_allows_parallel_directory_creation(tmp_path):

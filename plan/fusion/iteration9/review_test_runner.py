@@ -15,8 +15,16 @@ NAMES = ["j0_facts_assessment", "j1_mapping_boundary", "j2_account_service",
 NAMES += ["l0_shadow_contract", "l1_account_reading", "l2_public_checkpoint", "l3_evidence_pack", "m0_account_terminal", "analysis_service", "horizon_policy", "batch_quotes", "iss089_realtime_quote", "n0_ctx_source_of_truth", "n1_canonical_arms", "o0_exceptional_account", "o2_long_unknown_weight"]
 
 
-def _resolved_path(path):
-    resolved = Path(os.fsdecode(path)).resolve()
+def _resolved_path(path, dir_fd=-1):
+    path = Path(os.fsdecode(path))
+    if dir_fd != -1 and not path.is_absolute():
+        # Linux shutil.rmtree uses unlink(name, dir_fd=fd), relative to the
+        # open directory rather than cwd. Resolve the same target as the OS.
+        if not sys.platform.startswith("linux"):
+            raise RuntimeError("Review test cannot qualify a relative dir_fd path")
+        base = Path(f"/proc/self/fd/{dir_fd}").resolve(strict=True)
+        path = base / path
+    resolved = path.resolve()
     # Windows realpath may retain its extended prefix if a missing directory is
     # created between GetFinalPathName calls. Normalize only resolved drive/UNC
     # aliases; following symlinks/junctions must happen before this comparison.
@@ -30,8 +38,8 @@ def _resolved_path(path):
     return resolved
 
 
-def _require_writable(path, root):
-    if not _resolved_path(path).is_relative_to(root):
+def _require_writable(path, root, dir_fd=-1):
+    if not _resolved_path(path, dir_fd).is_relative_to(root):
         raise RuntimeError("Review test write outside temporary root blocked")
 
 
@@ -82,12 +90,20 @@ def main():
     blocked_io = {"network": 0, "subprocess": 0, "real_state": 0}
     with tempfile.TemporaryDirectory(prefix="muyun_review_tests_") as temp:
         root = _resolved_path(temp)
-        os.environ.update(HOME=str(root), USERPROFILE=str(root))
+        os.environ.update(HOME=str(root), USERPROFILE=str(root),
+                          MPLCONFIGDIR=str(root / "matplotlib"))
         os.environ.pop("MUYUN_TESTS_REAL_HOME", None)
         tempfile.tempdir = str(root)
+        # Warm the local font cache before blocking subprocesses. On Linux
+        # Matplotlib may invoke fc-list; its cache stays in the temporary root.
+        if sys.platform.startswith("linux"):
+            try:
+                from matplotlib import font_manager as _font_manager
+            except ImportError:
+                pass
 
-        def writable(path):
-            _require_writable(path, root)
+        def writable(path, dir_fd=-1):
+            _require_writable(path, root, dir_fd)
 
         def audit(event, args):
             if event == "socket.connect":
@@ -118,14 +134,15 @@ def main():
                 ):
                     writable(path)
             elif event in ("os.mkdir", "os.remove", "os.rmdir"):
+                path, dir_fd = args[0], args[-1]
                 # mkdir(exist_ok=True) is audited even for existing directories.
-                if event != "os.mkdir" or not Path(args[0]).is_dir():
-                    writable(args[0])
+                if event != "os.mkdir" or not _resolved_path(path, dir_fd).is_dir():
+                    writable(path, dir_fd)
             elif event in ("os.rename", "os.replace"):
-                for path in args[:2]:
-                    writable(path)
+                writable(args[0], args[2])
+                writable(args[1], args[3])
             elif event == "os.link":
-                writable(args[1])
+                writable(args[1], args[3])
 
         sys.addaudithook(audit)
         import pytest

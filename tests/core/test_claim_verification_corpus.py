@@ -42,7 +42,9 @@ def _load_corpus() -> dict:
 
 def test_cv3_frozen_original_is_preserved():
     original = CORPUS_PATH.with_name("claim_verification_corpus.json")
-    assert hashlib.sha256(original.read_bytes()).hexdigest() == "ba76fa52ac5fa7440abc1bb8378607ca04a9d76d6af43af2a4d74d6341a09847"
+    # Pin the Git blob bytes; checkout line endings differ on Windows.
+    canonical = original.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(canonical).hexdigest() == "07d416b6ef28e35521ba96fcf22a66499b3c99a85471e81a0d49ede3dd234647"
 
 
 def _build_claim(c: dict) -> ClaimRecord:
