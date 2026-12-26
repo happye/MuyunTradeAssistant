@@ -319,8 +319,8 @@ def events():
         return '<div class="text-red-600 p-2">引擎未初始化</div>'
     try:
         from src.data.news_client import NewsClient
-        news = NewsClient.get_macro_news(max_count=15)
-        return render_template("fragments/events.html", events=news)
+        news, data_status = NewsClient.get_macro_news_with_status(max_count=15)
+        return render_template("fragments/events.html", events=news, data_status=data_status)
     except Exception as e:
         return f'<div class="text-red-600 p-2">事件获取失败: {e}</div>'
 

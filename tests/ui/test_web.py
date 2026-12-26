@@ -182,10 +182,10 @@ def test_events(client, monkeypatch):
     from src.data import news_client
 
     monkeypatch.setattr(
-        news_client.NewsClient, "get_macro_news",
-        classmethod(lambda cls, max_count=10: [
+        news_client.NewsClient, "get_macro_news_with_status",
+        classmethod(lambda cls, max_count=10: ([
             {"title": "测试事件", "time": "2026-07-18", "summary": "测试摘要"}
-        ])
+        ], "ok"))
     )
     r = client.get("/events")
     assert r.status_code == 200

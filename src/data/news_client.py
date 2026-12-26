@@ -150,7 +150,13 @@ class NewsClient:
 
     @classmethod
     def get_macro_news(cls, max_count: int = 10) -> list[dict]:
-        """获取全球宏观财经快讯
+        """获取全球宏观财经快讯；保留策略层既有 list 接口与缓存降级。"""
+        news, _ = cls.get_macro_news_with_status(max_count)
+        return news
+
+    @classmethod
+    def get_macro_news_with_status(cls, max_count: int = 10) -> tuple[list[dict], str]:
+        """获取全球宏观财经快讯及本次数据状态（供展示端判断可用性）。
 
         使用 AKShare stock_info_global_em() 获取东方财富全球财经快讯。
         缓存策略：缓存1小时（可配置）。
@@ -159,13 +165,15 @@ class NewsClient:
             max_count: 最多返回条数
 
         Returns:
-            list[dict]: 新闻列表，每条包含 title/summary/time
+            (news, status)：ok=获取或命中有效缓存；
+            empty=源未提供可用消息；failed=获取异常；stale=刷新失败或源空，使用过期缓存。
+            empty/failed 都不是市场确无事件的证据。
         """
         # 检查缓存
         cached_time, cached_news = cls._macro_news_cache
         if cached_news and (time.time() - cached_time) < cls._cache_ttl:
             logger.info(f"宏观快讯命中缓存 ({len(cached_news)}条)")
-            return cached_news[:max_count]
+            return cached_news[:max_count], "ok"
 
         try:
             # v0.8.6.3: 修复 curl_cffi SSL（中文路径致 curl 77），复用公共修复
@@ -175,7 +183,7 @@ class NewsClient:
 
             if df is None or df.empty:
                 logger.warning("宏观快讯返回空")
-                return cached_news[:max_count] if cached_news else []
+                return cached_news[:max_count], "stale" if cached_news else "empty"
 
             news_list = []
             for _, row in df.head(max_count).iterrows():
@@ -196,11 +204,11 @@ class NewsClient:
                 for i, n in enumerate(news_list[:3], 1):
                     print(f"  {i}. {n.get('title', '?')[:60]}")
 
-            return news_list[:max_count]
+            return news_list[:max_count], "ok" if news_list else "empty"
 
         except Exception as e:
             logger.warning(f"获取宏观快讯失败: {e}")
-            return cached_news[:max_count] if cached_news else []
+            return cached_news[:max_count], "stale" if cached_news else "failed"
 
     @classmethod
     def gather_news_for_analysis(cls, stock_code: str, max_per_source: int = 10) -> dict:

@@ -1,3 +1,10 @@
+{% if data_status == "failed" %}
+<p class="text-red-600 text-sm p-2">宏观快讯获取失败，当前事件情况未知。</p>
+{% elif data_status == "empty" %}
+<p class="text-amber-600 text-sm p-2">宏观快讯源本次返回空数据，当前事件情况未知。</p>
+{% elif data_status == "stale" %}
+<p class="text-amber-600 text-sm p-2">宏观快讯刷新失败或返回空，当前事件情况未知；以下为过期缓存。</p>
+{% endif %}
 {% if events %}
 <div class="space-y-1">
     {% for e in events %}
@@ -10,6 +17,4 @@
     </div>
     {% endfor %}
 </div>
-{% else %}
-<p class="text-gray-400 text-sm p-2">无事件</p>
 {% endif %}
