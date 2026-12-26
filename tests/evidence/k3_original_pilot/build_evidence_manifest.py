@@ -40,10 +40,11 @@ def prior_points():
 
 
 def source_url_fields(dl, prior, file_hash):
-    """下载日志里的 URL 优先。日志没有时，仅保留 file_hash 一致且已记录的 URL。"""
+    """日志/既有清单仅保留与本次原件 file_hash 一致且已记录的 URL。"""
     logged = dl.get("pdf_url") if isinstance(dl, dict) else None
-    if isinstance(logged, str) and logged.strip():
-        return logged, "recorded", None
+    if (isinstance(logged, str) and logged.strip() and isinstance(file_hash, str)
+            and file_hash and dl.get("file_hash") == file_hash):
+        return logged.strip(), "recorded", None
     kept = prior.get("source_url") if isinstance(prior, dict) else None
     status = prior.get("source_url_status") if isinstance(prior, dict) else None
     same_hash = (isinstance(prior, dict) and isinstance(file_hash, str)
@@ -54,7 +55,7 @@ def source_url_fields(dl, prior, file_hash):
             proof = ("download_log 无该行；保留与本次 file_hash 一致的既有 source_url，"
                      "不新编 URL，不补 supplier.raw、更正检索或 PIT")
         return kept.strip(), "recorded", proof
-    return None, "not_recorded（该批次下载未记录 URL——缺项明示，不编造）", None
+    return None, "not_recorded（无与本次 file_hash 相符的已记录来源 URL——缺项明示，不编造）", None
 
 # 六点位（000002 2024H1 = J1 批次下载，PDF 在 j1_original_pilot——相对路径随清单携带）
 POINTS = [
@@ -80,6 +81,8 @@ PRIOR_RESULTS = {r["key"]: r for r in json.loads(
 
 
 def main(results_path=None):
+    if results_path is None:
+        raise ValueError("必须显式指定 results_path；不默认覆盖交付清单")
     points = []
     previous = prior_points()
     for key, sec, name, period_end, file_key, pdf_path, label in POINTS:
@@ -100,11 +103,11 @@ def main(results_path=None):
             dl, previous.get(key) or {}, ex.get("file_hash"))
         if retained_proof is not None:
             disclosure_proof = retained_proof
-        elif dl:
+        elif source_url is not None and dl.get("file_hash") == ex.get("file_hash"):
             disclosure_proof = (f"巨潮资讯网 finalpage（{name}定期报告："
                                 f"{dl.get('title', '')}）")
         else:
-            disclosure_proof = "J1 批次下载（万科创世纪 2024 半年度报告）——URL 未随批次记录"
+            disclosure_proof = "无与本次 file_hash 相符的已记录来源URL，身份待核"
         points.append({
             "key": key, "security_id": sec, "security_name": name,
             "period_end": period_end, "field": "liabilityToAsset",
@@ -148,11 +151,14 @@ def main(results_path=None):
                   "verify_manifest_offline.py", "build_evidence_manifest.py"],
         "points": points,
     }
-    out = Path(results_path) if results_path else DIR / "evidence_manifest.json"
+    out = Path(results_path)
     out.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"清单已写 {out}（{len(points)} 点）", flush=True)
     return manifest
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description="重建证据清单到指定输出，不默认覆盖交付清单")
+    parser.add_argument("--results", required=True, help="显式输出路径")
+    main(results_path=parser.parse_args().results)

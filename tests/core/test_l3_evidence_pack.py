@@ -252,3 +252,52 @@ def test_offline_verifier_missing_pdf_fails_not_faked(tmp_path, manifest_path, o
     bad = summary["points"][0]
     assert bad["status"] in ("MISSING", "HASH_MISMATCH", "EXTRACT_FAILED", "VALUE_MISMATCH")
     assert not bad.get("recomputed_value_fabricated", False)
+
+
+def test_rebuild_rejects_hash_mismatched_download_log(tmp_path,monkeypatch):
+    bm=_load('build_evidence_manifest'); key='000002_2024Q1'
+    before=(K3/'evidence_manifest.json').read_bytes()
+    old=bm.prior_points(); logged=bm.DOWNLOAD[key]; assert logged['file_hash']==bm.EXTRACT[key]['file_hash']
+    wrong={**logged,'pdf_url':'https://static.cninfo.com.cn/old.PDF','file_hash':'0'*64}
+    assert bm.source_url_fields(wrong,old[key],bm.EXTRACT[key]['file_hash'])[0]==old[key]['source_url']
+    monkeypatch.setattr(bm,'DOWNLOAD',{**bm.DOWNLOAD,key:wrong})
+    monkeypatch.setattr(bm,'prior_points',lambda:{**old,key:{**old[key],'file_hash':'0'*64}})
+    result=bm.main(results_path=tmp_path/'rebuilt.json')
+    point=next(p for p in result['points'] if p['key']==key)
+    assert point['source_url'] is None and point['source_url_status'].startswith('not_recorded')
+    assert '巨潮资讯网 finalpage' not in point['disclosure_proof']
+    assert (K3/'evidence_manifest.json').read_bytes()==before
+
+
+def test_manifest_cli_requires_explicit_output(tmp_path,monkeypatch):
+    import shutil,runpy
+    copy_dir=tmp_path/'portable'/'tests'/'evidence'/'k3_original_pilot'; copy_dir.mkdir(parents=True)
+    for name in ('build_evidence_manifest.py','download_log.json','extract_results.json','verification_results.json','evidence_manifest.json'):
+        shutil.copy2(K3/name,copy_dir/name)
+    before=(copy_dir/'evidence_manifest.json').read_bytes()
+    script=copy_dir/'build_evidence_manifest.py'
+    monkeypatch.setattr(sys,'argv',[str(script)])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script),run_name='__main__')
+    assert exc.value.code==2 and (copy_dir/'evidence_manifest.json').read_bytes()==before
+
+
+def test_isolated_portable_manifest_cli_rebuild_six_real_pdfs(tmp_path,monkeypatch,ov):
+    import shutil,runpy
+    portable=tmp_path/'portable'; copy_dir=portable/'tests'/'evidence'/'k3_original_pilot'; copy_dir.mkdir(parents=True)
+    for name in ('build_evidence_manifest.py','download_log.json','extract_results.json','verification_results.json','evidence_manifest.json'):
+        shutil.copy2(K3/name,copy_dir/name)
+    original=copy_dir/'evidence_manifest.json'; frozen=original.read_bytes(); source=json.loads(frozen)
+    for point in source['points']:
+        dst=portable/point['pdf_path']; dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(REPO/point['pdf_path'],dst)
+    out=tmp_path/'rebuilt.json'; script=copy_dir/'build_evidence_manifest.py'
+    monkeypatch.setattr(sys,'argv',[str(script),'--results',str(out)])
+    runpy.run_path(str(script),run_name='__main__')
+    assert original.read_bytes()==frozen
+    rebuilt=json.loads(out.read_text(encoding='utf-8'))
+    assert [(x['key'],x['file_hash'],x['source_url']) for x in rebuilt['points']]==[(x['key'],x['file_hash'],x['source_url']) for x in source['points']]
+    assert all(x['supplier']['raw_recorded'] is None and x['correction_search_status']=='not_performed' for x in rebuilt['points'])
+    assert rebuilt['pit_availability'].startswith('not_assessed')
+    summary=ov.main(manifest=out,pdf_root=portable,results_path=tmp_path/'offline-result.json')
+    assert summary['passed']==6 and summary['failed']==0
+    out.unlink(); assert original.read_bytes()==frozen
