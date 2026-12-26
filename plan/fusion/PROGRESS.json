@@ -541,6 +541,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G3真实MID NO_VALID"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md",
+            "anchor": "固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。"
           }
         ],
         "basis": "current_plan_record"
@@ -548,7 +552,7 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "选一个既有候选，列三命题缺证清单并取得合格公开材料，不重复计证。",
+          "reason": "固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。",
           "release_condition": "按既有合同取得真实、合法、可解析且时点合格的三命题支撑，独立核验成立；当前002957仍EXCERPT/UNESTABLISHED。"
         }
       ],
@@ -556,7 +560,7 @@
         "V1-G3-EVIDENCE",
         "V1-G3-LOOP"
       ],
-      "next_action": "选一个既有候选，列三命题缺证清单并取得合格公开材料，不重复计证。"
+      "next_action": "固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。"
     },
     {
       "id": "V1-G4-TEMPLATE",
@@ -730,6 +734,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G4历史行业/PIT UNKNOWN"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md",
+            "anchor": "600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。"
           }
         ],
         "basis": "current_plan_record"
@@ -737,14 +745,14 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "按既定首类非金融企业核字段、期间、来源与公开时间，逐期留原件。",
+          "reason": "600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。",
           "release_condition": "既定证券×已观测期间的行业适用与公开时点可核验，latest-only不进入历史严格PIT；不借当次C15追认历史。"
         }
       ],
       "depends_on": [
         "V1-G4-RAW-MAPPED"
       ],
-      "next_action": "按既定首类非金融企业核字段、期间、来源与公开时间，逐期留原件。"
+      "next_action": "600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。"
     },
     {
       "id": "V1-G4-ROE",
@@ -772,6 +780,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G4 ROE UNKNOWN"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md",
+            "anchor": "三年度及两Q1原报告ROE原文已核；供应商roeAvg与发行人加权ROE口径、历史资格与资本回报判据待核。"
           }
         ],
         "basis": "current_plan_record"
@@ -783,6 +795,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G4 ROE UNKNOWN"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md",
+            "anchor": "三年度及两Q1原报告ROE原文已核；供应商roeAvg与发行人加权ROE口径、历史资格与资本回报判据待核。"
           }
         ],
         "basis": "current_plan_record"
@@ -790,14 +806,14 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "核对现有ROE实现与缺口，再冻结当前消费者所需数据和判据。",
+          "reason": "三年度及两Q1原报告ROE原文已核；供应商roeAvg与发行人加权ROE口径、历史资格与资本回报判据待核。",
           "release_condition": "核定ROE输入单位、期间、行业适用及长期判据，有正反例和合法数据；不以旧字段直接判TRUE。"
         }
       ],
       "depends_on": [
         "V1-G4-INDUSTRY-PIT"
       ],
-      "next_action": "核对现有ROE实现与缺口，再冻结当前消费者所需数据和判据。"
+      "next_action": "三年度及两Q1原报告ROE原文已核；供应商roeAvg与发行人加权ROE口径、历史资格与资本回报判据待核。"
     },
     {
       "id": "V1-G4-CASH-PERSISTENCE",
@@ -825,6 +841,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G4现金持续性UNKNOWN"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md",
+            "anchor": "三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。"
           }
         ],
         "basis": "current_plan_record"
@@ -836,6 +856,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G4现金持续性UNKNOWN"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md",
+            "anchor": "三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。"
           }
         ],
         "basis": "current_plan_record"
@@ -843,7 +867,7 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "在已验当次现金观察之外列多期证据缺口，先取数核义再实现必要条款。",
+          "reason": "三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。",
           "release_condition": "合格多期材料与期间资格支持现金持续性结论，证据不足维持UNKNOWN，不填values_by_period激活旧TRUE。"
         }
       ],
@@ -851,7 +875,7 @@
         "V1-G4-CURRENT-CASH",
         "V1-G4-INDUSTRY-PIT"
       ],
-      "next_action": "在已验当次现金观察之外列多期证据缺口，先取数核义再实现必要条款。"
+      "next_action": "三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。"
     },
     {
       "id": "V1-G4-VALUATION",
@@ -879,6 +903,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G4长期判据与估值能力未完成"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md",
+            "anchor": "仅原文事实观察；历史行业、财务口径资格及长期估值情景判据待核，不先改策略。"
           }
         ],
         "basis": "current_plan_record"
@@ -890,6 +918,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G4长期判据与估值能力未完成"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md",
+            "anchor": "仅原文事实观察；历史行业、财务口径资格及长期估值情景判据待核，不先改策略。"
           }
         ],
         "basis": "current_plan_record"
@@ -897,7 +929,7 @@
       "blockers": [
         {
           "type": "dependency",
-          "reason": "待长期输入资格过门后，核定一类非金融企业的情景与失效条件。",
+          "reason": "仅原文事实观察；历史行业、财务口径资格及长期估值情景判据待核，不先改策略。",
           "release_condition": "在已核定长期资格上形成有依据的长期命题和估值情景；两种周期条件明确，缺口不被改写成长期成立。"
         }
       ],
@@ -905,7 +937,7 @@
         "V1-G4-ROE",
         "V1-G4-CASH-PERSISTENCE"
       ],
-      "next_action": "待长期输入资格过门后，核定一类非金融企业的情景与失效条件。"
+      "next_action": "仅原文事实观察；历史行业、财务口径资格及长期估值情景判据待核，不先改策略。"
     },
     {
       "id": "V1-G4-SUPPLIER-RAW",
@@ -944,6 +976,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T07 supplier.raw仍缺"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_2023Q1_ORIGINAL_RECEIPT.md",
+            "anchor": "现有2023/2024四留样匹配，不代表当时供应商原始响应；六点原始供应商缺失仍待合法取得。"
           }
         ],
         "basis": "current_plan_record"
@@ -951,14 +987,14 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "核对六点缺失的供应商原始响应，合法获取并绑定原件/来源；无法取得如实阻断。",
+          "reason": "现有2023/2024四留样匹配，不代表当时供应商原始响应；六点原始供应商缺失仍待合法取得。",
           "release_condition": "补齐既定L3范围supplier.raw及来源获取记录；负债率原件不替代现金语义。"
         }
       ],
       "depends_on": [
         "V1-G4-RAW-MAPPED"
       ],
-      "next_action": "核对六点缺失的供应商原始响应，合法获取并绑定原件/来源；无法取得如实阻断。"
+      "next_action": "现有2023/2024四留样匹配，不代表当时供应商原始响应；六点原始供应商缺失仍待合法取得。"
     },
     {
       "id": "V1-G5-CANDIDATES",
@@ -1401,6 +1437,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G6真实样本按预注册推进"
+          },
+          {
+            "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
+            "anchor": "审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。"
           }
         ],
         "basis": "current_plan_record"
@@ -1412,6 +1452,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G6真实样本按预注册推进"
+          },
+          {
+            "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
+            "anchor": "审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。"
           }
         ],
         "basis": "current_plan_record"
@@ -1419,7 +1463,7 @@
       "blockers": [
         {
           "type": "verification",
-          "reason": "读取现有观察协议，补齐未冻结项与合法样本分组、起止和下次评估条件。",
+          "reason": "审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。",
           "release_condition": "真实观察前冻结指标、数据范围、比较基线、成本和相应周期门槛；未知起止/样本阈值不能假填。"
         }
       ],
@@ -1427,7 +1471,7 @@
         "V1-G6-VERSION",
         "V1-G6-REPLAY"
       ],
-      "next_action": "读取现有观察协议，补齐未冻结项与合法样本分组、起止和下次评估条件。"
+      "next_action": "审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。"
     },
     {
       "id": "V1-G6-OBSERVATION",
@@ -1466,6 +1510,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G6真实观察待办"
+          },
+          {
+            "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
+            "anchor": "等待D3正式冻结和真实合格交易日期/计划、同源双臂完整，不用日常观察池或历史数据替代。"
           }
         ],
         "basis": "current_plan_record"
@@ -1473,14 +1521,14 @@
       "blockers": [
         {
           "type": "observation",
-          "reason": "协议冻结后记录真实观察起止和样本门槛，按条件评估；目前不虚报启动日期。",
+          "reason": "等待D3正式冻结和真实合格交易日期/计划、同源双臂完整，不用日常观察池或历史数据替代。",
           "release_condition": "取得预注册合同要求的真实时间与可比较样本；模拟/工程测试/等待天数均不能充当样本通过。"
         }
       ],
       "depends_on": [
         "V1-G6-PREREG"
       ],
-      "next_action": "协议冻结后记录真实观察起止和样本门槛，按条件评估；目前不虚报启动日期。"
+      "next_action": "等待D3正式冻结和真实合格交易日期/计划、同源双臂完整，不用日常观察池或历史数据替代。"
     },
     {
       "id": "V1-G6-EFFECT",
@@ -1508,6 +1556,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G6效果和默认策略晋级未完成"
+          },
+          {
+            "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
+            "anchor": "待冻结协议达到合格真实样本与周期窗口，付费消融/模型另批，不快进日历。"
           }
         ],
         "basis": "current_plan_record"
@@ -1519,6 +1571,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G6效果和默认策略晋级未完成"
+          },
+          {
+            "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
+            "anchor": "待冻结协议达到合格真实样本与周期窗口，付费消融/模型另批，不快进日历。"
           }
         ],
         "basis": "current_plan_record"
@@ -1526,14 +1582,14 @@
       "blockers": [
         {
           "type": "dependency",
-          "reason": "等待合格样本后执行既定对照与消融，单独记录费用许可和失败结果。",
+          "reason": "待冻结协议达到合格真实样本与周期窗口，付费消融/模型另批，不快进日历。",
           "release_condition": "按相应周期独立验证正确性/可用性/投资效果，保留失败；未达门槛不默认晋级，或由用户明确收窄发布范围。"
         }
       ],
       "depends_on": [
         "V1-G6-OBSERVATION"
       ],
-      "next_action": "等待合格样本后执行既定对照与消融，单独记录费用许可和失败结果。"
+      "next_action": "待冻结协议达到合格真实样本与周期窗口，付费消融/模型另批，不快进日历。"
     },
     {
       "id": "V1-G7-CONFIG",
@@ -2131,6 +2187,10 @@
             "path": "plan/README.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "C4已有评估工具/分组视图；当前T06效果未完成"
+          },
+          {
+            "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
+            "anchor": "旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。"
           }
         ],
         "basis": "historical_acceptance_record"
@@ -2142,6 +2202,10 @@
             "path": "plan/README.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "C4已有评估工具/分组视图；当前T06效果未完成"
+          },
+          {
+            "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
+            "anchor": "旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。"
           }
         ],
         "basis": "current_plan_record"
@@ -2149,12 +2213,12 @@
       "blockers": [
         {
           "type": "verification",
-          "reason": "复用已有evaluator，核独立标签与引用归属覆盖后做对照。",
+          "reason": "旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。",
           "release_condition": "使用冻结独立评估集分别验证召回/排序/引用归属，工具存在不自证效果，不用自动标签循环自证。"
         }
       ],
       "depends_on": [],
-      "next_action": "复用已有evaluator，核独立标签与引用归属覆盖后做对照。"
+      "next_action": "旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。"
     },
     {
       "id": "V1-G7-EXTRACTION",
@@ -2181,6 +2245,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T06提取准确率与成本对照待办"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md",
+            "anchor": "摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。"
           }
         ],
         "basis": "current_plan_record"
@@ -2192,6 +2260,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T06提取准确率与成本对照待办"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md",
+            "anchor": "摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。"
           }
         ],
         "basis": "current_plan_record"
@@ -2199,12 +2271,12 @@
       "blockers": [
         {
           "type": "authorization",
-          "reason": "先形成可离线验收的独立样本与错误分层；付费阶段单列授权，不据旧概括推定许可。",
+          "reason": "摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。",
           "release_condition": "按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。"
         }
       ],
       "depends_on": [],
-      "next_action": "先形成可离线验收的独立样本与错误分层；付费阶段单列授权，不据旧概括推定许可。"
+      "next_action": "摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。"
     },
     {
       "id": "V1-G7-CORRECTIONS",
@@ -2232,6 +2304,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T07更正检索/版本化仍待"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_REAL_RESTATEMENT_RECEIPT.md",
+            "anchor": "真实年度追溯修订追加/旧快照不覆盖、四时点正确；六固定点位官方定向检索0确切改版，完整逐期更正检索与版本链未核。"
           }
         ],
         "basis": "current_plan_record"
@@ -2243,6 +2319,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T07更正检索/版本化仍待"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_REAL_RESTATEMENT_RECEIPT.md",
+            "anchor": "真实年度追溯修订追加/旧快照不覆盖、四时点正确；六固定点位官方定向检索0确切改版，完整逐期更正检索与版本链未核。"
           }
         ],
         "basis": "current_plan_record"
@@ -2250,14 +2330,14 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "固定一组真实更正材料与版本身份，先验证当前缺口再限定改动。",
+          "reason": "真实年度追溯修订追加/旧快照不覆盖、四时点正确；六固定点位官方定向检索0确切改版，完整逐期更正检索与版本链未核。",
           "release_condition": "更正材料可检索，修订追加而非覆盖旧记录，来源/身份/时点明确。"
         }
       ],
       "depends_on": [
         "V1-G4-RAW-MAPPED"
       ],
-      "next_action": "固定一组真实更正材料与版本身份，先验证当前缺口再限定改动。"
+      "next_action": "真实年度追溯修订追加/旧快照不覆盖、四时点正确；六固定点位官方定向检索0确切改版，完整逐期更正检索与版本链未核。"
     },
     {
       "id": "V1-G7-PORTABILITY",
@@ -2285,6 +2365,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T07脚本已有，异机/便携未验"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md",
+            "anchor": "同机隔离复算真实六份公开PDF 6/6，真实异机原件在线取得和上游供应商/更正依赖仍待。"
           }
         ],
         "basis": "historical_acceptance_record"
@@ -2296,6 +2380,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T07脚本已有，异机/便携未验"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md",
+            "anchor": "同机隔离复算真实六份公开PDF 6/6，真实异机原件在线取得和上游供应商/更正依赖仍待。"
           }
         ],
         "basis": "current_plan_record"
@@ -2303,7 +2391,7 @@
       "blockers": [
         {
           "type": "dependency",
-          "reason": "复用已跟踪脚本，在明确隔离环境执行一次便携演练并留原件缺口。",
+          "reason": "同机隔离复算真实六份公开PDF 6/6，真实异机原件在线取得和上游供应商/更正依赖仍待。",
           "release_condition": "既有脚本/清单在独立环境可获取原件并离线重建，结果可核验且不写真实账户；仅本机六点复验不足以过门。"
         }
       ],
@@ -2311,7 +2399,7 @@
         "V1-G4-SUPPLIER-RAW",
         "V1-G7-CORRECTIONS"
       ],
-      "next_action": "复用已跟踪脚本，在明确隔离环境执行一次便携演练并留原件缺口。"
+      "next_action": "同机隔离复算真实六份公开PDF 6/6，真实异机原件在线取得和上游供应商/更正依赖仍待。"
     },
     {
       "id": "V1-G7-LEGACY-MIGRATION",
@@ -2339,6 +2427,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T07旧登记迁移仍待"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md",
+            "anchor": "旧来源hash资格和显式输出三红转绿、隔离复验六PDF、五历史摘要ID；真实旧库完整集合与异机迁移未核。"
           }
         ],
         "basis": "current_plan_record"
@@ -2350,6 +2442,10 @@
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "T07旧登记迁移仍待"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md",
+            "anchor": "旧来源hash资格和显式输出三红转绿、隔离复验六PDF、五历史摘要ID；真实旧库完整集合与异机迁移未核。"
           }
         ],
         "basis": "current_plan_record"
@@ -2357,14 +2453,14 @@
       "blockers": [
         {
           "type": "dependency",
-          "reason": "先核旧登记集合与迁移前后不变量，再在隔离副本实施演练。",
+          "reason": "旧来源hash资格和显式输出三红转绿、隔离复验六PDF、五历史摘要ID；真实旧库完整集合与异机迁移未核。",
           "release_condition": "按迁移合同处理旧登记，hash一致才保留已记录source_url，不默认覆盖交付清单，可回退。"
         }
       ],
       "depends_on": [
         "V1-G7-PORTABILITY"
       ],
-      "next_action": "先核旧登记集合与迁移前后不变量，再在隔离副本实施演练。"
+      "next_action": "旧来源hash资格和显式输出三红转绿、隔离复验六PDF、五历史摘要ID；真实旧库完整集合与异机迁移未核。"
     },
     {
       "id": "V1-G8-OPERATIONS",

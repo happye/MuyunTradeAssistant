@@ -415,13 +415,13 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G3真实MID NO_VALID；理由：本条为数据、观察或裁决交付，不另计工程实现；其验收点仍计入V1。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G3真实MID NO_VALID
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G3真实MID NO_VALID; [plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md](../../plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md)；定位：固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。
 
 依赖：V1-G3-EVIDENCE, V1-G3-LOOP
 
-- data：选一个既有候选，列三命题缺证清单并取得合格公开材料，不重复计证。；解除条件：按既有合同取得真实、合法、可解析且时点合格的三命题支撑，独立核验成立；当前002957仍EXCERPT/UNESTABLISHED。
+- data：固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。；解除条件：按既有合同取得真实、合法、可解析且时点合格的三命题支撑，独立核验成立；当前002957仍EXCERPT/UNESTABLISHED。
 
-下一步：选一个既有候选，列三命题缺证清单并取得合格公开材料，不重复计证。
+下一步：固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。
 
 ### V1-G4-INDUSTRY-PIT · 历史行业适用性与财务时点资格
 
@@ -431,13 +431,13 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4历史行业/PIT UNKNOWN；理由：本条为数据、观察或裁决交付，不另计工程实现；其验收点仍计入V1。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4历史行业/PIT UNKNOWN
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4历史行业/PIT UNKNOWN; [plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md](../../plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md)；定位：600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。
 
 依赖：V1-G4-RAW-MAPPED
 
-- data：按既定首类非金融企业核字段、期间、来源与公开时间，逐期留原件。；解除条件：既定证券×已观测期间的行业适用与公开时点可核验，latest-only不进入历史严格PIT；不借当次C15追认历史。
+- data：600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。；解除条件：既定证券×已观测期间的行业适用与公开时点可核验，latest-only不进入历史严格PIT；不借当次C15追认历史。
 
-下一步：按既定首类非金融企业核字段、期间、来源与公开时间，逐期留原件。
+下一步：600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。
 
 ### V1-G4-ROE · 长期ROE字段和判据资格
 
@@ -445,15 +445,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：核定ROE输入单位、期间、行业适用及长期判据，有正反例和合法数据；不以旧字段直接判TRUE。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4 ROE UNKNOWN
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4 ROE UNKNOWN; [plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md](../../plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md)；定位：三年度及两Q1原报告ROE原文已核；供应商roeAvg与发行人加权ROE口径、历史资格与资本回报判据待核。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4 ROE UNKNOWN
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4 ROE UNKNOWN; [plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md](../../plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md)；定位：三年度及两Q1原报告ROE原文已核；供应商roeAvg与发行人加权ROE口径、历史资格与资本回报判据待核。
 
 依赖：V1-G4-INDUSTRY-PIT
 
-- data：核对现有ROE实现与缺口，再冻结当前消费者所需数据和判据。；解除条件：核定ROE输入单位、期间、行业适用及长期判据，有正反例和合法数据；不以旧字段直接判TRUE。
+- data：三年度及两Q1原报告ROE原文已核；供应商roeAvg与发行人加权ROE口径、历史资格与资本回报判据待核。；解除条件：核定ROE输入单位、期间、行业适用及长期判据，有正反例和合法数据；不以旧字段直接判TRUE。
 
-下一步：核对现有ROE实现与缺口，再冻结当前消费者所需数据和判据。
+下一步：三年度及两Q1原报告ROE原文已核；供应商roeAvg与发行人加权ROE口径、历史资格与资本回报判据待核。
 
 ### V1-G4-CASH-PERSISTENCE · 现金持续性资格与判据
 
@@ -461,15 +461,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：合格多期材料与期间资格支持现金持续性结论，证据不足维持UNKNOWN，不填values_by_period激活旧TRUE。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4现金持续性UNKNOWN
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4现金持续性UNKNOWN; [plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md](../../plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md)；定位：三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4现金持续性UNKNOWN
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4现金持续性UNKNOWN; [plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md](../../plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md)；定位：三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。
 
 依赖：V1-G4-CURRENT-CASH, V1-G4-INDUSTRY-PIT
 
-- data：在已验当次现金观察之外列多期证据缺口，先取数核义再实现必要条款。；解除条件：合格多期材料与期间资格支持现金持续性结论，证据不足维持UNKNOWN，不填values_by_period激活旧TRUE。
+- data：三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。；解除条件：合格多期材料与期间资格支持现金持续性结论，证据不足维持UNKNOWN，不填values_by_period激活旧TRUE。
 
-下一步：在已验当次现金观察之外列多期证据缺口，先取数核义再实现必要条款。
+下一步：三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。
 
 ### V1-G4-VALUATION · 长期研究结论与估值情景
 
@@ -477,15 +477,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：在已核定长期资格上形成有依据的长期命题和估值情景；两种周期条件明确，缺口不被改写成长期成立。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4长期判据与估值能力未完成
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4长期判据与估值能力未完成; [plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md](../../plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md)；定位：仅原文事实观察；历史行业、财务口径资格及长期估值情景判据待核，不先改策略。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4长期判据与估值能力未完成
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4长期判据与估值能力未完成; [plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md](../../plan/fusion/iteration11/G4_ANNUAL_ORIGINALS_RECEIPT.md)；定位：仅原文事实观察；历史行业、财务口径资格及长期估值情景判据待核，不先改策略。
 
 依赖：V1-G4-ROE, V1-G4-CASH-PERSISTENCE
 
-- dependency：待长期输入资格过门后，核定一类非金融企业的情景与失效条件。；解除条件：在已核定长期资格上形成有依据的长期命题和估值情景；两种周期条件明确，缺口不被改写成长期成立。
+- dependency：仅原文事实观察；历史行业、财务口径资格及长期估值情景判据待核，不先改策略。；解除条件：在已核定长期资格上形成有依据的长期命题和估值情景；两种周期条件明确，缺口不被改写成长期成立。
 
-下一步：待长期输入资格过门后，核定一类非金融企业的情景与失效条件。
+下一步：仅原文事实观察；历史行业、财务口径资格及长期估值情景判据待核，不先改策略。
 
 ### V1-G4-SUPPLIER-RAW · 补齐既定财务供应商原始证据
 
@@ -495,13 +495,13 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07 supplier.raw仍缺；理由：本条为数据、观察或裁决交付，不另计工程实现；其验收点仍计入V1。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07 supplier.raw仍缺
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07 supplier.raw仍缺; [plan/fusion/iteration11/G4_2023Q1_ORIGINAL_RECEIPT.md](../../plan/fusion/iteration11/G4_2023Q1_ORIGINAL_RECEIPT.md)；定位：现有2023/2024四留样匹配，不代表当时供应商原始响应；六点原始供应商缺失仍待合法取得。
 
 依赖：V1-G4-RAW-MAPPED
 
-- data：核对六点缺失的供应商原始响应，合法获取并绑定原件/来源；无法取得如实阻断。；解除条件：补齐既定L3范围supplier.raw及来源获取记录；负债率原件不替代现金语义。
+- data：现有2023/2024四留样匹配，不代表当时供应商原始响应；六点原始供应商缺失仍待合法取得。；解除条件：补齐既定L3范围supplier.raw及来源获取记录；负债率原件不替代现金语义。
 
-下一步：核对六点缺失的供应商原始响应，合法获取并绑定原件/来源；无法取得如实阻断。
+下一步：现有2023/2024四留样匹配，不代表当时供应商原始响应；六点原始供应商缺失仍待合法取得。
 
 ### V1-G5-RECALL · 固定研究预算下的候选召回增益
 
@@ -541,15 +541,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：真实观察前冻结指标、数据范围、比较基线、成本和相应周期门槛；未知起止/样本阈值不能假填。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6真实样本按预注册推进
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6真实样本按预注册推进; [plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md](../../plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md)；定位：审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6真实样本按预注册推进
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6真实样本按预注册推进; [plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md](../../plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md)；定位：审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。
 
 依赖：V1-G6-VERSION, V1-G6-REPLAY
 
-- verification：读取现有观察协议，补齐未冻结项与合法样本分组、起止和下次评估条件。；解除条件：真实观察前冻结指标、数据范围、比较基线、成本和相应周期门槛；未知起止/样本阈值不能假填。
+- verification：审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。；解除条件：真实观察前冻结指标、数据范围、比较基线、成本和相应周期门槛；未知起止/样本阈值不能假填。
 
-下一步：读取现有观察协议，补齐未冻结项与合法样本分组、起止和下次评估条件。
+下一步：审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。
 
 ### V1-G6-OBSERVATION · 积累合格前瞻观察样本
 
@@ -559,13 +559,13 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6真实观察待办；理由：本条为数据、观察或裁决交付，不另计工程实现；其验收点仍计入V1。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6真实观察待办
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6真实观察待办; [plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md](../../plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md)；定位：等待D3正式冻结和真实合格交易日期/计划、同源双臂完整，不用日常观察池或历史数据替代。
 
 依赖：V1-G6-PREREG
 
-- observation：协议冻结后记录真实观察起止和样本门槛，按条件评估；目前不虚报启动日期。；解除条件：取得预注册合同要求的真实时间与可比较样本；模拟/工程测试/等待天数均不能充当样本通过。
+- observation：等待D3正式冻结和真实合格交易日期/计划、同源双臂完整，不用日常观察池或历史数据替代。；解除条件：取得预注册合同要求的真实时间与可比较样本；模拟/工程测试/等待天数均不能充当样本通过。
 
-下一步：协议冻结后记录真实观察起止和样本门槛，按条件评估；目前不虚报启动日期。
+下一步：等待D3正式冻结和真实合格交易日期/计划、同源双臂完整，不用日常观察池或历史数据替代。
 
 ### V1-G6-EFFECT · 周期效果、消融与策略晋级证据
 
@@ -573,15 +573,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：按相应周期独立验证正确性/可用性/投资效果，保留失败；未达门槛不默认晋级，或由用户明确收窄发布范围。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6效果和默认策略晋级未完成
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6效果和默认策略晋级未完成; [plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md](../../plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md)；定位：待冻结协议达到合格真实样本与周期窗口，付费消融/模型另批，不快进日历。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6效果和默认策略晋级未完成
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G6效果和默认策略晋级未完成; [plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md](../../plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md)；定位：待冻结协议达到合格真实样本与周期窗口，付费消融/模型另批，不快进日历。
 
 依赖：V1-G6-OBSERVATION
 
-- dependency：等待合格样本后执行既定对照与消融，单独记录费用许可和失败结果。；解除条件：按相应周期独立验证正确性/可用性/投资效果，保留失败；未达门槛不默认晋级，或由用户明确收窄发布范围。
+- dependency：待冻结协议达到合格真实样本与周期窗口，付费消融/模型另批，不快进日历。；解除条件：按相应周期独立验证正确性/可用性/投资效果，保留失败；未达门槛不默认晋级，或由用户明确收窄发布范围。
 
-下一步：等待合格样本后执行既定对照与消融，单独记录费用许可和失败结果。
+下一步：待冻结协议达到合格真实样本与周期窗口，付费消融/模型另批，不快进日历。
 
 ### V1-G7-BOUNDARY-RESERVE · T04必要剩余边界核定额度
 
@@ -637,15 +637,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：使用冻结独立评估集分别验证召回/排序/引用归属，工具存在不自证效果，不用自动标签循环自证。
 
-工程证据：[plan/README.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/plan/README.md)；定位：C4已有评估工具/分组视图；当前T06效果未完成
+工程证据：[plan/README.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/plan/README.md)；定位：C4已有评估工具/分组视图；当前T06效果未完成; [plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md](../../plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md)；定位：旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。
 
-验收证据：[plan/README.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/plan/README.md)；定位：C4已有评估工具/分组视图；当前T06效果未完成
+验收证据：[plan/README.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/plan/README.md)；定位：C4已有评估工具/分组视图；当前T06效果未完成; [plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md](../../plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md)；定位：旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。
 
 依赖：无
 
-- verification：复用已有evaluator，核独立标签与引用归属覆盖后做对照。；解除条件：使用冻结独立评估集分别验证召回/排序/引用归属，工具存在不自证效果，不用自动标签循环自证。
+- verification：旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。；解除条件：使用冻结独立评估集分别验证召回/排序/引用归属，工具存在不自证效果，不用自动标签循环自证。
 
-下一步：复用已有evaluator，核独立标签与引用归属覆盖后做对照。
+下一步：旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。
 
 ### V1-G7-EXTRACTION · 证据提取准确率及成本对照
 
@@ -653,15 +653,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T06提取准确率与成本对照待办
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T06提取准确率与成本对照待办; [plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md](../../plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md)；定位：摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T06提取准确率与成本对照待办
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T06提取准确率与成本对照待办; [plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md](../../plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md)；定位：摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。
 
 依赖：无
 
-- authorization：先形成可离线验收的独立样本与错误分层；付费阶段单列授权，不据旧概括推定许可。；解除条件：按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。
+- authorization：摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。；解除条件：按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。
 
-下一步：先形成可离线验收的独立样本与错误分层；付费阶段单列授权，不据旧概括推定许可。
+下一步：摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。
 
 ### V1-G7-CORRECTIONS · 原件更正检索与追加修订
 
@@ -669,15 +669,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：更正材料可检索，修订追加而非覆盖旧记录，来源/身份/时点明确。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07更正检索/版本化仍待
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07更正检索/版本化仍待; [plan/fusion/iteration11/G7_REAL_RESTATEMENT_RECEIPT.md](../../plan/fusion/iteration11/G7_REAL_RESTATEMENT_RECEIPT.md)；定位：真实年度追溯修订追加/旧快照不覆盖、四时点正确；六固定点位官方定向检索0确切改版，完整逐期更正检索与版本链未核。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07更正检索/版本化仍待
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07更正检索/版本化仍待; [plan/fusion/iteration11/G7_REAL_RESTATEMENT_RECEIPT.md](../../plan/fusion/iteration11/G7_REAL_RESTATEMENT_RECEIPT.md)；定位：真实年度追溯修订追加/旧快照不覆盖、四时点正确；六固定点位官方定向检索0确切改版，完整逐期更正检索与版本链未核。
 
 依赖：V1-G4-RAW-MAPPED
 
-- data：固定一组真实更正材料与版本身份，先验证当前缺口再限定改动。；解除条件：更正材料可检索，修订追加而非覆盖旧记录，来源/身份/时点明确。
+- data：真实年度追溯修订追加/旧快照不覆盖、四时点正确；六固定点位官方定向检索0确切改版，完整逐期更正检索与版本链未核。；解除条件：更正材料可检索，修订追加而非覆盖旧记录，来源/身份/时点明确。
 
-下一步：固定一组真实更正材料与版本身份，先验证当前缺口再限定改动。
+下一步：真实年度追溯修订追加/旧快照不覆盖、四时点正确；六固定点位官方定向检索0确切改版，完整逐期更正检索与版本链未核。
 
 ### V1-G7-PORTABILITY · 异机获取与离线重建
 
@@ -685,15 +685,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：既有脚本/清单在独立环境可获取原件并离线重建，结果可核验且不写真实账户；仅本机六点复验不足以过门。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07脚本已有，异机/便携未验
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07脚本已有，异机/便携未验; [plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md](../../plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md)；定位：同机隔离复算真实六份公开PDF 6/6，真实异机原件在线取得和上游供应商/更正依赖仍待。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07脚本已有，异机/便携未验
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07脚本已有，异机/便携未验; [plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md](../../plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md)；定位：同机隔离复算真实六份公开PDF 6/6，真实异机原件在线取得和上游供应商/更正依赖仍待。
 
 依赖：V1-G4-SUPPLIER-RAW, V1-G7-CORRECTIONS
 
-- dependency：复用已跟踪脚本，在明确隔离环境执行一次便携演练并留原件缺口。；解除条件：既有脚本/清单在独立环境可获取原件并离线重建，结果可核验且不写真实账户；仅本机六点复验不足以过门。
+- dependency：同机隔离复算真实六份公开PDF 6/6，真实异机原件在线取得和上游供应商/更正依赖仍待。；解除条件：既有脚本/清单在独立环境可获取原件并离线重建，结果可核验且不写真实账户；仅本机六点复验不足以过门。
 
-下一步：复用已跟踪脚本，在明确隔离环境执行一次便携演练并留原件缺口。
+下一步：同机隔离复算真实六份公开PDF 6/6，真实异机原件在线取得和上游供应商/更正依赖仍待。
 
 ### V1-G7-LEGACY-MIGRATION · 旧登记迁移与来源身份保留
 
@@ -701,15 +701,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：按迁移合同处理旧登记，hash一致才保留已记录source_url，不默认覆盖交付清单，可回退。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07旧登记迁移仍待
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07旧登记迁移仍待; [plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md](../../plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md)；定位：旧来源hash资格和显式输出三红转绿、隔离复验六PDF、五历史摘要ID；真实旧库完整集合与异机迁移未核。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07旧登记迁移仍待
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T07旧登记迁移仍待; [plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md](../../plan/fusion/iteration11/G7_PORTABILITY_MIGRATION_EVIDENCE.md)；定位：旧来源hash资格和显式输出三红转绿、隔离复验六PDF、五历史摘要ID；真实旧库完整集合与异机迁移未核。
 
 依赖：V1-G7-PORTABILITY
 
-- dependency：先核旧登记集合与迁移前后不变量，再在隔离副本实施演练。；解除条件：按迁移合同处理旧登记，hash一致才保留已记录source_url，不默认覆盖交付清单，可回退。
+- dependency：旧来源hash资格和显式输出三红转绿、隔离复验六PDF、五历史摘要ID；真实旧库完整集合与异机迁移未核。；解除条件：按迁移合同处理旧登记，hash一致才保留已记录source_url，不默认覆盖交付清单，可回退。
 
-下一步：先核旧登记集合与迁移前后不变量，再在隔离副本实施演练。
+下一步：旧来源hash资格和显式输出三红转绿、隔离复验六PDF、五历史摘要ID；真实旧库完整集合与异机迁移未核。
 
 ### V1-G8-OPERATIONS · V1安装、恢复、退出与跨入口演练
 

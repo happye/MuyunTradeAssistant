@@ -1,0 +1,28 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "COMPLETED_CLOUD_ACTIONABLE_BATCH_WITH_EXTERNAL_OPEN_ITEMS",
+  "base_commit": "afa819c6a42b5e7fb8074c5294bab9375f03219e",
+  "final_code_commit": "56453b8764d96d9e69e622a34859ebb0089f72f0",
+  "accepted_subranges": [
+    "12期真实公开报告材料与三年年报、2023Q1原文/2024比较核对；原件存用户长期资料库",
+    "真实修订903191.13元追加两个版本、四截止时点与旧快照字节不变；完整官方更正检索另验",
+    "原件便携六PDF 6/6真实复算、5旧摘要ID；迁移来源哈希和显式输出3红转绿，13相关绿",
+    "真实财报受控模型返回摘要三反例红转绿，58相关（根49）通过；既有23核验回归，真实7文档离线源诊断，不宣称独立模型precision或成本",
+    "维护原计划ISS131/136实际7红→绿、570相关；ISS139旧已改，无重复实现",
+    "G6-D3审批草案与D4独立标签冲突记录，保留日常定时任务及所有真实审批门"
+  ],
+  "validation": {
+    "runner": "plan/fusion/iteration9/review_test_runner.py",
+    "final_code_tree_commit": "979eba1a342dd6025a632d6dee75021fa90c9200（其后仅官方原件清单/验收文档，不改变生产代码）",
+    "full_final_tree": "5441 passed、14 skipped、0失败、exit0；{'network': 705, 'subprocess': 12, 'real_state': 0}；保护哈希/知识集合未变",
+    "no_paid_model_or_real_trade": true
+  },
+  "progress": {
+    "engineering": "61/98→61/98",
+    "acceptance": "54/111→54/111",
+    "closed": "24/47→24/47",
+    "lower": "55.4%"
+  },
+  "remaining": "其余原板卡现有工程子范围均已推进；整卡仍需用户裁决、真实数据/资格、独立标签或真实观察时长、模型/浏览器/异机等明确条件。未出现原生助手实际额度拦截，不能以烧额度无限扩展。"
+}
