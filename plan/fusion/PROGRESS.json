@@ -1128,39 +1128,41 @@
       },
       "phase": "S3",
       "engineering": {
-        "status": "unknown",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G5同组合快照分配"
+          },
+          {
+            "path": "plan/fusion/iteration11/G5_SNAPSHOT_ACCEPTANCE.json",
+            "anchor": "真实深析及REPL：共用账本、同批冻结估值、统一资金与风险组、变化/缺口不假精确"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G5-SNAPSHOT-1 scan market deep首个真实组合消费入口：同一快照、一次求解、未知条件化；数量申报和全市场行业数据另计"
       },
       "acceptance": {
-        "status": "unmet",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
             "revision": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
             "anchor": "G5同组合快照分配"
+          },
+          {
+            "path": "plan/fusion/iteration11/G5_SNAPSHOT_ACCEPTANCE.json",
+            "anchor": "真实深析及REPL：共用账本、同批冻结估值、统一资金与风险组、变化/缺口不假精确"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "2026-12-26 G5-SNAPSHOT-1 scan market deep首个真实组合消费入口：同一快照、一次求解、未知条件化；数量申报和全市场行业数据另计"
       },
-      "blockers": [
-        {
-          "type": "dependency",
-          "reason": "核定组合快照身份与分配消费者，先写混用快照/缺持仓反例。",
-          "release_condition": "同轮候选基于同一合法组合事实快照求解，不能逐股各自满额，不伪造未知持仓。"
-        }
-      ],
+      "blockers": [],
       "depends_on": [
         "V1-G1-READ",
         "V1-G5-SOLVER"
       ],
-      "next_action": "核定组合快照身份与分配消费者，先写混用快照/缺持仓反例。"
+      "next_action": "同一组合事实与连续研究额度已核定；合法数量/整手/费用和组合约束终验归G5-CAPS，不宣称全市场行业覆盖。"
     },
     {
       "id": "V1-G5-CASH-NAV",
@@ -3386,6 +3388,57 @@
       },
       "evidence": [
         "plan/fusion/iteration11/G5_CASHNAV_ACCEPTANCE.json"
+      ]
+    },
+    {
+      "id": "G5-SNAPSHOT-1-20261226",
+      "date": "2026-12-26",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G5-SNAPSHOT"
+      ],
+      "reason": "真实深度扫描同一账本/同源冻结价且一次组合预算；两独立业务反例转绿，275相关和5394全量通过，工程+3验收+3，23/47闭合。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 55,
+          "unknown": 38,
+          "lower": 56.12244897959184,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 50,
+          "unknown": 3,
+          "lower": 45.04504504504504,
+          "upper": 47.747747747747745
+        },
+        "lower": 50.58374701231844,
+        "upper": 71.32285346571061,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 58,
+          "unknown": 35,
+          "lower": 59.183673469387756,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 53,
+          "unknown": 3,
+          "lower": 47.747747747747745,
+          "upper": 50.450450450450454
+        },
+        "lower": 53.46571060856775,
+        "upper": 72.67420481706196,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G5_SNAPSHOT_ACCEPTANCE.json"
       ]
     }
   ],

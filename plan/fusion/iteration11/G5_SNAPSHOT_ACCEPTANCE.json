@@ -1,0 +1,42 @@
+{
+  "schema": "muyun-acceptance/v1",
+  "date": "2026-12-26",
+  "status": "ACCEPTED_G5_SNAPSHOT_FIRST_PRODUCTION_CONSUMER",
+  "task_ids": [
+    "V1-G5-SNAPSHOT"
+  ],
+  "base_commit": "737481e0e9794c72c86ba84df7e9c99757509e6e",
+  "contract_reference": "第十一轮 G5-SNAPSHOT-1 原合同，单个原生消费路径",
+  "delivery_commit": "e8171a04d274de7f971240d675029cd7d3f82b8f",
+  "roles": {
+    "implementation": "三名原生助手及主控",
+    "independent_review": "独立复现同组冻结价差异，核REPL与实际代码及守卫"
+  },
+  "accepted_scope": [
+    "自动scan market deep同轮一次请求账本，每个候选按这一账户版本和已持仓同源冻结报价装配；下一请求刷新",
+    "真实终态DecisionPacket OPEN/ADD、同一证券身份/账户版本/目标才进入单次求解；BLOCKED、HOLD、失败或未开始不进新增池",
+    "受控组合10万NAV、6万净现金、已有同组4万，两候选各目标8%，行业50%上限结果8%+2%=10%，不逐股满额、未确认卖出不释放",
+    "仅使用同一新鲜THS观测组对所有相关股票的正向名单命中；没有可靠数据则整组CONDITIONAL，不编造另外行业；不承诺名单完整、全市场覆盖",
+    "账户版本变化STALE，价格日期不明/旧、持仓缺失或仅比例、风险档缺失、截止已到均不出额度；真实成交许可未核时标明",
+    "原生REPL按同一配置和deadline一次显示研究预算、非可买股数；已有技术排名不改"
+  ],
+  "validation": {
+    "runner": "plan/fusion/iteration9/review_test_runner.py",
+    "red_on_base": "原生深析真实账本重放两次而非一次（红）；独立复核同股账本估值100、指标最新75导致0.3而非冻结0.4（红）。",
+    "green_related": "275 passed，10新例；网络/子进程/real_state皆0，保护哈希和知识集合不变",
+    "full_final_tree": "5394 passed、14 skipped、0失败、exit0；{'network': 705, 'subprocess': 12, 'real_state': 0}；保护哈希/集合不变",
+    "native_repl": "真实parse_input→run_cli→scan market deep→deep_analyze→budget solve→Rich render，全链使用临时实际持仓和实际求解；行情与七层末端为受控测试输入，不代表真实行情/模型预测。",
+    "not_verified": "全市场跨行业同一分类、真实行情覆盖和实盘；数量/规则/佣金/费用、真实可卖份额与全部上限归G5-CAPS；其他入口终态展示归G2-PACKET"
+  },
+  "known_followups": [
+    "V1-G5-CAPS 逐股合法数量与组合约束",
+    "V1-G2-PACKET 同一终态包"
+  ],
+  "progress": {
+    "engineering": "55/98→58/98",
+    "acceptance": "50/111→53/111",
+    "contract_index": "50.6%→53.5% lower",
+    "closed": "22/47→23/47"
+  },
+  "remaining": "首个原生组合研究预算消费者接受，其他无已核行业/同日估值场景只显示条件缺口；不作为可成交数量。"
+}
