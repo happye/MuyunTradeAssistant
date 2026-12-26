@@ -20,6 +20,7 @@ DESIGN ADR-F07 原文约束：
 纯函数模块：零网络、零 AI、不写持仓（产出 BudgetSolution 由调用方消费/展示）。
 """
 
+import math
 from datetime import datetime
 from typing import Optional
 
@@ -134,6 +135,8 @@ def solve_budget(proposals: list[AddProposal], holdings: list[HoldingWeight],
         sell_eligible_nav: **已确认且可成交**的卖出释放现金/NAV——未确认/受阻卖出
             不得提前计入（G09/G11：卖不出不得提前花卖出现金）
     """
+    if not math.isfinite(sell_eligible_nav) or sell_eligible_nav < 0:
+        raise ValueError("sell_eligible_nav 必须为有限非负数")
     sol = BudgetSolution()
     holdings_by_code = {h.stock_code: h for h in holdings}
     current = {h.stock_code: h.weight for h in holdings}
@@ -146,7 +149,7 @@ def solve_budget(proposals: list[AddProposal], holdings: list[HoldingWeight],
             industry_exposure[ind] = industry_exposure.get(ind, 0.0) + h.weight
 
     cash_known = constraints.cash_nav is not None
-    cash_nav = (constraints.cash_nav or 0.0) + max(0.0, sell_eligible_nav)         if cash_known else None
+    cash_nav = (constraints.cash_nav or 0.0) + sell_eligible_nav         if cash_known else None
     # F7 审查 P1-2：现金未设置（None）≠ 0 现金——跳过现金约束（DESIGN：没有可用
     # 配置不假装知道承受能力），拒绝理由不会假称"可用现金不足"
     remaining_tradeable = (constraints.tradeable_nav
@@ -160,7 +163,12 @@ def solve_budget(proposals: list[AddProposal], holdings: list[HoldingWeight],
                 -p.score,
                 -p.evidence_grade,
                 p.stock_code,
-                p.target_weight)  # F7-F9 审查：同股多提案（同键不同目标）排列不变
+                p.target_weight,
+                # 原排序键完全平局才以剩余输入字段确定顺序，无新增经济优先级。
+                p.horizon,
+                tuple(p.industries),
+                -1.0 if p.pressure_loss_rate is None else p.pressure_loss_rate,
+                p.stock_name)
     ordered = sorted(proposals, key=_sort_key)
 
     adds_count = 0
