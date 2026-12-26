@@ -465,11 +465,19 @@ class MarketCache:
                     f"{base_url}?page={page}&num={PAGE_SIZE}{COMMON_PARAMS}",
                     timeout=30, headers=HEADERS,
                 )
-                if resp.status_code == 200:
-                    return resp.json() or []
-            except Exception:
-                pass
-            return []
+            except Exception as exc:
+                raise RuntimeError(f"第{page}页请求失败: {type(exc).__name__}") from exc
+            if resp.status_code != 200:
+                raise RuntimeError(f"第{page}页 HTTP {resp.status_code}")
+            try:
+                rows = resp.json()
+            except ValueError as exc:
+                raise RuntimeError(f"第{page}页 JSON 解析失败") from exc
+            if rows is None:
+                return []  # 末页之外的 null 与空数组同样等待有序汇总校验
+            if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+                raise RuntimeError(f"第{page}页行情响应结构异常")
+            return rows
 
         # 估算总页数（A股约5800只，每页80）
         total_pages = 73
@@ -483,7 +491,13 @@ class MarketCache:
                 pages = run_parallel_with_deadline(
                     [lambda p=p: _fetch_page(p) for p in range(1, total_pages + 1)],
                     max_workers=10, timeout=MarketCache.SINA_PARALLEL_TIMEOUT_S)
-                for result in pages:
+                first_empty = None
+                for page, result in enumerate(pages, 1):
+                    if not result:
+                        if first_empty is None:
+                            first_empty = page
+                    elif first_empty is not None:
+                        raise RuntimeError(f"第{first_empty}页为空但第{page}页有行情")
                     all_stocks.extend(result)
             except ParallelTimeout as e:
                 # v0.8.7.8 裁决（E 轮，原 R4 延后项 D-RG-2）：超时丢弃部分页是**特性**——
@@ -496,10 +510,10 @@ class MarketCache:
                 )
                 return None
             except Exception as e:
-                logger.error(f"MarketCache: 新浪API并行获取异常: {e}")
+                logger.error(f"MarketCache: 新浪API并行获取异常，拒绝本轮不完整快照: {e}")
                 return None
         except Exception as e:
-            logger.error(f"MarketCache: 新浪API并行获取异常: {e}")
+            logger.error(f"MarketCache: 新浪API并行获取异常，拒绝本轮不完整快照: {e}")
             return None
 
         if not all_stocks:

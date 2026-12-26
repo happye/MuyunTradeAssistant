@@ -1,0 +1,83 @@
+from urllib.parse import parse_qs, urlparse
+
+import pandas as pd
+import pytest
+import requests
+
+import src.scanner.market_cache as module
+from src.scanner.market_cache import MarketCache
+
+
+class Response:
+    def __init__(self, page, fault):
+        self.page = page
+        self.fault = fault
+        self.status_code = 503 if page == 17 and fault == 'http503' else 200
+
+    def json(self):
+        n, fault = self.page, self.fault
+        if n == 17:
+            if fault == 'badjson':
+                raise ValueError('Expecting value')
+            if fault == 'hole':
+                return []
+            if fault == 'nullhole':
+                return None
+            if fault == 'badshape':
+                return {}
+            if fault == 'baditem':
+                return ['not-row']
+        if n > 70:
+            return None if n % 2 else []
+        return [{'code': f'{600000 + (n-1)*80 + i:06d}', 'trade': '10.00'}
+                for i in range(64 if n == 70 else 80)]
+
+
+@pytest.fixture
+def cache(monkeypatch, tmp_path):
+    for attr, val in [('_shared_stock_df', None), ('_shared_stock_ts', 0.0),
+                      ('_shared_stock_count', 0), ('_shared_fail_ts', 0.0)]:
+        monkeypatch.setattr(MarketCache, attr, val)
+    monkeypatch.setattr(module, '_DISK_CACHE_DIR', tmp_path)
+    monkeypatch.setattr(module, '_disk_enabled', lambda: True)
+    monkeypatch.setattr('time.sleep', lambda *_: None)
+    monkeypatch.setattr(MarketCache, '_fetch_efinance_market', lambda self: None)
+    return MarketCache()
+
+
+def wire_transport(monkeypatch, fault):
+    def get(self, url, **kwargs):
+        page = int(parse_qs(urlparse(url).query)['page'][0])
+        if page == 17 and fault == 'connerror':
+            raise OSError('fixture disconnected')
+        return Response(page, fault)
+    monkeypatch.setattr(requests.Session, 'get', get)
+
+
+@pytest.mark.parametrize('fault', ['http503', 'badjson', 'hole', 'nullhole', 'badshape', 'baditem', 'connerror'])
+def test_partial_sina_pages_are_not_returned_or_cached(cache, monkeypatch, tmp_path, caplog, fault):
+    wire_transport(monkeypatch, fault)
+    assert cache.get_all_stocks().empty
+    assert MarketCache._shared_stock_df is None
+    assert MarketCache._shared_stock_count == 0
+    assert not (tmp_path / 'stocks_df.pkl').exists()
+    assert '拒绝本轮不完整快照' in caplog.text
+    assert '第17页' in caplog.text
+
+
+def test_successful_sina_pages_allow_empty_tail(cache, monkeypatch, tmp_path):
+    wire_transport(monkeypatch, 'healthy')
+    rows = cache.get_all_stocks()
+    assert len(rows) == rows['代码'].nunique() == 5584
+    assert MarketCache._shared_stock_df is rows
+    assert len(pd.read_pickle(tmp_path/'stocks_df.pkl')['data']) == 5584
+
+
+def test_partial_sina_pages_switch_to_existing_backup(cache, monkeypatch, tmp_path):
+    wire_transport(monkeypatch, 'http503')
+    backup = pd.DataFrame({'代码': [f'{300000+i:06d}' for i in range(30)], '最新价': [20.0]*30})
+    calls = []
+    monkeypatch.setattr(MarketCache, '_fetch_efinance_market', lambda self: calls.append(1) or backup)
+    assert cache.get_all_stocks() is backup
+    assert calls == [1]
+    assert pd.read_pickle(tmp_path/'stocks_df.pkl')['data'].equals(backup)
