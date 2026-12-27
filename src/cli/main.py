@@ -7154,6 +7154,9 @@ def _render_research_result(console, result) -> None:
         parts = [f"{fid}={d['status']}" for fid, d in result.factors.items()]
         console.print(f"\n  [dim]因子能力（绑定合格快照 {result.snapshot_id[:12]}…）: "
                       + "、".join(parts) + "[/dim]")
+        roe_note = result.factors.get("roe_observed_v1", {}).get("note")
+        if roe_note:
+            console.print("  ROE 资料口径：" + roe_note, markup=False)
     console.print(f"\n  [bold]研究草稿[/bold]（已存计划库·未激活——plan2 查看/接受；"
                   f"接受即绑定评估 {next(iter(result.assessment_ids.values()), '—')[:16]}…）")
     for h, plan_id in result.draft_plan_ids.items():

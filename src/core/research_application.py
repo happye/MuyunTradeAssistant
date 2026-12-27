@@ -412,7 +412,11 @@ class ResearchApplicationService:
             draft_plan_ids=draft_ids, draft_revisions=revisions, draft_kinds=draft_kinds,
             assessment_ids=assessment_ids,
             factors={fid: {"value": getattr(res, "value", None),
-                           "status": getattr(res, "status", None)}
+                           "status": getattr(res, "status", None),
+                           # 仅展示：原因子注记参与 run_id 缓存合同，不改变既有评估/草稿身份。
+                           **({"note": "roeAvg 供应商文档按归母净利润除以期初期末归母权益的算术平均；"
+                                       "不是公告加权ROE；累计期间、实际字段口径及长期资格待核。"}
+                              if fid == "roe_observed_v1" and res.status == "OK" else {})}
                      for fid, res in caps.items()},
             steps=steps, gaps=list(bundle.gaps), next_checks=list(bundle.next_checks),
             verified_claims=len(bundle.verified_claims),

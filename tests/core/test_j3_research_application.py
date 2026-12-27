@@ -208,3 +208,29 @@ def test_draft_revision_and_accept_semantics(tmp_path):
 def test_unsupported_entrypoints_declared():
     """chat/Web/TUI 未适配研究入口——显式声明（路由测试锁定，不冒充已支持）。"""
     assert set(UNSUPPORTED_ENTRYPOINTS) == {"chat", "web", "tui"}
+
+
+def test_research_roe_observation_does_not_look_like_issuer_weighted_or_long_term_approval(tmp_path):
+    """G4-ROE: disclose the supplier average definition, without promoting a value."""
+    import io
+    from rich.console import Console
+    from src.cli.main import _render_research_result
+    app, _, _ = _make_app(tmp_path, fetch_metrics={(2026, 2): _metrics(roe=0.361755)})
+    result = app.run("600519", as_of=AS_OF, capture=True)
+    payload = result.model_dump(mode="json")
+    roe = payload["factors"]["roe_observed_v1"]
+    assert roe["status"] == "OK" and roe["value"] == 0.3618
+    assert "期初期末归母权益的算术平均" in roe["note"]
+    assert "不是公告加权ROE" in roe["note"] and "长期资格待核" in roe["note"]
+    output = io.StringIO()
+    _render_research_result(Console(file=output, width=200), result)
+    assert "不是公告加权ROE" in output.getvalue() and "长期资格待核" in output.getvalue()
+    assert payload["assessments"]["LONG"]["status"] != "VALID"
+    assert payload["financial_observations"]["qualification"]["comparable_periods"] == 0
+    assert payload["financial_observations"]["observations_only"] is True
+    assert payload["financial_observations"]["cash_sustainability"] == "UNKNOWN"
+    # No observations retain their old status; do not display a calculated figure.
+    empty, _, _ = _make_app(tmp_path / "empty")
+    missing = empty.run("600519", as_of=AS_OF, capture=False)
+    assert missing.factors["roe_observed_v1"]["status"] == "UNKNOWN"
+    assert missing.factors["roe_observed_v1"]["value"] is None

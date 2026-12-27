@@ -1,0 +1,550 @@
+{
+  "schema": "g4.roe.issuer_observation.v1",
+  "scope": "independent observation only; no live supplier value, PIT qualification, industry qualification or strategy authority",
+  "archive_sha256": "8766c43baf000c88cbaf16be4c7927d3c605201393242389513a0cbbf22a916e",
+  "reports": {
+    "2022Q1": {
+      "file": "600519_2022Q1.pdf",
+      "report_period": "2022Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-04-27/1213142918.PDF",
+      "published_date": "2022-04-27",
+      "published_time": null,
+      "bytes": 361809,
+      "sha256": "0cbbf5cf40e9f1ded2e48563b3f21ca294b75b5a94a25e29e1b47b8cd3370f12",
+      "pages": 11,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2022-01-01",
+      "period_end": "2022-03-31",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "8.70",
+      "net_profit_parent_ytd_cny": "17244968587.32",
+      "equity_parent_period_end_cny": "206782990983.25",
+      "equity_parent_year_start_cny_in_same_report": "189539368797.29",
+      "simple_average_roe_derived_ratio": "0.087024959",
+      "simple_average_roe_derived_pct": "8.702496",
+      "simple_minus_weighted_percentage_points": "0.002496",
+      "raw_source_locations": {
+        "weighted_roe": [
+          1,
+          35,
+          35
+        ],
+        "parent_net_profit": [
+          1,
+          28,
+          28
+        ],
+        "parent_equity": [
+          2,
+          8,
+          8
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "yoy_percentage_point_change": "0.41"
+    },
+    "2022H1": {
+      "file": "600519_2022H1.pdf",
+      "report_period": "2022H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-08-03/1214203817.PDF",
+      "published_date": "2022-08-03",
+      "published_time": null,
+      "bytes": 2518881,
+      "sha256": "e331829196d257817d204b534bcbb2ca4172ec67b6c908b994ab05feb848acfb",
+      "pages": 95,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2022-01-01",
+      "period_end": "2022-06-30",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "14.57",
+      "net_profit_parent_ytd_cny": "29793908077.83",
+      "equity_parent_period_end_cny": "192103061138.03",
+      "equity_parent_year_start_cny_in_same_report": "189539368797.29",
+      "simple_average_roe_derived_ratio": "0.156135197",
+      "simple_average_roe_derived_pct": "15.613520",
+      "simple_minus_weighted_percentage_points": "1.043520",
+      "raw_source_locations": {
+        "weighted_roe": [
+          5,
+          35,
+          35
+        ],
+        "parent_net_profit": [
+          5,
+          12,
+          12
+        ],
+        "parent_equity": [
+          5,
+          21,
+          21
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_previous_ytd_pct": "14.20"
+    },
+    "2022Q3": {
+      "file": "600519_2022Q3.pdf",
+      "report_period": "2022Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-10-17/1214804759.PDF",
+      "published_date": "2022-10-17",
+      "published_time": null,
+      "bytes": 417956,
+      "sha256": "9d0e46a4bf55bc300083eb63045dc846078a68a4a702ff28ffd91f211bfee03b",
+      "pages": 11,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2022-01-01",
+      "period_end": "2022-09-30",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "21.91",
+      "net_profit_parent_ytd_cny": "44399815583.54",
+      "equity_parent_period_end_cny": "206708774990.38",
+      "equity_parent_year_start_cny_in_same_report": "189539368797.29",
+      "simple_average_roe_derived_ratio": "0.224101065",
+      "simple_average_roe_derived_pct": "22.410107",
+      "simple_minus_weighted_percentage_points": "0.500107",
+      "raw_source_locations": {
+        "weighted_roe": [
+          2,
+          8,
+          15
+        ],
+        "parent_net_profit": [
+          1,
+          37,
+          39
+        ],
+        "parent_equity": [
+          2,
+          23,
+          25
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_single_q3_pct": "7.32",
+      "single_q3_yoy_percentage_point_change": "-0.19",
+      "ytd_yoy_percentage_point_change": "0.23"
+    },
+    "2022FY": {
+      "file": "600519_2022FY.pdf",
+      "report_period": "2022FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+      "published_date": "2023-03-31",
+      "published_time": null,
+      "bytes": 3320339,
+      "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+      "pages": 127,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2022-01-01",
+      "period_end": "2022-12-31",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "30.26",
+      "net_profit_parent_ytd_cny": "62716443738.27",
+      "equity_parent_period_end_cny": "197506672396.00",
+      "equity_parent_year_start_cny_in_same_report": "189539368797.29",
+      "simple_average_roe_derived_ratio": "0.324077433",
+      "simple_average_roe_derived_pct": "32.407743",
+      "simple_minus_weighted_percentage_points": "2.147743",
+      "raw_source_locations": {
+        "weighted_roe": [
+          5,
+          53,
+          53
+        ],
+        "parent_net_profit": [
+          5,
+          20,
+          22
+        ],
+        "parent_equity": [
+          5,
+          36,
+          38
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_previous_ytd_pct": "29.90"
+    },
+    "2023Q1": {
+      "file": "600519_2023Q1.pdf",
+      "report_period": "2023Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595064.PDF",
+      "published_date": "2023-04-26",
+      "published_time": null,
+      "bytes": 426232,
+      "sha256": "70cc980307009fad33d485d6bd570dc1e7f03507b5e13dc56d7fad652d8d7f73",
+      "pages": 14,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2023-01-01",
+      "period_end": "2023-03-31",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "10.00",
+      "net_profit_parent_ytd_cny": "20794882754.55",
+      "equity_parent_period_end_cny": "218275691302.62",
+      "equity_parent_year_start_cny_in_same_report": "197506672396.00",
+      "simple_average_roe_derived_ratio": "0.100027729",
+      "simple_average_roe_derived_pct": "10.002773",
+      "simple_minus_weighted_percentage_points": "0.002773",
+      "raw_source_locations": {
+        "weighted_roe": [
+          1,
+          35,
+          35
+        ],
+        "parent_net_profit": [
+          1,
+          28,
+          28
+        ],
+        "parent_equity": [
+          2,
+          9,
+          11
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "yoy_percentage_point_change": "1.30"
+    },
+    "2023H1": {
+      "file": "600519_2023H1.pdf",
+      "report_period": "2023H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-03/1217453695.PDF",
+      "published_date": "2023-08-03",
+      "published_time": null,
+      "bytes": 2762665,
+      "sha256": "68e0f9f282227e9502ae201320c8358d98dfce25643f7d595a1a869eeea5c222",
+      "pages": 102,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2023-01-01",
+      "period_end": "2023-06-30",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "16.70",
+      "net_profit_parent_ytd_cny": "35980415090.77",
+      "equity_parent_period_end_cny": "200916113969.05",
+      "equity_parent_year_start_cny_in_same_report": "197506672396.00",
+      "simple_average_roe_derived_ratio": "0.180614244",
+      "simple_average_roe_derived_pct": "18.061424",
+      "simple_minus_weighted_percentage_points": "1.361424",
+      "raw_source_locations": {
+        "weighted_roe": [
+          5,
+          29,
+          29
+        ],
+        "parent_net_profit": [
+          5,
+          10,
+          10
+        ],
+        "parent_equity": [
+          5,
+          17,
+          17
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_previous_ytd_pct": "14.57"
+    },
+    "2023Q3": {
+      "file": "600519_2023Q3.pdf",
+      "report_period": "2023Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-10-21/1218110141.PDF",
+      "published_date": "2023-10-21",
+      "published_time": null,
+      "bytes": 649832,
+      "sha256": "cd3dfa7c07f692a2173639acd08e2153ba80a4e9070a5e189fcf16831050a7d3",
+      "pages": 15,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2023-01-01",
+      "period_end": "2023-09-30",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "24.82",
+      "net_profit_parent_ytd_cny": "52876217064.12",
+      "equity_parent_period_end_cny": "217808624847.30",
+      "equity_parent_year_start_cny_in_same_report": "197506672396.00",
+      "simple_average_roe_derived_ratio": "0.254631685",
+      "simple_average_roe_derived_pct": "25.463169",
+      "simple_minus_weighted_percentage_points": "0.643169",
+      "raw_source_locations": {
+        "weighted_roe": [
+          2,
+          12,
+          16
+        ],
+        "parent_net_profit": [
+          1,
+          36,
+          38
+        ],
+        "parent_equity": [
+          2,
+          23,
+          25
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_single_q3_pct": "8.07",
+      "single_q3_yoy_percentage_point_change": "0.75",
+      "ytd_yoy_percentage_point_change": "2.91"
+    },
+    "2023FY": {
+      "file": "600519_2023FY.pdf",
+      "report_period": "2023FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-03/1219506510.PDF",
+      "published_date": "2024-04-03",
+      "published_time": null,
+      "bytes": 3563819,
+      "sha256": "2125ff97a452ea79b0d784e2432f7d224b6aecc330b644b593477d69e22f4ed1",
+      "pages": 143,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2023-01-01",
+      "period_end": "2023-12-31",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "34.19",
+      "net_profit_parent_ytd_cny": "74734071550.75",
+      "equity_parent_period_end_cny": "215668571607.43",
+      "equity_parent_year_start_cny_in_same_report": "197480041239.46",
+      "simple_average_roe_derived_ratio": "0.361778155",
+      "simple_average_roe_derived_pct": "36.177816",
+      "simple_minus_weighted_percentage_points": "1.987816",
+      "raw_source_locations": {
+        "weighted_roe": [
+          5,
+          63,
+          64
+        ],
+        "parent_net_profit": [
+          5,
+          19,
+          22
+        ],
+        "parent_equity": [
+          5,
+          40,
+          43
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_previous_ytd_pct": "30.26",
+      "report_comparatives": {
+        "2022FY": {
+          "adjusted_roe_pct": "30.26",
+          "before_roe_pct": "30.26",
+          "adjusted_parent_net_profit_cny": "62717467870.12",
+          "before_parent_net_profit_cny": "62716443738.27",
+          "adjusted_parent_equity_cny": "197480041239.46",
+          "before_parent_equity_cny": "197506672396.00"
+        },
+        "2021FY": {
+          "adjusted_roe_pct": "29.89",
+          "before_roe_pct": "29.90"
+        }
+      },
+      "simple_average_with_pre_restatement_year_start_pct": "36.175484",
+      "old_unit_fixture_rounded_ratio": "0.361755"
+    },
+    "2024Q1": {
+      "file": "600519_2024Q1.pdf",
+      "report_period": "2024Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219875828.PDF",
+      "published_date": "2024-04-27",
+      "published_time": null,
+      "bytes": 380443,
+      "sha256": "b706e237e25ff54a0bde7070a13b019a5e1eec7f412eb9d0baf33e750a7c32e2",
+      "pages": 12,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2024-01-01",
+      "period_end": "2024-03-31",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "10.57",
+      "net_profit_parent_ytd_cny": "24065262374.15",
+      "equity_parent_period_end_cny": "239731785910.55",
+      "equity_parent_year_start_cny_in_same_report": "215668571607.43",
+      "simple_average_roe_derived_ratio": "0.105688377",
+      "simple_average_roe_derived_pct": "10.568838",
+      "simple_minus_weighted_percentage_points": "-0.001162",
+      "raw_source_locations": {
+        "weighted_roe": [
+          1,
+          35,
+          35
+        ],
+        "parent_net_profit": [
+          1,
+          28,
+          28
+        ],
+        "parent_equity": [
+          2,
+          7,
+          9
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "yoy_percentage_point_change": "0.57"
+    },
+    "2024H1": {
+      "file": "600519_2024H1.pdf",
+      "report_period": "2024H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-09/1220825189.PDF",
+      "published_date": "2024-08-09",
+      "published_time": null,
+      "bytes": 3058620,
+      "sha256": "898b37d6529d0042aa66461bae11b84a47f9337c2ff1d572155bfa71fca77c58",
+      "pages": 105,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2024-01-01",
+      "period_end": "2024-06-30",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "17.63",
+      "net_profit_parent_ytd_cny": "41695610983.37",
+      "equity_parent_period_end_cny": "218575608600.14",
+      "equity_parent_year_start_cny_in_same_report": "215668571607.43",
+      "simple_average_roe_derived_ratio": "0.192037627",
+      "simple_average_roe_derived_pct": "19.203763",
+      "simple_minus_weighted_percentage_points": "1.573763",
+      "raw_source_locations": {
+        "weighted_roe": [
+          5,
+          32,
+          32
+        ],
+        "parent_net_profit": [
+          5,
+          12,
+          12
+        ],
+        "parent_equity": [
+          5,
+          20,
+          20
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_previous_ytd_pct": "16.70"
+    },
+    "2024Q3": {
+      "file": "600519_2024Q3.pdf",
+      "report_period": "2024Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-10-26/1221523519.PDF",
+      "published_date": "2024-10-26",
+      "published_time": null,
+      "bytes": 511257,
+      "sha256": "ebeccbbe12b5b1a9dfa5ada16c956cba6fa30a6fb917f95856da16c1a719ce98",
+      "pages": 11,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2024-01-01",
+      "period_end": "2024-09-30",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "26.09",
+      "net_profit_parent_ytd_cny": "60827552118.51",
+      "equity_parent_period_end_cny": "237709455000.28",
+      "equity_parent_year_start_cny_in_same_report": "215668571607.43",
+      "simple_average_roe_derived_ratio": "0.268330393",
+      "simple_average_roe_derived_pct": "26.833039",
+      "simple_minus_weighted_percentage_points": "0.743039",
+      "raw_source_locations": {
+        "weighted_roe": [
+          2,
+          9,
+          12
+        ],
+        "parent_net_profit": [
+          1,
+          38,
+          39
+        ],
+        "parent_equity": [
+          2,
+          19,
+          20
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_single_q3_pct": "8.39",
+      "single_q3_yoy_percentage_point_change": "0.32",
+      "ytd_yoy_percentage_point_change": "1.27"
+    },
+    "2024FY": {
+      "file": "600519_2024FY.pdf",
+      "report_period": "2024FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "published_date": "2025-04-03",
+      "published_time": null,
+      "bytes": 3626217,
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+      "pages": 143,
+      "issuer_identity": "MATCHED_COVER",
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "period_basis": "YTD_CURRENT_COLUMN",
+      "issuer_weighted_roe_pct": "36.02",
+      "net_profit_parent_ytd_cny": "86228146421.62",
+      "equity_parent_period_end_cny": "233105984399.47",
+      "equity_parent_year_start_cny_in_same_report": "215668571607.43",
+      "simple_average_roe_derived_ratio": "0.384282688",
+      "simple_average_roe_derived_pct": "38.428269",
+      "simple_minus_weighted_percentage_points": "2.408269",
+      "raw_source_locations": {
+        "weighted_roe": [
+          5,
+          45,
+          46
+        ],
+        "parent_net_profit": [
+          5,
+          20,
+          21
+        ],
+        "parent_equity": [
+          5,
+          33,
+          34
+        ]
+      },
+      "supplier_roe_value": null,
+      "strict_pit_qualified": false,
+      "long_predicate": "UNKNOWN",
+      "issuer_weighted_previous_ytd_pct": "34.19"
+    }
+  },
+  "nonadditivity": [
+    {
+      "year": "2022",
+      "invalid_ytd_subtraction_pct": "7.34",
+      "issuer_disclosed_q3_pct": "7.32"
+    },
+    {
+      "year": "2023",
+      "invalid_ytd_subtraction_pct": "8.12",
+      "issuer_disclosed_q3_pct": "8.07"
+    },
+    {
+      "year": "2024",
+      "invalid_ytd_subtraction_pct": "8.46",
+      "issuer_disclosed_q3_pct": "8.39"
+    }
+  ]
+}
