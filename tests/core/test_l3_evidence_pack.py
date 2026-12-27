@@ -301,3 +301,16 @@ def test_isolated_portable_manifest_cli_rebuild_six_real_pdfs(tmp_path,monkeypat
     summary=ov.main(manifest=out,pdf_root=portable,results_path=tmp_path/'offline-result.json')
     assert summary['passed']==6 and summary['failed']==0
     out.unlink(); assert original.read_bytes()==frozen
+
+
+def test_offline_verifier_rejects_actual_extract_results(ov):
+    with pytest.raises(ValueError, match="不是可复验的 K3 原件清单"):
+        ov.main(manifest=K3 / "extract_results.json", pdf_root=REPO)
+
+
+def test_offline_verifier_rejects_empty_manifest(ov, tmp_path):
+    empty = tmp_path / "empty.json"
+    empty.write_text(json.dumps({"schema": "k3_evidence_manifest_v1", "points": []}), encoding="utf-8")
+    with pytest.raises(ValueError, match="不是可复验的 K3 原件清单"):
+        ov.main(manifest=empty, pdf_root=REPO, results_path=tmp_path / "result.json")
+    assert not (tmp_path / "result.json").exists()

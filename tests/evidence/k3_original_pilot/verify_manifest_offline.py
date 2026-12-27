@@ -10,7 +10,7 @@
 供应商值 recorded_only（离线不可重算——不复算、不冒充）。
 
 用法: python verify_manifest_offline.py [--manifest 路径] [--pdf-root 仓库根]
-退出码：全部 PASS=0；任一失败=1。
+退出码：全部 PASS=0；任一失败=1；输入清单非法=2。
 """
 import argparse
 import hashlib
@@ -39,8 +39,11 @@ def main(manifest=None, pdf_root=None, results_path=None) -> dict:
     manifest = Path(manifest) if manifest else DIR / "evidence_manifest.json"
     root = Path(pdf_root) if pdf_root else REPO
     m = json.loads(manifest.read_text(encoding="utf-8"))
+    if (not isinstance(m, dict) or m.get("schema") != "k3_evidence_manifest_v1"
+            or not isinstance(m.get("points"), list) or not m["points"]):
+        raise ValueError("不是可复验的 K3 原件清单：清单必须包含正确版本及至少一个点位")
     out_points = []
-    for p in m.get("points", []):
+    for p in m["points"]:
         if p.get("status") == "SELF_CHECK_FAILED":
             out_points.append({"key": p["key"], "status": "SELF_CHECK_FAILED",
                                "note": p.get("note")})
@@ -105,5 +108,8 @@ if __name__ == "__main__":
     ap.add_argument("--pdf-root", default=None, help="PDF 相对路径根（缺省=仓库根）")
     ap.add_argument("--results", default=None, help="结果输出路径")
     a = ap.parse_args()
-    s = main(manifest=a.manifest, pdf_root=a.pdf_root, results_path=a.results)
+    try:
+        s = main(manifest=a.manifest, pdf_root=a.pdf_root, results_path=a.results)
+    except ValueError as exc:
+        ap.error(str(exc))
     sys.exit(0 if s["failed"] == 0 else 1)
