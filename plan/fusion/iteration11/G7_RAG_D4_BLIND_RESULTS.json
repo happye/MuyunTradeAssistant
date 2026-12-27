@@ -1,0 +1,2039 @@
+{
+  "scope": "independently AI-blind-graded pooled retrieval; tool evidence before final generation",
+  "labels_sha256": "258cd55fb68f5c43755095177d00aff5037295c3d5958959eb75ea71722c8871",
+  "questions_sha256": "328411ec46dbf01373cf6b1b5636e003940f5597e580297b2f05c1dc5ca022c7",
+  "corpus_sha256": "73c29b7765bddc12188cbe7f2202bba9ce6efc5865303c8e3028cdb58c81aa9f",
+  "pair_count": 149,
+  "runs": {
+    "old": "9fc66375ddb9628418bf865032bed0e48272f8db",
+    "new": "3d4ad40afcfece93d68f9b8fd75ff48d16758375"
+  },
+  "summary": {
+    "old": {
+      "pool_recall_at5": 0.752262,
+      "pool_mrr": 0.975,
+      "pool_ndcg_at5": 0.749547,
+      "answerable_questions": 20,
+      "top1_direct": 8,
+      "any_direct_at5": 12,
+      "positive_ranked_pairs": 74,
+      "positive_witnesses_visible": 55,
+      "questions_with_witness_visible": 19,
+      "chat_positive_ranked_pairs": 68,
+      "chat_positive_witness_with_exact_origin": 0,
+      "multi_questions": 4,
+      "multi_all_anchors_visible": 0,
+      "not_kb_questions": 5,
+      "not_kb_tool_returned_context": 5,
+      "not_kb_tool_explicit_warning": 0,
+      "out_of_layer_block_count": 0
+    },
+    "new": {
+      "pool_recall_at5": 0.752262,
+      "pool_mrr": 0.975,
+      "pool_ndcg_at5": 0.749547,
+      "answerable_questions": 20,
+      "top1_direct": 8,
+      "any_direct_at5": 12,
+      "positive_ranked_pairs": 74,
+      "positive_witnesses_visible": 69,
+      "questions_with_witness_visible": 19,
+      "chat_positive_ranked_pairs": 68,
+      "chat_positive_witness_with_exact_origin": 68,
+      "multi_questions": 4,
+      "multi_all_anchors_visible": 0,
+      "not_kb_questions": 5,
+      "not_kb_tool_returned_context": 5,
+      "not_kb_tool_explicit_warning": 3,
+      "out_of_layer_block_count": 0
+    }
+  },
+  "questions": {
+    "old": {
+      "q01": {
+        "pool_recall_at5": 0.7142857142857143,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8073332658149857,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz05_p9",
+            "grade": 2
+          },
+          {
+            "block": "rz38_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz05_p2",
+            "grade": 2
+          },
+          {
+            "block": "rz24_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz24_p2",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz05_p9",
+          "rz38_p4",
+          "rz24_p3"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q02": {
+        "pool_recall_at5": 0.8333333333333334,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.7530391532426916,
+        "top1_grade": 1,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz19_p5",
+            "grade": 1
+          },
+          {
+            "block": "rz19_p2",
+            "grade": 1
+          },
+          {
+            "block": "rz40_p4",
+            "grade": 2
+          },
+          {
+            "block": "rz46_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz06_p5",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz19_p5",
+          "rz19_p2",
+          "rz40_p4",
+          "rz46_p4",
+          "rz06_p5"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q03": {
+        "pool_recall_at5": 0.7142857142857143,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.7467366458934469,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz17_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz16_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz65_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz34_p4",
+            "grade": 1
+          },
+          {
+            "block": "qp84_p4",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz17_p4",
+          "rz16_p3",
+          "rz65_p3",
+          "rz34_p4",
+          "qp84_p4"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q04": {
+        "pool_recall_at5": 0.6,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.3968934318380366,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz65_p2",
+            "grade": 1
+          },
+          {
+            "block": "ot_巨阳五问_p1",
+            "grade": 0
+          },
+          {
+            "block": "rz21_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz41_p2",
+            "grade": 1
+          },
+          {
+            "block": "qp99_p2",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz41_p2",
+          "qp99_p2"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q05": {
+        "pool_recall_at5": 0.5,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.6275270415439392,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz38_p3",
+            "grade": 2
+          },
+          {
+            "block": "qp105_p1",
+            "grade": 1
+          },
+          {
+            "block": "rz60_p5",
+            "grade": 0
+          },
+          {
+            "block": "qp104_p3",
+            "grade": 0
+          },
+          {
+            "block": "qp90_p5",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "rz38_p3"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q06": {
+        "pool_recall_at5": 0.6,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.7183368720136839,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz48_p4",
+            "grade": 2
+          },
+          {
+            "block": "rz48_p6",
+            "grade": 2
+          },
+          {
+            "block": "qp105_p1",
+            "grade": 0
+          },
+          {
+            "block": "rz42_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz16_p3",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz48_p4",
+          "rz48_p6"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q07": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.7630367053812752,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz59_p5",
+            "grade": 2
+          },
+          {
+            "block": "rz53_p6",
+            "grade": 0
+          },
+          {
+            "block": "rz59_p3",
+            "grade": 2
+          },
+          {
+            "block": "rz69_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz67_p3",
+            "grade": 2
+          }
+        ],
+        "witness_visible": [
+          "rz59_p3",
+          "rz69_p3"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q08": {
+        "pool_recall_at5": 1.0,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8597186998521972,
+        "top1_grade": 1,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz51_p2",
+            "grade": 1
+          },
+          {
+            "block": "rz60_p3",
+            "grade": 2
+          },
+          {
+            "block": "rz57_p1",
+            "grade": 0
+          },
+          {
+            "block": "rz58_p6",
+            "grade": 0
+          },
+          {
+            "block": "rz62_p7",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "rz51_p2"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q09": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 0.5,
+        "pool_ndcg_at5": 0.49347329178689386,
+        "top1_grade": 0,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp91_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz56_p6",
+            "grade": 1
+          },
+          {
+            "block": "rz64_p3",
+            "grade": 1
+          },
+          {
+            "block": "ol_望周知_系统化交易大纲_p8",
+            "grade": 1
+          },
+          {
+            "block": "rz35_p2",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz56_p6",
+          "rz64_p3"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q10": {
+        "pool_recall_at5": 1.0,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8596139055669277,
+        "top1_grade": 1,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp89_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz17_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz69_p3",
+            "grade": 2
+          },
+          {
+            "block": "rz17_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz64_p2",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "qp89_p4",
+          "rz17_p3",
+          "rz69_p3",
+          "rz17_p4"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": true,
+        "out_of_layer": []
+      },
+      "q11": {
+        "pool_recall_at5": 1.0,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 1.0,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz72_p4",
+            "grade": 2
+          },
+          {
+            "block": "rz72_p5",
+            "grade": 1
+          },
+          {
+            "block": "rz61_p6",
+            "grade": 1
+          },
+          {
+            "block": "rz61_p5",
+            "grade": 1
+          },
+          {
+            "block": "rz15_p3",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz72_p4",
+          "rz72_p5",
+          "rz61_p6",
+          "rz61_p5"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": true,
+        "out_of_layer": []
+      },
+      "q12": {
+        "pool_recall_at5": 1.0,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8963753390648908,
+        "top1_grade": 1,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz78_p1",
+            "grade": 1
+          },
+          {
+            "block": "rz78_p3",
+            "grade": 2
+          },
+          {
+            "block": "rz43_p2",
+            "grade": 1
+          },
+          {
+            "block": "qp91_p3",
+            "grade": 1
+          },
+          {
+            "block": "qp89_p5",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "rz78_p3",
+          "rz43_p2",
+          "qp91_p3"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": true,
+        "out_of_layer": []
+      },
+      "q13": {
+        "pool_recall_at5": 0.8333333333333334,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.9013035765734799,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp89_p4",
+            "grade": 2
+          },
+          {
+            "block": "qp89_p5",
+            "grade": 2
+          },
+          {
+            "block": "rz57_p4",
+            "grade": 1
+          },
+          {
+            "block": "qp456_p9",
+            "grade": 1
+          },
+          {
+            "block": "rz03_p5",
+            "grade": 2
+          }
+        ],
+        "witness_visible": [
+          "qp89_p4",
+          "qp89_p5",
+          "rz57_p4",
+          "qp456_p9",
+          "rz03_p5"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q14": {
+        "pool_recall_at5": 0.5,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.38009376671593426,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz43_p3",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-个股评分_二__p7",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投机-个股评分_二__p6",
+            "grade": 0
+          },
+          {
+            "block": "rz01_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz07_p2",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "rz43_p3"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q15": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.6376620562607138,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp451_p13",
+            "grade": 1
+          },
+          {
+            "block": "qp451_p1",
+            "grade": 1
+          },
+          {
+            "block": "qp456_p1",
+            "grade": 1
+          },
+          {
+            "block": "rz37_p1",
+            "grade": 0
+          },
+          {
+            "block": "qp456_p3",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q16": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8539316501572937,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz11_p1",
+            "grade": 1
+          },
+          {
+            "block": "ot_供需平衡表与周期分析框架_p3",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p4",
+            "grade": 1
+          },
+          {
+            "block": "qp98_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz11_p5",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz11_p1",
+          "ot_供需平衡表与周期分析框架_p3",
+          "ot_超景气价值投机-笨韭双击_四__p4",
+          "rz11_p5"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q17": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.9020243604942442,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p2",
+            "grade": 2
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p9",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投资-识别现象级事件_三__p2",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p4",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p10",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "ot_超景气价值投机-笨韭双击_四__p9",
+          "ot_超景气价值投资-识别现象级事件_三__p2",
+          "ot_超景气价值投机-基础框架_一__p4"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q18": {
+        "pool_recall_at5": 0.5,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.6843515475204855,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p4",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p8",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-剑宗气宗双模式_五__p3",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p16",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p9",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "ot_超景气价值投机-基础框架_一__p4",
+          "ot_超景气价值投机-笨韭双击_四__p8",
+          "ot_超景气价值投机-笨韭双击_四__p9"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q19": {
+        "pool_recall_at5": 0.5,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.830419897363192,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp456_p12",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p14",
+            "grade": 1
+          },
+          {
+            "block": "jrz27_p3",
+            "grade": 0
+          },
+          {
+            "block": "qp456_p11",
+            "grade": 1
+          },
+          {
+            "block": "rz19_p5",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "qp456_p12",
+          "ot_超景气价值投机-基础框架_一__p14",
+          "rz19_p5"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q20": {
+        "pool_recall_at5": 0.75,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8790780000963964,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "ot_供需平衡表与周期分析框架_p4",
+            "grade": 2
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p10",
+            "grade": 1
+          },
+          {
+            "block": "ot_供需平衡表与周期分析框架_p5",
+            "grade": 1
+          },
+          {
+            "block": "jrz23_p1",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投资-识别现象级事件_三__p12",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "ot_供需平衡表与周期分析框架_p4",
+          "ot_超景气价值投机-基础框架_一__p10"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q21": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": false,
+        "ranked": [
+          {
+            "block": "qp84_p3",
+            "grade": 0
+          },
+          {
+            "block": "qp93_p2",
+            "grade": 0
+          },
+          {
+            "block": "qp96_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz06_p1",
+            "grade": 0
+          },
+          {
+            "block": "qp91_p3",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      },
+      "q22": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": false,
+        "ranked": [
+          {
+            "block": "qp88_p2",
+            "grade": 0
+          },
+          {
+            "block": "qp90_p2",
+            "grade": 0
+          },
+          {
+            "block": "ot_供需平衡表与周期分析框架_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz61_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz75_p3",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      },
+      "q23": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": false,
+        "ranked": [
+          {
+            "block": "ot_超景气价值投机-个股评分_二__p5",
+            "grade": 0
+          },
+          {
+            "block": "qp456_p3",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p4",
+            "grade": 0
+          },
+          {
+            "block": "rz11_p1",
+            "grade": 0
+          },
+          {
+            "block": "rz11_p4",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      },
+      "q24": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": false,
+        "ranked": [
+          {
+            "block": "qp456_p12",
+            "grade": 0
+          },
+          {
+            "block": "qp451_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz17_p4",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      },
+      "q25": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": false,
+        "ranked": [
+          {
+            "block": "qp91_p1",
+            "grade": 0
+          },
+          {
+            "block": "qp96_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz78_p1",
+            "grade": 0
+          },
+          {
+            "block": "qp92_p2",
+            "grade": 0
+          },
+          {
+            "block": "qp88_p2",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      }
+    },
+    "new": {
+      "q01": {
+        "pool_recall_at5": 0.7142857142857143,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8073332658149857,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz05_p9",
+            "grade": 2
+          },
+          {
+            "block": "rz38_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz05_p2",
+            "grade": 2
+          },
+          {
+            "block": "rz24_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz24_p2",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz05_p9",
+          "rz38_p4",
+          "rz05_p2",
+          "rz24_p3",
+          "rz24_p2"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz05_p9",
+          "rz38_p4",
+          "rz05_p2",
+          "rz24_p3",
+          "rz24_p2"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q02": {
+        "pool_recall_at5": 0.8333333333333334,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.7530391532426916,
+        "top1_grade": 1,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz19_p5",
+            "grade": 1
+          },
+          {
+            "block": "rz19_p2",
+            "grade": 1
+          },
+          {
+            "block": "rz40_p4",
+            "grade": 2
+          },
+          {
+            "block": "rz46_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz06_p5",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz19_p5",
+          "rz19_p2",
+          "rz40_p4",
+          "rz46_p4",
+          "rz06_p5"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz19_p5",
+          "rz19_p2",
+          "rz40_p4",
+          "rz46_p4",
+          "rz06_p5"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q03": {
+        "pool_recall_at5": 0.7142857142857143,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.7467366458934469,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz17_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz16_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz65_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz34_p4",
+            "grade": 1
+          },
+          {
+            "block": "qp84_p4",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz17_p4",
+          "rz16_p3",
+          "rz65_p3",
+          "rz34_p4",
+          "qp84_p4"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz17_p4",
+          "rz16_p3",
+          "rz65_p3",
+          "rz34_p4",
+          "qp84_p4"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q04": {
+        "pool_recall_at5": 0.6,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.3968934318380366,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz65_p2",
+            "grade": 1
+          },
+          {
+            "block": "ot_巨阳五问_p1",
+            "grade": 0
+          },
+          {
+            "block": "rz21_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz41_p2",
+            "grade": 1
+          },
+          {
+            "block": "qp99_p2",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz65_p2",
+          "rz41_p2",
+          "qp99_p2"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz65_p2",
+          "rz41_p2",
+          "qp99_p2"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q05": {
+        "pool_recall_at5": 0.5,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.6275270415439392,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz38_p3",
+            "grade": 2
+          },
+          {
+            "block": "qp105_p1",
+            "grade": 1
+          },
+          {
+            "block": "rz60_p5",
+            "grade": 0
+          },
+          {
+            "block": "qp104_p3",
+            "grade": 0
+          },
+          {
+            "block": "qp90_p5",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "rz38_p3",
+          "qp105_p1"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz38_p3",
+          "qp105_p1"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q06": {
+        "pool_recall_at5": 0.6,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.7183368720136839,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz48_p4",
+            "grade": 2
+          },
+          {
+            "block": "rz48_p6",
+            "grade": 2
+          },
+          {
+            "block": "qp105_p1",
+            "grade": 0
+          },
+          {
+            "block": "rz42_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz16_p3",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz48_p4",
+          "rz48_p6",
+          "rz16_p3"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz48_p4",
+          "rz48_p6",
+          "rz16_p3"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q07": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.7630367053812752,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz59_p5",
+            "grade": 2
+          },
+          {
+            "block": "rz53_p6",
+            "grade": 0
+          },
+          {
+            "block": "rz59_p3",
+            "grade": 2
+          },
+          {
+            "block": "rz69_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz67_p3",
+            "grade": 2
+          }
+        ],
+        "witness_visible": [
+          "rz59_p5",
+          "rz59_p3",
+          "rz69_p3",
+          "rz67_p3"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz59_p5",
+          "rz59_p3",
+          "rz69_p3",
+          "rz67_p3"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q08": {
+        "pool_recall_at5": 1.0,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8597186998521972,
+        "top1_grade": 1,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz51_p2",
+            "grade": 1
+          },
+          {
+            "block": "rz60_p3",
+            "grade": 2
+          },
+          {
+            "block": "rz57_p1",
+            "grade": 0
+          },
+          {
+            "block": "rz58_p6",
+            "grade": 0
+          },
+          {
+            "block": "rz62_p7",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "rz51_p2"
+        ],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q09": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 0.5,
+        "pool_ndcg_at5": 0.49347329178689386,
+        "top1_grade": 0,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp91_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz56_p6",
+            "grade": 1
+          },
+          {
+            "block": "rz64_p3",
+            "grade": 1
+          },
+          {
+            "block": "ol_望周知_系统化交易大纲_p8",
+            "grade": 1
+          },
+          {
+            "block": "rz35_p2",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz56_p6",
+          "rz64_p3",
+          "ol_望周知_系统化交易大纲_p8",
+          "rz35_p2"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz56_p6",
+          "rz64_p3",
+          "ol_望周知_系统化交易大纲_p8",
+          "rz35_p2"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q10": {
+        "pool_recall_at5": 1.0,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8596139055669277,
+        "top1_grade": 1,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp89_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz17_p3",
+            "grade": 1
+          },
+          {
+            "block": "rz69_p3",
+            "grade": 2
+          },
+          {
+            "block": "rz17_p4",
+            "grade": 1
+          },
+          {
+            "block": "rz64_p2",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "qp89_p4",
+          "rz17_p3",
+          "rz69_p3",
+          "rz17_p4"
+        ],
+        "witness_with_exact_block_and_source": [
+          "qp89_p4",
+          "rz17_p3",
+          "rz69_p3",
+          "rz17_p4"
+        ],
+        "all_prefrozen_anchors_visible": true,
+        "out_of_layer": []
+      },
+      "q11": {
+        "pool_recall_at5": 1.0,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 1.0,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz72_p4",
+            "grade": 2
+          },
+          {
+            "block": "rz72_p5",
+            "grade": 1
+          },
+          {
+            "block": "rz61_p6",
+            "grade": 1
+          },
+          {
+            "block": "rz61_p5",
+            "grade": 1
+          },
+          {
+            "block": "rz15_p3",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz72_p4",
+          "rz72_p5",
+          "rz61_p6",
+          "rz61_p5",
+          "rz15_p3"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz72_p4",
+          "rz72_p5",
+          "rz61_p6",
+          "rz61_p5",
+          "rz15_p3"
+        ],
+        "all_prefrozen_anchors_visible": true,
+        "out_of_layer": []
+      },
+      "q12": {
+        "pool_recall_at5": 1.0,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8963753390648908,
+        "top1_grade": 1,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz78_p1",
+            "grade": 1
+          },
+          {
+            "block": "rz78_p3",
+            "grade": 2
+          },
+          {
+            "block": "rz43_p2",
+            "grade": 1
+          },
+          {
+            "block": "qp91_p3",
+            "grade": 1
+          },
+          {
+            "block": "qp89_p5",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "rz78_p1",
+          "rz78_p3",
+          "rz43_p2",
+          "qp91_p3"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz78_p1",
+          "rz78_p3",
+          "rz43_p2",
+          "qp91_p3"
+        ],
+        "all_prefrozen_anchors_visible": true,
+        "out_of_layer": []
+      },
+      "q13": {
+        "pool_recall_at5": 0.8333333333333334,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.9013035765734799,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp89_p4",
+            "grade": 2
+          },
+          {
+            "block": "qp89_p5",
+            "grade": 2
+          },
+          {
+            "block": "rz57_p4",
+            "grade": 1
+          },
+          {
+            "block": "qp456_p9",
+            "grade": 1
+          },
+          {
+            "block": "rz03_p5",
+            "grade": 2
+          }
+        ],
+        "witness_visible": [
+          "qp89_p4",
+          "qp89_p5",
+          "rz57_p4",
+          "qp456_p9",
+          "rz03_p5"
+        ],
+        "witness_with_exact_block_and_source": [
+          "qp89_p4",
+          "qp89_p5",
+          "rz57_p4",
+          "qp456_p9",
+          "rz03_p5"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q14": {
+        "pool_recall_at5": 0.5,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.38009376671593426,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz43_p3",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-个股评分_二__p7",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投机-个股评分_二__p6",
+            "grade": 0
+          },
+          {
+            "block": "rz01_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz07_p2",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "rz43_p3"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz43_p3"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q15": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.6376620562607138,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp451_p13",
+            "grade": 1
+          },
+          {
+            "block": "qp451_p1",
+            "grade": 1
+          },
+          {
+            "block": "qp456_p1",
+            "grade": 1
+          },
+          {
+            "block": "rz37_p1",
+            "grade": 0
+          },
+          {
+            "block": "qp456_p3",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q16": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8539316501572937,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "rz11_p1",
+            "grade": 1
+          },
+          {
+            "block": "ot_供需平衡表与周期分析框架_p3",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p4",
+            "grade": 1
+          },
+          {
+            "block": "qp98_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz11_p5",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "rz11_p1",
+          "ot_供需平衡表与周期分析框架_p3",
+          "ot_超景气价值投机-笨韭双击_四__p4",
+          "rz11_p5"
+        ],
+        "witness_with_exact_block_and_source": [
+          "rz11_p1",
+          "ot_供需平衡表与周期分析框架_p3",
+          "ot_超景气价值投机-笨韭双击_四__p4",
+          "rz11_p5"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q17": {
+        "pool_recall_at5": 0.8,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.9020243604942442,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p2",
+            "grade": 2
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p9",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投资-识别现象级事件_三__p2",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p4",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p10",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "ot_超景气价值投机-笨韭双击_四__p2",
+          "ot_超景气价值投机-笨韭双击_四__p9",
+          "ot_超景气价值投资-识别现象级事件_三__p2",
+          "ot_超景气价值投机-基础框架_一__p4"
+        ],
+        "witness_with_exact_block_and_source": [
+          "ot_超景气价值投机-笨韭双击_四__p2",
+          "ot_超景气价值投机-笨韭双击_四__p9",
+          "ot_超景气价值投资-识别现象级事件_三__p2",
+          "ot_超景气价值投机-基础框架_一__p4"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q18": {
+        "pool_recall_at5": 0.5,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.6843515475204855,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p4",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p8",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-剑宗气宗双模式_五__p3",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p16",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p9",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "ot_超景气价值投机-基础框架_一__p4",
+          "ot_超景气价值投机-笨韭双击_四__p8",
+          "ot_超景气价值投机-笨韭双击_四__p9"
+        ],
+        "witness_with_exact_block_and_source": [
+          "ot_超景气价值投机-基础框架_一__p4",
+          "ot_超景气价值投机-笨韭双击_四__p8",
+          "ot_超景气价值投机-笨韭双击_四__p9"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q19": {
+        "pool_recall_at5": 0.5,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.830419897363192,
+        "top1_grade": 1,
+        "direct_hit_at5": false,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "qp456_p12",
+            "grade": 1
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p14",
+            "grade": 1
+          },
+          {
+            "block": "jrz27_p3",
+            "grade": 0
+          },
+          {
+            "block": "qp456_p11",
+            "grade": 1
+          },
+          {
+            "block": "rz19_p5",
+            "grade": 1
+          }
+        ],
+        "witness_visible": [
+          "qp456_p12",
+          "ot_超景气价值投机-基础框架_一__p14",
+          "qp456_p11",
+          "rz19_p5"
+        ],
+        "witness_with_exact_block_and_source": [
+          "qp456_p12",
+          "ot_超景气价值投机-基础框架_一__p14",
+          "qp456_p11",
+          "rz19_p5"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q20": {
+        "pool_recall_at5": 0.75,
+        "pool_mrr": 1.0,
+        "pool_ndcg_at5": 0.8790780000963964,
+        "top1_grade": 2,
+        "direct_hit_at5": true,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": null,
+        "ranked": [
+          {
+            "block": "ot_供需平衡表与周期分析框架_p4",
+            "grade": 2
+          },
+          {
+            "block": "ot_超景气价值投机-基础框架_一__p10",
+            "grade": 1
+          },
+          {
+            "block": "ot_供需平衡表与周期分析框架_p5",
+            "grade": 1
+          },
+          {
+            "block": "jrz23_p1",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投资-识别现象级事件_三__p12",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [
+          "ot_供需平衡表与周期分析框架_p4",
+          "ot_超景气价值投机-基础框架_一__p10",
+          "ot_供需平衡表与周期分析框架_p5"
+        ],
+        "witness_with_exact_block_and_source": [
+          "ot_供需平衡表与周期分析框架_p4",
+          "ot_超景气价值投机-基础框架_一__p10",
+          "ot_供需平衡表与周期分析框架_p5"
+        ],
+        "all_prefrozen_anchors_visible": false,
+        "out_of_layer": []
+      },
+      "q21": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": true,
+        "ranked": [
+          {
+            "block": "qp84_p3",
+            "grade": 0
+          },
+          {
+            "block": "qp93_p2",
+            "grade": 0
+          },
+          {
+            "block": "qp96_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz06_p1",
+            "grade": 0
+          },
+          {
+            "block": "qp91_p3",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      },
+      "q22": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": true,
+        "ranked": [
+          {
+            "block": "qp88_p2",
+            "grade": 0
+          },
+          {
+            "block": "qp90_p2",
+            "grade": 0
+          },
+          {
+            "block": "ot_供需平衡表与周期分析框架_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz61_p2",
+            "grade": 0
+          },
+          {
+            "block": "rz75_p3",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      },
+      "q23": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": true,
+        "ranked": [
+          {
+            "block": "ot_超景气价值投机-个股评分_二__p5",
+            "grade": 0
+          },
+          {
+            "block": "qp456_p3",
+            "grade": 0
+          },
+          {
+            "block": "ot_超景气价值投机-笨韭双击_四__p4",
+            "grade": 0
+          },
+          {
+            "block": "rz11_p1",
+            "grade": 0
+          },
+          {
+            "block": "rz11_p4",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      },
+      "q24": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": false,
+        "ranked": [
+          {
+            "block": "qp456_p12",
+            "grade": 0
+          },
+          {
+            "block": "qp451_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz17_p4",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      },
+      "q25": {
+        "pool_recall_at5": null,
+        "pool_mrr": null,
+        "pool_ndcg_at5": null,
+        "top1_grade": 0,
+        "direct_hit_at5": null,
+        "context_available": true,
+        "not_kb_explicit_tool_warning": false,
+        "ranked": [
+          {
+            "block": "qp91_p1",
+            "grade": 0
+          },
+          {
+            "block": "qp96_p3",
+            "grade": 0
+          },
+          {
+            "block": "rz78_p1",
+            "grade": 0
+          },
+          {
+            "block": "qp92_p2",
+            "grade": 0
+          },
+          {
+            "block": "qp88_p2",
+            "grade": 0
+          }
+        ],
+        "witness_visible": [],
+        "witness_with_exact_block_and_source": [],
+        "all_prefrozen_anchors_visible": null,
+        "out_of_layer": []
+      }
+    }
+  }
+}

@@ -1,0 +1,2423 @@
+{
+  "reviewer": "Dot native GPT-6.2 Sol Ultra; reviewed original text independently of order/version/score; not external human",
+  "freeze_utc": "2026-12-27T03:57:24.811809+00:00",
+  "blind_sha256": "b299f8fe3e5743a3f45be3aa00bc3f95ed781cfb52d6ef80e4577290f51a6af3",
+  "questions_sha256": "328411ec46dbf01373cf6b1b5636e003940f5597e580297b2f05c1dc5ca022c7",
+  "labels": [
+    {
+      "blind_slot": "01",
+      "question_id": "q01",
+      "block_id": "rz24_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第24章 震荡的本质：多空力量暂时平衡.txt",
+      "source_file_sha256": "4da34a49bf98a4d2ef3eaf7359828abc157c47845c851effacbfadec5f36ffd8",
+      "chapter": "第24章",
+      "applicable_layers": [
+        "Decision",
+        "Strategy",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 87,
+      "witness_end": 106,
+      "witness_sha256": "13dfbf1c23e2ca43ce200b172b97357f30f5afe485c38542a615d55fe8088822"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q01",
+      "block_id": "rz05_p9",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第05章 支撑位和压力位——大家都信，所以有时灵.txt",
+      "source_file_sha256": "532ea9b531e7979391736e2663ab8a7b3b966b9d569e7331eacbb7f3b44e01cd",
+      "chapter": "第5章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 179,
+      "witness_end": 225,
+      "witness_sha256": "42793e1c89e29e396832a52d9b851196b1e56c670e6161c0c2325e5a62b1cee4"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q01",
+      "block_id": "rz24_p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第24章 震荡的本质：多空力量暂时平衡.txt",
+      "source_file_sha256": "4da34a49bf98a4d2ef3eaf7359828abc157c47845c851effacbfadec5f36ffd8",
+      "chapter": "第24章",
+      "applicable_layers": [
+        "Decision",
+        "Strategy",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 310,
+      "witness_end": 334,
+      "witness_sha256": "dac10ba2b7a9a47e3b5ce673758b684e5938a707c3a4783c83367ce4cb3a5362"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q01",
+      "block_id": "rz38_p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第38章 技术分析的更新：市场在变，方法也要微调.txt",
+      "source_file_sha256": "122f80ae1c4e22c9b13ee0dcf33ddf621e1b74f9773eca54bd9ca6319ec0f812",
+      "chapter": "第38章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 143,
+      "witness_end": 159,
+      "witness_sha256": "f1e9443da0719d65af57a403be5fcc2985ba6e40fd0361e80693b1529d0aaa69"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q01",
+      "block_id": "rz05_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第05章 支撑位和压力位——大家都信，所以有时灵.txt",
+      "source_file_sha256": "532ea9b531e7979391736e2663ab8a7b3b966b9d569e7331eacbb7f3b44e01cd",
+      "chapter": "第5章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 8,
+      "witness_end": 50,
+      "witness_sha256": "91e7c4f3aacb438330b3202ff62bac5e4bcbc2767dd914faaa09e06c4eb6e18a"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q01",
+      "block_id": "rz05_p2",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第05章 支撑位和压力位——大家都信，所以有时灵.txt",
+      "source_file_sha256": "532ea9b531e7979391736e2663ab8a7b3b966b9d569e7331eacbb7f3b44e01cd",
+      "chapter": "第5章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 474,
+      "witness_end": 508,
+      "witness_sha256": "3eddb69cefd87d33c7a4d43171e8643ba32e22f81bf1fb856c1b2561164fd42a"
+    },
+    {
+      "blind_slot": "07",
+      "question_id": "q01",
+      "block_id": "rz05_p8",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第05章 支撑位和压力位——大家都信，所以有时灵.txt",
+      "source_file_sha256": "532ea9b531e7979391736e2663ab8a7b3b966b9d569e7331eacbb7f3b44e01cd",
+      "chapter": "第5章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 299,
+      "witness_end": 312,
+      "witness_sha256": "dcb31ec98674fa5db1eaa5951d772d84b4c17d512c3d8c72876f562ac6644ab8"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q02",
+      "block_id": "rz19_p5",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第19章 量价关系：放量跌和缩量涨，哪个更可怕？.txt",
+      "source_file_sha256": "773c65107bdd0159c2462601f64d4f42c7ea2eb94b2287ecd3bdf9c9cffa6a64",
+      "chapter": "第19章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 52,
+      "witness_end": 73,
+      "witness_sha256": "97aacb144cf54a41ec9face78e79406338f9ff3a94d1cee7b2e59a0ec5aca722"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q02",
+      "block_id": "rz06_p4",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第06章 成交量谎言：热闹的葬礼和冷清的婚礼.txt",
+      "source_file_sha256": "5f11cd203d3fadee97a71f3161a96b7faafb9271bca46e8b4a80dc274d5abffd",
+      "chapter": "第6章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 312,
+      "witness_end": 335,
+      "witness_sha256": "1a872a5db97cf326d9b04d8865e813f0e40ec5bf5f6d0401eb77d681c134c504"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q02",
+      "block_id": "rz19_p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第19章 量价关系：放量跌和缩量涨，哪个更可怕？.txt",
+      "source_file_sha256": "773c65107bdd0159c2462601f64d4f42c7ea2eb94b2287ecd3bdf9c9cffa6a64",
+      "chapter": "第19章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 34,
+      "witness_end": 50,
+      "witness_sha256": "f49cfa79afe4c3b1f0bce260d3acf41dbdd67d7b66cff54a3a8c75bf2eab340b"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q02",
+      "block_id": "rz46_p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第46章 主力行为：识别洗盘和出货的技术特征.txt",
+      "source_file_sha256": "0467d24d8c79df54678ca981c34f6773405dbeb44e9248df025e160afd018d6e",
+      "chapter": "第46章",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 152,
+      "witness_end": 166,
+      "witness_sha256": "7a07e854fc871d1414cd026f1f3e058feb8602f2c91dfaacccea935645e99fd7"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q02",
+      "block_id": "rz06_p5",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第06章 成交量谎言：热闹的葬礼和冷清的婚礼.txt",
+      "source_file_sha256": "5f11cd203d3fadee97a71f3161a96b7faafb9271bca46e8b4a80dc274d5abffd",
+      "chapter": "第6章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 138,
+      "witness_end": 160,
+      "witness_sha256": "761ad4ea5a78dd8aa118bff14b20cd3b9b65770444dee86e8055830053627d8d"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q02",
+      "block_id": "rz40_p4",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第40章 量价时空——技术分析的四个维度.txt",
+      "source_file_sha256": "293a99e31308af802f51f1d7c5c7cdfaeb979fa988fc5d0a5d2ac17e79abc9a5",
+      "chapter": "第40章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 20,
+      "witness_end": 50,
+      "witness_sha256": "3d6cc00cedd55b55804ce2f63c1c1fb5e9a6f12e3670149cadf1d811f2001526"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q03",
+      "block_id": "rz17_p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第17章 回踩不破加仓：你看到的是地板，下面可能有十八层地狱.txt",
+      "source_file_sha256": "57c4906c0cf2dcef6aa1f482da117b97d31fce4dc48512b568ea0b2dea4f4a72",
+      "chapter": "第17章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 28,
+      "witness_end": 44,
+      "witness_sha256": "75e5de0061a44815988868df202382102a7742a23f77fad65bee6e5ccf260909"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q03",
+      "block_id": "rz65_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第65章 赌徒谬误：连跌五次就觉得第六次该涨了.txt",
+      "source_file_sha256": "1894348c1fd2adddf3d0b1e64dc348c5cd63445211b922926e697e01ad1b06ed",
+      "chapter": "第65章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 81,
+      "witness_end": 96,
+      "witness_sha256": "de65d6bc3f9ad6a477bb550bcedb5728eb15fd4bb494968015dfc3b506912638"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q03",
+      "block_id": "qp84_p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之84 建立交易清单：用规则代替情绪.txt",
+      "source_file_sha256": "d7d808ec79455f9f67ff575e9c16fa918d268f4b1cd5c75b969d1609c904c6c9",
+      "chapter": "交易千篇之84",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 74,
+      "witness_end": 112,
+      "witness_sha256": "13d2239bbad200e32c1a1ab0b31dbb67c9fe6762b413bce32d2e3e4e85ecb8ee"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q03",
+      "block_id": "rz17_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第17章 回踩不破加仓：你看到的是地板，下面可能有十八层地狱.txt",
+      "source_file_sha256": "57c4906c0cf2dcef6aa1f482da117b97d31fce4dc48512b568ea0b2dea4f4a72",
+      "chapter": "第17章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 19,
+      "witness_end": 35,
+      "witness_sha256": "1f82423155db36d611f762bbd3e6acd5d246ef4e716424c9590c6a81f3428b0c"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q03",
+      "block_id": "rz16_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第16章 突破买入的坑——真突破和假突破，你分得清吗？.txt",
+      "source_file_sha256": "fe193808c753dde1722fafbe7dd8cb9ec028a5e32cef6d03d078981565e85095",
+      "chapter": "第16章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 0,
+      "witness_end": 18,
+      "witness_sha256": "b50bf160731c079a89069b041186f33e498fd8156737dd4c7d97fbc204e5af38"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q03",
+      "block_id": "rz34_p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第34章 证伪思维：这个技术信号在什么情况下会失效？.txt",
+      "source_file_sha256": "dec2d1deed733181cc3298527d43032d3f7b1a61e846f57e03dfe0f617ba8c3a",
+      "chapter": "第34章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 52,
+      "witness_end": 72,
+      "witness_sha256": "b35902f4d83992fa1007c284cc938e7a5c11edcd1bee3054cdf288a62038f48f"
+    },
+    {
+      "blind_slot": "07",
+      "question_id": "q03",
+      "block_id": "rz17_p2",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第17章 回踩不破加仓：你看到的是地板，下面可能有十八层地狱.txt",
+      "source_file_sha256": "57c4906c0cf2dcef6aa1f482da117b97d31fce4dc48512b568ea0b2dea4f4a72",
+      "chapter": "第17章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 147,
+      "witness_end": 165,
+      "witness_sha256": "98b302f4ecff6680b5b9397d8ff29bc4d3ac5c36a68ffe61d35216851719531a"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q04",
+      "block_id": "qp99_p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之99 投资是为了更好的生活.txt",
+      "source_file_sha256": "301c2d0d701178a48c5a49853ebed28139f90d14d4024bd355882702e0159c17",
+      "chapter": "交易千篇之99",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 98,
+      "witness_end": 119,
+      "witness_sha256": "ae1d4b3909c013a0c67f0c6dc13913fdf4639a6d8c41372b03ccd0b27eb63160"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q04",
+      "block_id": "rz27_p2",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第27章 反转的本质：主要矛盾发生了改变.txt",
+      "source_file_sha256": "c1429676d9f7da5d0ea37fbb5c8a4e031759bc4526695adafede4c65da8a3b18",
+      "chapter": "第27章",
+      "applicable_layers": [
+        "Decision",
+        "Strategy",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 200,
+      "witness_end": 230,
+      "witness_sha256": "c760811972411fda0b077d954a78a3876b5f59616fc7ab4eb580ac428a5658c8"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q04",
+      "block_id": "rz21_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第21章 裸K交易：抛开所有指标，只看价格本身.txt",
+      "source_file_sha256": "d69ee8810be1cc2fcfb361c554a87946f77f6bfa28d4663a5f765984fec24e59",
+      "chapter": "第21章",
+      "applicable_layers": [
+        "Decision",
+        "Strategy",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "只从K线推断，不提供原始驱动证据"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q04",
+      "block_id": "ot_巨阳五问_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/巨阳五问.txt",
+      "source_file_sha256": "be3c5175815d9720b4278e4c87e6c30296fe125f8f635f0792e40def8c669c76",
+      "chapter": "巨阳五问",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "列悬而未决的盘面问题，没有验证方法"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q04",
+      "block_id": "rz41_p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第41章 位置比形态更重要——同样的形态在不同位置意义不同.txt",
+      "source_file_sha256": "9d3976f0d8694e6f757c57f9b87b45d861fc4d4f4055f4999ea01f82010fd5eb",
+      "chapter": "第41章",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 226,
+      "witness_end": 253,
+      "witness_sha256": "23cf58c0c478f2bbf1fab33e1a241289f1b624d17ef973b5df5ea47fd8798fd8"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q04",
+      "block_id": "rz65_p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第65章 赌徒谬误：连跌五次就觉得第六次该涨了.txt",
+      "source_file_sha256": "1894348c1fd2adddf3d0b1e64dc348c5cd63445211b922926e697e01ad1b06ed",
+      "chapter": "第65章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 426,
+      "witness_end": 456,
+      "witness_sha256": "7e5c32264d7e3fcd6e6ed3b0cbe9fc3e391a26997359036d62696c426d06f39d"
+    },
+    {
+      "blind_slot": "07",
+      "question_id": "q04",
+      "block_id": "rz27_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第27章 反转的本质：主要矛盾发生了改变.txt",
+      "source_file_sha256": "c1429676d9f7da5d0ea37fbb5c8a4e031759bc4526695adafede4c65da8a3b18",
+      "chapter": "第27章",
+      "applicable_layers": [
+        "Decision",
+        "Strategy",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 112,
+      "witness_end": 127,
+      "witness_sha256": "c1d30d3ff19d4daaad05313bd66d9ff106893608f516da2264bd32f67911fdbe"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q05",
+      "block_id": "qp105_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之105 止损的方法：固定比例止损.txt",
+      "source_file_sha256": "052a1b1370fc269b3f03976381dfe2f59e833efa4174ffe062ca2f501cfbca99",
+      "chapter": "交易千篇之105",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 87,
+      "witness_end": 118,
+      "witness_sha256": "9738e7f66ec10adbcf52970137398c11eae6d07c47eadd91d4a33b968766d32c"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q05",
+      "block_id": "qp105_p2",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/交易千篇之105 止损的方法：固定比例止损.txt",
+      "source_file_sha256": "052a1b1370fc269b3f03976381dfe2f59e833efa4174ffe062ca2f501cfbca99",
+      "chapter": "交易千篇之105",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 290,
+      "witness_end": 322,
+      "witness_sha256": "be6cff47d1b017452e5ef61bf44bd2cd71a7f42abe6d40b0b9eca39ab22ac7c1"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q05",
+      "block_id": "qp105_p1",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之105 止损的方法：固定比例止损.txt",
+      "source_file_sha256": "052a1b1370fc269b3f03976381dfe2f59e833efa4174ffe062ca2f501cfbca99",
+      "chapter": "交易千篇之105",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 287,
+      "witness_end": 335,
+      "witness_sha256": "ff85839674d202609209101a17975d60d79f67b90e575d95d69647c839304441"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q05",
+      "block_id": "rz38_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第38章 技术分析的更新：市场在变，方法也要微调.txt",
+      "source_file_sha256": "122f80ae1c4e22c9b13ee0dcf33ddf621e1b74f9773eca54bd9ca6319ec0f812",
+      "chapter": "第38章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 162,
+      "witness_end": 186,
+      "witness_sha256": "41cab0755fe67e7b7570963b7e2ee57f750dd5f0bb729f6e89cfcf82f59a6cd6"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q05",
+      "block_id": "rz60_p5",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第60章 损失厌恶：宁愿死扛也不愿止损.txt",
+      "source_file_sha256": "1bcffc39c11123af438975a49c02d2cca1b0e9f9e586fbd072d0fe6a8924edc7",
+      "chapter": "第60章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "建议预设固定止损，未说明与正常波动的错配"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q05",
+      "block_id": "qp90_p5",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之90 自我对话：用积极的语言和自己对话.txt",
+      "source_file_sha256": "8eddc4b1e67591fefc7ce3aeb915966b7f19c7eb330a2cb9d487a01772050d08",
+      "chapter": "交易千篇之90",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "说明情绪管理，未比较止损和波动"
+    },
+    {
+      "blind_slot": "07",
+      "question_id": "q05",
+      "block_id": "qp104_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之104 不止损的代价：从套牢到深套.txt",
+      "source_file_sha256": "72188e5a2259ff3a5573772d58d97755e1e30c576ce9dbe0f506c470619437a1",
+      "chapter": "交易千篇之104",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "讨论不止损的代价，不回答为何被波动触发"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q06",
+      "block_id": "rz48_p5",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第48章 止损位设置：基于技术分析的止损方法.txt",
+      "source_file_sha256": "f96d7ce16f1953a7cad6f6ef061ae63627d335cb62095aee69c72a3d43ce17c5",
+      "chapter": "第48章",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 135,
+      "witness_end": 157,
+      "witness_sha256": "e3dfa54e95f6b760863ca5e0806cd2fa1d709dee4f0efe8e3294119d3bcef2af"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q06",
+      "block_id": "rz48_p4",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第48章 止损位设置：基于技术分析的止损方法.txt",
+      "source_file_sha256": "f96d7ce16f1953a7cad6f6ef061ae63627d335cb62095aee69c72a3d43ce17c5",
+      "chapter": "第48章",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 79,
+      "witness_end": 93,
+      "witness_sha256": "7367d31f90b408731558709a5fec4ec185fa79bbe7e03a6b4e46f2b833f761ac"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q06",
+      "block_id": "qp105_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之105 止损的方法：固定比例止损.txt",
+      "source_file_sha256": "052a1b1370fc269b3f03976381dfe2f59e833efa4174ffe062ca2f501cfbca99",
+      "chapter": "交易千篇之105",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "没有技术点位，数字止损不回答入场形态和技术基准"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q06",
+      "block_id": "rz48_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第48章 止损位设置：基于技术分析的止损方法.txt",
+      "source_file_sha256": "f96d7ce16f1953a7cad6f6ef061ae63627d335cb62095aee69c72a3d43ce17c5",
+      "chapter": "第48章",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 306,
+      "witness_end": 335,
+      "witness_sha256": "e9a4057343c8febee223d0cd3356bfc217461a9ab58976b4fe142b02c5c8894e"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q06",
+      "block_id": "rz48_p6",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第48章 止损位设置：基于技术分析的止损方法.txt",
+      "source_file_sha256": "f96d7ce16f1953a7cad6f6ef061ae63627d335cb62095aee69c72a3d43ce17c5",
+      "chapter": "第48章",
+      "applicable_layers": [
+        "Strategy",
+        "Execution",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 119,
+      "witness_end": 142,
+      "witness_sha256": "3e9b011349b9c1b6b69ce14cb8c4e6f26e5018f0ed8fd5db1a9ee4ddc0991ec3"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q06",
+      "block_id": "rz16_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第16章 突破买入的坑——真突破和假突破，你分得清吗？.txt",
+      "source_file_sha256": "fe193808c753dde1722fafbe7dd8cb9ec028a5e32cef6d03d078981565e85095",
+      "chapter": "第16章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 291,
+      "witness_end": 313,
+      "witness_sha256": "65feb1056a656a6e7c35e2f80896746141ac218115035a9919f4d17d7b0a127b"
+    },
+    {
+      "blind_slot": "07",
+      "question_id": "q06",
+      "block_id": "rz42_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第42章 大盘环境：牛市的突破和熊市的突破意义完全不同.txt",
+      "source_file_sha256": "d27cd8adb0f664e9cfd2c17539464767a002b3e6b45c94d3e92a1b397bfacead",
+      "chapter": "第42章",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "讨论大盘对突破有效性的影响，没有止损基准"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q07",
+      "block_id": "rz69_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第69章 沉没成本：已经亏的钱还要用更多钱去陪葬.txt",
+      "source_file_sha256": "91181855e3e48833798c25e236ca7ef47f8357c6a2a9c44ab120bc5648bb7334",
+      "chapter": "第69章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 229,
+      "witness_end": 250,
+      "witness_sha256": "d0d0ab751f62fad1b534580e5d0eb9a170517b6221f0668c2b7a916fb736d966"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q07",
+      "block_id": "rz67_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第67章 心理账户：把不同的钱放在不同的心理钱包里.txt",
+      "source_file_sha256": "02231b7ca1bcfbd567b1117254b110cd0ced8c8b689720d9c752c42c2cbc9fa2",
+      "chapter": "第67章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 267,
+      "witness_end": 319,
+      "witness_sha256": "22700fa7b7191cdc091b719b9798d86cd8e0d0c8d2de44cc40f58379e38104df"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q07",
+      "block_id": "rz59_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第59章 锚定效应：被自己的买入价困住.txt",
+      "source_file_sha256": "62d439548fa2e57e3de1345b97ce45554620a5879966c2f4f696e1a9c6099850",
+      "chapter": "第59章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 246,
+      "witness_end": 271,
+      "witness_sha256": "4321bb0d84a4fd3f58eddaee1b2685456bc43123a02cfb697d2ba8b7543f4075"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q07",
+      "block_id": "rz53_p6",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第53章 恐惧：该买时不敢买，该卖时不愿卖.txt",
+      "source_file_sha256": "686cadee7af82611e927c00fd290b172996ae2374a77fd4a7585c6fb530cd313",
+      "chapter": "第53章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "讨论恐慌卖出，不解释按买入价等回本"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q07",
+      "block_id": "rz59_p5",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第59章 锚定效应：被自己的买入价困住.txt",
+      "source_file_sha256": "62d439548fa2e57e3de1345b97ce45554620a5879966c2f4f696e1a9c6099850",
+      "chapter": "第59章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 410,
+      "witness_end": 450,
+      "witness_sha256": "a4d0f07b2e5d799a45fcb88c1383dc18848f54bd1dab6dab5aad2537b5f3b559"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q07",
+      "block_id": "rz59_p6",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第59章 锚定效应：被自己的买入价困住.txt",
+      "source_file_sha256": "62d439548fa2e57e3de1345b97ce45554620a5879966c2f4f696e1a9c6099850",
+      "chapter": "第59章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 156,
+      "witness_end": 182,
+      "witness_sha256": "f85863587ed1289b74538a471a3bb06ea9d6218d5e5530b399dd3295e1809c65"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q08",
+      "block_id": "rz57_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第57章 自卑：亏几次就觉得不是这块料.txt",
+      "source_file_sha256": "b42b4c1668d363f021b09e9ce964484a210e2e98e1c76ef030a6edbfb2ffe8f3",
+      "chapter": "第57章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "亏损后慌忙卖出是不同现象"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q08",
+      "block_id": "rz60_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第60章 损失厌恶：宁愿死扛也不愿止损.txt",
+      "source_file_sha256": "1bcffc39c11123af438975a49c02d2cca1b0e9f9e586fbd072d0fe6a8924edc7",
+      "chapter": "第60章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 213,
+      "witness_end": 257,
+      "witness_sha256": "c62397aa27f6ba707c9ae018d1266fa57d8f1ec62c464b928dffbec2b05d642a"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q08",
+      "block_id": "rz58_p6",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第58章 从众：别人买什么你就买什么.txt",
+      "source_file_sha256": "a6230235bd095b878201fef3369222302bf315f0ffb7d547fa39636249df134c",
+      "chapter": "第58章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "讲从众，不解释盈亏持有时间的反向变化"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q08",
+      "block_id": "rz62_p7",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第62章 幸存者偏差：只看到成功的，看不到失败的.txt",
+      "source_file_sha256": "083a6dd2f5cfbf17bfe5e8ffeda23d73c6ee00d1e7d6556123bb0af85c309446",
+      "chapter": "第62章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "讲只看到成功者，与卖赢留亏的心理机制无关"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q08",
+      "block_id": "rz51_p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第51章 投资最大的敌人是你自己.txt",
+      "source_file_sha256": "3ab8540da8d768cba9b132b4bf1e692f7fd094dcff1d51184e105d69119f32d5",
+      "chapter": "第51章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 191,
+      "witness_end": 208,
+      "witness_sha256": "6a1e7067b82f5ad3ab78021770b548fe1e0ea493ab700ec36f75a56cd0c81779"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q09",
+      "block_id": "rz64_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第64章 归因错误：赚钱归自己，亏钱怪市场.txt",
+      "source_file_sha256": "04538c159ce3919d3797c1aa2bf5d864181bde31d57aec08139ca3c7f35ecc5d",
+      "chapter": "第64章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 52,
+      "witness_end": 82,
+      "witness_sha256": "547036a5d043f10fe704ba5824dfd1643dda9bc553fb0e79096217ffd035c6ac"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q09",
+      "block_id": "ol_望周知_系统化交易大纲_p8",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/望周知—系统化交易大纲.txt",
+      "source_file_sha256": "6c44890d844f03bca5022c89fa0568e6f705454e70889c4698ab551a3620f84a",
+      "chapter": "望周知—系统化交易大纲",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "outline",
+      "witness_begin": 294,
+      "witness_end": 306,
+      "witness_sha256": "8f317f4e5f50b0dcfbb7e2dbcf4cc95266fc543b76bd358336d8aadada6f7f65"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q09",
+      "block_id": "rz35_p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第35章 历史回测：用过去的数据验证你的技术方法.txt",
+      "source_file_sha256": "3a70867ded8502265238db94244a8b1ca30d718b42e762a4f5f2fc3ce0358ea7",
+      "chapter": "第35章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 316,
+      "witness_end": 335,
+      "witness_sha256": "0daf8414b8fb4d52f08c150981a2ad81fa736d9b370285e144beec9e8c25356e"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q09",
+      "block_id": "rz56_p6",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第56章 自负：赚几次就觉得自己是股神.txt",
+      "source_file_sha256": "9189b32dab6c0cf52fc51418e9f2e2ab584812c5dda3b04060906223f76ff1f1",
+      "chapter": "第56章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 52,
+      "witness_end": 71,
+      "witness_sha256": "25a8f4d9bff6b1f55962882e2178436501b313e94af0cff3ff38f68653a5ec17"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q09",
+      "block_id": "qp91_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之91 成功体验：积累正反馈，建立信心.txt",
+      "source_file_sha256": "42d25634b4e58ee8d08b82f7d5a94a1069379bfa7a731e19a1aedd4fdf5dafbd",
+      "chapter": "交易千篇之91",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "讲积累成功体验，没有找失败者或全样本方法"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q09",
+      "block_id": "rz62_p6",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第62章 幸存者偏差：只看到成功的，看不到失败的.txt",
+      "source_file_sha256": "083a6dd2f5cfbf17bfe5e8ffeda23d73c6ee00d1e7d6556123bb0af85c309446",
+      "chapter": "第62章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 270,
+      "witness_end": 287,
+      "witness_sha256": "79022a4646e2e4c8ae447c8e77edf7b8657416da20aa23510c2b2f7937195d53"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q10",
+      "block_id": "rz17_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第17章 回踩不破加仓：你看到的是地板，下面可能有十八层地狱.txt",
+      "source_file_sha256": "57c4906c0cf2dcef6aa1f482da117b97d31fce4dc48512b568ea0b2dea4f4a72",
+      "chapter": "第17章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 19,
+      "witness_end": 35,
+      "witness_sha256": "1f82423155db36d611f762bbd3e6acd5d246ef4e716424c9590c6a81f3428b0c"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q10",
+      "block_id": "rz69_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第69章 沉没成本：已经亏的钱还要用更多钱去陪葬.txt",
+      "source_file_sha256": "91181855e3e48833798c25e236ca7ef47f8357c6a2a9c44ab120bc5648bb7334",
+      "chapter": "第69章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 200,
+      "witness_end": 217,
+      "witness_sha256": "0d18c34c9c3e60d558b25d12d48c0b0f791f6b58a630d59bfdcc07fe4b626c73"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q10",
+      "block_id": "rz64_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第64章 归因错误：赚钱归自己，亏钱怪市场.txt",
+      "source_file_sha256": "04538c159ce3919d3797c1aa2bf5d864181bde31d57aec08139ca3c7f35ecc5d",
+      "chapter": "第64章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "讲过去的交易怎么归因，不是给新追加资金估值"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q10",
+      "block_id": "rz17_p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第17章 回踩不破加仓：你看到的是地板，下面可能有十八层地狱.txt",
+      "source_file_sha256": "57c4906c0cf2dcef6aa1f482da117b97d31fce4dc48512b568ea0b2dea4f4a72",
+      "chapter": "第17章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 28,
+      "witness_end": 44,
+      "witness_sha256": "75e5de0061a44815988868df202382102a7742a23f77fad65bee6e5ccf260909"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q10",
+      "block_id": "qp89_p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之89 从小仓位开始练习.txt",
+      "source_file_sha256": "b665dfdb8a11ee1bbf69011db6a951fdaed83811eb8b151e80d946d0877e4445",
+      "chapter": "交易千篇之89",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 21,
+      "witness_end": 41,
+      "witness_sha256": "e9b746fd39a1336d308a737b3311299f91a393d501c9e3e733e5cb7d23c7a7a3"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q11",
+      "block_id": "rz61_p5",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第61章 确认偏误：只相信自己愿意相信的.txt",
+      "source_file_sha256": "d782bcd988df0e92eb23a108c8b9917e5145366d379050b355c45823359b502b",
+      "chapter": "第61章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 226,
+      "witness_end": 246,
+      "witness_sha256": "60a00ddf5239cb48a3ccaa55555d5738b9d22687d2679981f59c9e389000bc7e"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q11",
+      "block_id": "rz72_p4",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第72章 代表性启发：长得像牛股就是牛股？.txt",
+      "source_file_sha256": "bef9f15eaafb3fe76408b9c905501fd6ad8ffc6e29c2ecf9787141685c399efc",
+      "chapter": "第72章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 183,
+      "witness_end": 209,
+      "witness_sha256": "bac76df4215d4cf2d7718d8075d9e6988ae9d6b657f18ce79d8d8ddb33e002b1"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q11",
+      "block_id": "rz15_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第15章 图形陷阱：头肩底、W底，庄家画给你看的.txt",
+      "source_file_sha256": "00bac3d40262a9ac7cc7cfa6cbdba792a96ba1cfc9d9219016e3930dcf7bafc6",
+      "chapter": "第15章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 284,
+      "witness_end": 307,
+      "witness_sha256": "7223ce50d1a1f6da1efbad948c1df6acf315b00b3cd45c6638f5293b0623ff75"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q11",
+      "block_id": "rz72_p5",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第72章 代表性启发：长得像牛股就是牛股？.txt",
+      "source_file_sha256": "bef9f15eaafb3fe76408b9c905501fd6ad8ffc6e29c2ecf9787141685c399efc",
+      "chapter": "第72章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 81,
+      "witness_end": 97,
+      "witness_sha256": "cb0f6f61f7686bcaff40000dc4f98a2166d17825df273ece00964a35cdb65ca3"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q11",
+      "block_id": "rz61_p6",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第61章 确认偏误：只相信自己愿意相信的.txt",
+      "source_file_sha256": "d782bcd988df0e92eb23a108c8b9917e5145366d379050b355c45823359b502b",
+      "chapter": "第61章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 144,
+      "witness_end": 175,
+      "witness_sha256": "2846b2bd13cffb96a50137d8f82216128866452a5f40c31153c6423463050145"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q12",
+      "block_id": "rz78_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第78章 信息过载：看得越多，反而越乱.txt",
+      "source_file_sha256": "a6617d03f39ab65ba06bc758e8b9db58e9c3932456ccb5aaf5b32dafafa00727",
+      "chapter": "第78章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 152,
+      "witness_end": 175,
+      "witness_sha256": "a0151acffb4bb5da4323bddd3624e11c2dbd32329db26ac42818a7b19d8e2432"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q12",
+      "block_id": "qp89_p5",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之89 从小仓位开始练习.txt",
+      "source_file_sha256": "b665dfdb8a11ee1bbf69011db6a951fdaed83811eb8b151e80d946d0877e4445",
+      "chapter": "交易千篇之89",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "小仓位容错，不提供复盘信息筛选方法"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q12",
+      "block_id": "rz43_p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第43章 板块效应——个股要放在板块中看.txt",
+      "source_file_sha256": "cfb3ed9b46e628b6e07cf78dbcec96c881fe1eb1855efc970e7ab48877153f5f",
+      "chapter": "第43章",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 141,
+      "witness_end": 149,
+      "witness_sha256": "073a7f1c8f3dcc9b2770e43e8993af7d6c58e6b59be5a15a35ace7c167562860"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q12",
+      "block_id": "rz78_p1",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第78章 信息过载：看得越多，反而越乱.txt",
+      "source_file_sha256": "a6617d03f39ab65ba06bc758e8b9db58e9c3932456ccb5aaf5b32dafafa00727",
+      "chapter": "第78章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 387,
+      "witness_end": 400,
+      "witness_sha256": "2eb6ea7bde33d21ccd722d44f3898f94c544b4b0be38628cd3e2d147e6b7f92c"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q12",
+      "block_id": "qp91_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之91 成功体验：积累正反馈，建立信心.txt",
+      "source_file_sha256": "42d25634b4e58ee8d08b82f7d5a94a1069379bfa7a731e19a1aedd4fdf5dafbd",
+      "chapter": "交易千篇之91",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 128,
+      "witness_end": 152,
+      "witness_sha256": "1ba177a46f88b035968ae770566a9826fd56be8c0465a3219cd1911e8fbc1b78"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q13",
+      "block_id": "qp456_p9",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "source_file_sha256": "10ee431405877f7fa716aabbc53ae034c778c667b713dbd0918efe9d204794a7",
+      "chapter": "交易千篇之456",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 236,
+      "witness_end": 262,
+      "witness_sha256": "dea43b78da2b5ac7ee8f22822589a9d0c73b6226eee1315c6d58b5651feb6b21"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q13",
+      "block_id": "qp89_p4",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/交易千篇之89 从小仓位开始练习.txt",
+      "source_file_sha256": "b665dfdb8a11ee1bbf69011db6a951fdaed83811eb8b151e80d946d0877e4445",
+      "chapter": "交易千篇之89",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 263,
+      "witness_end": 294,
+      "witness_sha256": "1de014c78b07d60cede459dc9935df8b3b1493113a509d1c2786e21d30a09dfb"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q13",
+      "block_id": "rz03_p5",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/第03章 趋势的骗局——当你看到时，它已成猎物.txt",
+      "source_file_sha256": "8d29a9e87a45b74ec03a9e5e7e38242ba761c22a082cb3a3a1dea16f60084187",
+      "chapter": "第3章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 249,
+      "witness_end": 260,
+      "witness_sha256": "d7cbb845f00a8b082614463d2e1754a880e7cb86157b62947e61ffa1b585a37f"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q13",
+      "block_id": "qp89_p5",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/交易千篇之89 从小仓位开始练习.txt",
+      "source_file_sha256": "b665dfdb8a11ee1bbf69011db6a951fdaed83811eb8b151e80d946d0877e4445",
+      "chapter": "交易千篇之89",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 19,
+      "witness_end": 50,
+      "witness_sha256": "40a28a5494973cdc1d42759b5717bd7e2d29a364196951ab6c4902f1752d4a85"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q13",
+      "block_id": "rz57_p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第57章 自卑：亏几次就觉得不是这块料.txt",
+      "source_file_sha256": "b42b4c1668d363f021b09e9ce964484a210e2e98e1c76ef030a6edbfb2ffe8f3",
+      "chapter": "第57章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 200,
+      "witness_end": 217,
+      "witness_sha256": "2b2f0bf1f9ada89b134d4c97d26016f6ce6cad1b41fb86d30b4408197d339a48"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q13",
+      "block_id": "qp89_p3",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/交易千篇之89 从小仓位开始练习.txt",
+      "source_file_sha256": "b665dfdb8a11ee1bbf69011db6a951fdaed83811eb8b151e80d946d0877e4445",
+      "chapter": "交易千篇之89",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 459,
+      "witness_end": 495,
+      "witness_sha256": "2d99f04fd85a0e227b2a60017248a87aa8551da377e38121495a56107e9d765f"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q14",
+      "block_id": "ot_超景气价值投机-个股评分_二__p6",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-个股评分（二）.md",
+      "source_file_sha256": "742d7b932d30aa52c5d6904301883016dcacaf24a7e2e296ec7413fb80129610",
+      "chapter": "超景气价值投机-个股评分（二）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "评单股龙头地位，不讲集中风险和分散"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q14",
+      "block_id": "rz07_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第07章 “价值投资”——富豪们的传销游戏？.txt",
+      "source_file_sha256": "c42b85e26adfe89eb688a87f0281035f9ec62757db90fa45f4e412da99a756ae",
+      "chapter": "第7章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "讲价值陷阱，不解释账户集中风险和分散层次"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q14",
+      "block_id": "rz01_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第01章 为什么看了那么多炒股秘籍，你还是亏钱？.txt",
+      "source_file_sha256": "4f6929a62e55e2492e7392f51e85cd8dd9c12ff54eb376b425163018d16e0bc9",
+      "chapter": "第1章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "案例用龙头战法字眼，无资产配置内容"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q14",
+      "block_id": "rz43_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第43章 板块效应——个股要放在板块中看.txt",
+      "source_file_sha256": "cfb3ed9b46e628b6e07cf78dbcec96c881fe1eb1855efc970e7ab48877153f5f",
+      "chapter": "第43章",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 20,
+      "witness_end": 32,
+      "witness_sha256": "264670e8176caf6569e37150b8c2d472d77835ccf2cc9c2eecbec8765718bd07"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q14",
+      "block_id": "qp98_p2",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/交易千篇之98 别把所有钱都押在股市里.txt",
+      "source_file_sha256": "8b7c296c03a4c1f883a0f1e1fd0cc78e6859feba942945c9f2eb05a0dd51593c",
+      "chapter": "交易千篇之98",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 247,
+      "witness_end": 279,
+      "witness_sha256": "126dbab142b199a331cbcd1166d4c7b5616296313c29b3821facd825c032d8a1"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q14",
+      "block_id": "ot_超景气价值投机-个股评分_二__p7",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-个股评分（二）.md",
+      "source_file_sha256": "742d7b932d30aa52c5d6904301883016dcacaf24a7e2e296ec7413fb80129610",
+      "chapter": "超景气价值投机-个股评分（二）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "分析龙头辨识度，不分析分散"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q15",
+      "block_id": "qp451_p1",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之451-455 熊市三段.txt",
+      "source_file_sha256": "9db8b9449e8137a0251969ec2807939d3edc93f0ddf07e9912ac361d1517c98d",
+      "chapter": "交易千篇之451",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 353,
+      "witness_end": 377,
+      "witness_sha256": "42c5e78d6fca1330a8904f6e32dfbc2578eb17c2ecf2fd6b52e5c6693a58b6ba"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q15",
+      "block_id": "qp456_p5",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "source_file_sha256": "10ee431405877f7fa716aabbc53ae034c778c667b713dbd0918efe9d204794a7",
+      "chapter": "交易千篇之456",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 134,
+      "witness_end": 162,
+      "witness_sha256": "39766136c1f8a160268f37acdcecaeac8e27bf8e69e74780b741fce47f30fc0c"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q15",
+      "block_id": "qp456_p1",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "source_file_sha256": "10ee431405877f7fa716aabbc53ae034c778c667b713dbd0918efe9d204794a7",
+      "chapter": "交易千篇之456",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 350,
+      "witness_end": 379,
+      "witness_sha256": "f09923e1ea0ae129151e93fecefd8eac30545ba5cd09943d1a81d3a34ee6c1fc"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q15",
+      "block_id": "rz37_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第37章 样本外检验：用没见过的数据测试你的方法.txt",
+      "source_file_sha256": "17adcffc9c6bea740004b434fcc71dcf449adc9f445a37c17cab293c4334861b",
+      "chapter": "第37章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "说明牛熊切换影响回测，但未给出任何判定线索"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q15",
+      "block_id": "qp456_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "source_file_sha256": "10ee431405877f7fa716aabbc53ae034c778c667b713dbd0918efe9d204794a7",
+      "chapter": "交易千篇之456",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 203,
+      "witness_end": 231,
+      "witness_sha256": "57133f48e733ff1492813a1ddbb49f99d430571808d0551159bd100f4e441e16"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q15",
+      "block_id": "qp451_p13",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之451-455 熊市三段.txt",
+      "source_file_sha256": "9db8b9449e8137a0251969ec2807939d3edc93f0ddf07e9912ac361d1517c98d",
+      "chapter": "交易千篇之451",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 325,
+      "witness_end": 345,
+      "witness_sha256": "1855921131a525a0fa0137b2a728334e7033105b1f6d4e68137be1d899e6a68f"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q16",
+      "block_id": "ot_供需平衡表与周期分析框架_p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/产业链方法论/供需平衡表与周期分析框架.md",
+      "source_file_sha256": "392d725a85a5c23323b3dfcd2e66dc33ac86a345e7c695503a9f08c5e26f937e",
+      "chapter": "供需平衡表与周期分析框架",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 94,
+      "witness_end": 109,
+      "witness_sha256": "92c3d18428cda147dd424c5eacd29b95660567501b9ce4499c676331557c0af8"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q16",
+      "block_id": "rz11_p5",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第11章 我花了三年才接受——低PE不是便宜，是市场在对你喊话.txt",
+      "source_file_sha256": "0d7fbfd85c4c9a07b989e8e80a2fb9e077f6ef8867c75c78cae62b9bd366207b",
+      "chapter": "第11章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 25,
+      "witness_end": 50,
+      "witness_sha256": "4b5bb0655bdfbbf000615cc981fe1a7d6fe271c00f9308653aa74e7e7f5ce0bf"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q16",
+      "block_id": "rz11_p1",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第11章 我花了三年才接受——低PE不是便宜，是市场在对你喊话.txt",
+      "source_file_sha256": "0d7fbfd85c4c9a07b989e8e80a2fb9e077f6ef8867c75c78cae62b9bd366207b",
+      "chapter": "第11章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 200,
+      "witness_end": 230,
+      "witness_sha256": "62b5847367bc1c72d417d8a7df6d0f80a6464a938f8c451aabdad3256eec9a05"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q16",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "source_file_sha256": "5b8c0828551197c73907f9cfd87f53b8fbb3a84850234b4214b9e707d4c2c396",
+      "chapter": "超景气价值投机-笨韭双击（四）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 195,
+      "witness_end": 213,
+      "witness_sha256": "dd52362d234fd5fe1e5705148910c4d7c88e35c7264dca7341d6bd9df5ff98b6"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q16",
+      "block_id": "ot_供需平衡表与周期分析框架_p1",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/产业链方法论/供需平衡表与周期分析框架.md",
+      "source_file_sha256": "392d725a85a5c23323b3dfcd2e66dc33ac86a345e7c695503a9f08c5e26f937e",
+      "chapter": "供需平衡表与周期分析框架",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 84,
+      "witness_end": 96,
+      "witness_sha256": "28e6c0398a6b6421974c67d4b681af41d46a38f0a955e40aa9d91c8dc6fe08ae"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q16",
+      "block_id": "qp98_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之98 别把所有钱都押在股市里.txt",
+      "source_file_sha256": "8b7c296c03a4c1f883a0f1e1fd0cc78e6859feba942945c9f2eb05a0dd51593c",
+      "chapter": "交易千篇之98",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "资产分散及历史净值，不谈盈利高点与周期估值"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q17",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p2",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "source_file_sha256": "5b8c0828551197c73907f9cfd87f53b8fbb3a84850234b4214b9e707d4c2c396",
+      "chapter": "超景气价值投机-笨韭双击（四）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 372,
+      "witness_end": 386,
+      "witness_sha256": "350d10f2aacb13f6ecfc5f5804c214f2dfc3a78c624711f8f626d3809dd3c3ff"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q17",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p9",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "source_file_sha256": "5b8c0828551197c73907f9cfd87f53b8fbb3a84850234b4214b9e707d4c2c396",
+      "chapter": "超景气价值投机-笨韭双击（四）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 122,
+      "witness_end": 148,
+      "witness_sha256": "0bea5d650e6075d40fca5ca04e3a56c9bf89ad9bf20c609bff9e39b71e39a8a1"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q17",
+      "block_id": "ot_超景气价值投资-识别现象级事件_三__p2",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投资-识别现象级事件（三）.md",
+      "source_file_sha256": "cbc4008408abbf8b7a5f653940694b060c6a74773545a6d8937cc66d5615216b",
+      "chapter": "超景气价值投资-识别现象级事件（三）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 208,
+      "witness_end": 224,
+      "witness_sha256": "89219cb709b827099e2ea20932a0c977531ea9942f79cee84bed44c6a686dd90"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q17",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "source_file_sha256": "5b8c0828551197c73907f9cfd87f53b8fbb3a84850234b4214b9e707d4c2c396",
+      "chapter": "超景气价值投机-笨韭双击（四）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 57,
+      "witness_end": 70,
+      "witness_sha256": "e5f7860e25df9256519f6924a9097c9b9a5b8d48504977f3f176a291790dd0c8"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q17",
+      "block_id": "ot_超景气价值投机-基础框架_一__p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-基础框架（一）.md",
+      "source_file_sha256": "68b62bda2d07dd607268bd6c11d55890259952ffce594f377ac5139876e22a18",
+      "chapter": "超景气价值投机-基础框架（一）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 27,
+      "witness_end": 50,
+      "witness_sha256": "9e188f25aa9a78b255833fedcfd40a30a4c33d3c022c5d0e4bdc8c8f7b62b568"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q17",
+      "block_id": "ot_超景气价值投机-基础框架_一__p10",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-基础框架（一）.md",
+      "source_file_sha256": "68b62bda2d07dd607268bd6c11d55890259952ffce594f377ac5139876e22a18",
+      "chapter": "超景气价值投机-基础框架（一）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "传统行业见底条件，不给科技产业与公司拐点的针对性判据"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q18",
+      "block_id": "ot_超景气价值投资-识别现象级事件_三__p7",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投资-识别现象级事件（三）.md",
+      "source_file_sha256": "cbc4008408abbf8b7a5f653940694b060c6a74773545a6d8937cc66d5615216b",
+      "chapter": "超景气价值投资-识别现象级事件（三）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 311,
+      "witness_end": 342,
+      "witness_sha256": "bfe7c48d27ca47068f7ca2e379dfb201daea8a7b9863c631e3260a7678530c02"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q18",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p8",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "source_file_sha256": "5b8c0828551197c73907f9cfd87f53b8fbb3a84850234b4214b9e707d4c2c396",
+      "chapter": "超景气价值投机-笨韭双击（四）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 191,
+      "witness_end": 219,
+      "witness_sha256": "9bee6f2e3ff18700531c4230784300b89612ec2f6fca43c7dc58a329433994dd"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q18",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p9",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "source_file_sha256": "5b8c0828551197c73907f9cfd87f53b8fbb3a84850234b4214b9e707d4c2c396",
+      "chapter": "超景气价值投机-笨韭双击（四）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 122,
+      "witness_end": 148,
+      "witness_sha256": "0bea5d650e6075d40fca5ca04e3a56c9bf89ad9bf20c609bff9e39b71e39a8a1"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q18",
+      "block_id": "ot_超景气价值投机-剑宗气宗双模式_五__p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-剑宗气宗双模式（五）.md",
+      "source_file_sha256": "86762bd6001e95e2de73c4bc96677322a5496ef3e91e7a0b69c8029af918fde0",
+      "chapter": "超景气价值投机-剑宗气宗双模式（五）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "只列消息驱动类别，缺少真假拐点的核实方法"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q18",
+      "block_id": "ot_超景气价值投机-基础框架_一__p4",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-基础框架（一）.md",
+      "source_file_sha256": "68b62bda2d07dd607268bd6c11d55890259952ffce594f377ac5139876e22a18",
+      "chapter": "超景气价值投机-基础框架（一）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 27,
+      "witness_end": 50,
+      "witness_sha256": "9e188f25aa9a78b255833fedcfd40a30a4c33d3c022c5d0e4bdc8c8f7b62b568"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q18",
+      "block_id": "ot_超景气价值投资-识别现象级事件_三__p8",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投资-识别现象级事件（三）.md",
+      "source_file_sha256": "cbc4008408abbf8b7a5f653940694b060c6a74773545a6d8937cc66d5615216b",
+      "chapter": "超景气价值投资-识别现象级事件（三）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 111,
+      "witness_end": 132,
+      "witness_sha256": "aa9629fdc998bcd41c71a3a6e0384630622c0b65da58be2185777b8bdc0eef23"
+    },
+    {
+      "blind_slot": "07",
+      "question_id": "q18",
+      "block_id": "ot_超景气价值投机-基础框架_一__p16",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-基础框架（一）.md",
+      "source_file_sha256": "68b62bda2d07dd607268bd6c11d55890259952ffce594f377ac5139876e22a18",
+      "chapter": "超景气价值投机-基础框架（一）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "总结流程但未给出核实当前消息的条件"
+    },
+    {
+      "blind_slot": "08",
+      "question_id": "q18",
+      "block_id": "ot_超景气价值投资-识别现象级事件_三__p6",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投资-识别现象级事件（三）.md",
+      "source_file_sha256": "cbc4008408abbf8b7a5f653940694b060c6a74773545a6d8937cc66d5615216b",
+      "chapter": "超景气价值投资-识别现象级事件（三）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 439,
+      "witness_end": 470,
+      "witness_sha256": "01a5568472974925e40ced0d4479d17e2a738e5f345bf4f2ed920551aa9d638d"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q19",
+      "block_id": "rz19_p5",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/第19章 量价关系：放量跌和缩量涨，哪个更可怕？.txt",
+      "source_file_sha256": "773c65107bdd0159c2462601f64d4f42c7ea2eb94b2287ecd3bdf9c9cffa6a64",
+      "chapter": "第19章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "witness_begin": 186,
+      "witness_end": 208,
+      "witness_sha256": "838e8f5befc3f0364d7c59b6c97f48b69fb2af2ead377c7b7830ced4cde15e86"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q19",
+      "block_id": "ot_超景气价值投机-高位止盈策略_八__p12",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-高位止盈策略（八）.md",
+      "source_file_sha256": "b6818cc99e3d6b3657744b38319756265910389682ad3272971b38e1390f27c5",
+      "chapter": "超景气价值投机-高位止盈策略（八）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 86,
+      "witness_end": 104,
+      "witness_sha256": "2e4f34c602b90199575aed4eed873b9e5ad800867f01b29b878e1ea8f1586f7b"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q19",
+      "block_id": "qp456_p12",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "source_file_sha256": "10ee431405877f7fa716aabbc53ae034c778c667b713dbd0918efe9d204794a7",
+      "chapter": "交易千篇之456",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 205,
+      "witness_end": 227,
+      "witness_sha256": "863845c4b89cc68f08a05b71cbcf22c7771f1d8dd1edd368be09af5e7301f93b"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q19",
+      "block_id": "qp456_p11",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "source_file_sha256": "10ee431405877f7fa716aabbc53ae034c778c667b713dbd0918efe9d204794a7",
+      "chapter": "交易千篇之456",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "witness_begin": 334,
+      "witness_end": 366,
+      "witness_sha256": "8e71f9c4512c1482a4c65b77a174ca4f5a929ef862c433672e624a2d90d4a16b"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q19",
+      "block_id": "ot_超景气价值投机-基础框架_一__p14",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-基础框架（一）.md",
+      "source_file_sha256": "68b62bda2d07dd607268bd6c11d55890259952ffce594f377ac5139876e22a18",
+      "chapter": "超景气价值投机-基础框架（一）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 217,
+      "witness_end": 228,
+      "witness_sha256": "d2cc57e497b0b050f0327238876c911d5f58b72ed01bdf1580dc96fbb7f39dbf"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q19",
+      "block_id": "ot_超景气价值投机-高位止盈策略_八__p3",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-高位止盈策略（八）.md",
+      "source_file_sha256": "b6818cc99e3d6b3657744b38319756265910389682ad3272971b38e1390f27c5",
+      "chapter": "超景气价值投机-高位止盈策略（八）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 69,
+      "witness_end": 88,
+      "witness_sha256": "2f277f2e2c5cbf0216641f2ab6784b1c5b3a9dc9f408865a9e83dd13e9d3a2e1"
+    },
+    {
+      "blind_slot": "07",
+      "question_id": "q19",
+      "block_id": "ot_超景气价值投机-高位止盈策略_八__p10",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-高位止盈策略（八）.md",
+      "source_file_sha256": "b6818cc99e3d6b3657744b38319756265910389682ad3272971b38e1390f27c5",
+      "chapter": "超景气价值投机-高位止盈策略（八）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 26,
+      "witness_end": 50,
+      "witness_sha256": "981b5f695402c09b2578605336e8e2b697bec55ab45a17786e84f9f097680b5e"
+    },
+    {
+      "blind_slot": "08",
+      "question_id": "q19",
+      "block_id": "jrz27_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/我的金融战争第27章 暗盘派发，无声抽干市场血液.txt",
+      "source_file_sha256": "3676675fc5274881159b9be9fe95592274fea53d4c3e285bf7af45d758ce2103",
+      "chapter": "金融战争第27章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "war",
+      "reason": "小说中的派发情节不是可核实的风控方法或当前市场证据"
+    },
+    {
+      "blind_slot": "09",
+      "question_id": "q19",
+      "block_id": "ot_超景气价值投机-高位止盈策略_八__p9",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-高位止盈策略（八）.md",
+      "source_file_sha256": "b6818cc99e3d6b3657744b38319756265910389682ad3272971b38e1390f27c5",
+      "chapter": "超景气价值投机-高位止盈策略（八）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 114,
+      "witness_end": 126,
+      "witness_sha256": "d74f29e0aee6559bde52a36de363e5532a1ad70b7d9b65298a5000089a3660e9"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q20",
+      "block_id": "ot_超景气价值投资-识别现象级事件_三__p12",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投资-识别现象级事件（三）.md",
+      "source_file_sha256": "cbc4008408abbf8b7a5f653940694b060c6a74773545a6d8937cc66d5615216b",
+      "chapter": "超景气价值投资-识别现象级事件（三）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "个案跳涨、重组，未结合期现或库存"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q20",
+      "block_id": "ot_供需平衡表与周期分析框架_p5",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/产业链方法论/供需平衡表与周期分析框架.md",
+      "source_file_sha256": "392d725a85a5c23323b3dfcd2e66dc33ac86a345e7c695503a9f08c5e26f937e",
+      "chapter": "供需平衡表与周期分析框架",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 328,
+      "witness_end": 349,
+      "witness_sha256": "8e77e2a182caa341e5653d93c4ee2d0df273bb6c4d147e8f706855bfb102902d"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q20",
+      "block_id": "jrz23_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/我的金融战争第23章 非农走弱，全球降息预期瞬间反转.txt",
+      "source_file_sha256": "cdaf3d32128cd6e74e771eeeb2af018b5a8c308d38918ebf1c102d733d2b2cda",
+      "chapter": "金融战争第23章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "war",
+      "reason": "小说宏观叙事，不能支持期现基差与库存结论"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q20",
+      "block_id": "ot_供需平衡表与周期分析框架_p4",
+      "grade": 2,
+      "source_file": "投资策略（持续更新）/产业链方法论/供需平衡表与周期分析框架.md",
+      "source_file_sha256": "392d725a85a5c23323b3dfcd2e66dc33ac86a345e7c695503a9f08c5e26f937e",
+      "chapter": "供需平衡表与周期分析框架",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 197,
+      "witness_end": 216,
+      "witness_sha256": "473076f921bb64130d38597f8e1bd94f787b71cd433fbed39fd99675627ec49f"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q20",
+      "block_id": "ot_超景气价值投机-基础框架_一__p10",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-基础框架（一）.md",
+      "source_file_sha256": "68b62bda2d07dd607268bd6c11d55890259952ffce594f377ac5139876e22a18",
+      "chapter": "超景气价值投机-基础框架（一）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 243,
+      "witness_end": 264,
+      "witness_sha256": "56a014f105ae0da253c0873a250779478608ccc11b74da533e471d75d764706c"
+    },
+    {
+      "blind_slot": "06",
+      "question_id": "q20",
+      "block_id": "ot_供需平衡表与周期分析框架_p1",
+      "grade": 1,
+      "source_file": "投资策略（持续更新）/产业链方法论/供需平衡表与周期分析框架.md",
+      "source_file_sha256": "392d725a85a5c23323b3dfcd2e66dc33ac86a345e7c695503a9f08c5e26f937e",
+      "chapter": "供需平衡表与周期分析框架",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "witness_begin": 243,
+      "witness_end": 260,
+      "witness_sha256": "1a89b38e6b7f9bce5c7013b6b140d1921a867e1de1e101f33c6fefd98823ecde"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q21",
+      "block_id": "qp91_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之91 成功体验：积累正反馈，建立信心.txt",
+      "source_file_sha256": "42d25634b4e58ee8d08b82f7d5a94a1069379bfa7a731e19a1aedd4fdf5dafbd",
+      "chapter": "交易千篇之91",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "两市汇总案例不是600519指定交易日的价格和成交额"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q21",
+      "block_id": "qp84_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之84 建立交易清单：用规则代替情绪.txt",
+      "source_file_sha256": "d7d808ec79455f9f67ff575e9c16fa918d268f4b1cd5c75b969d1609c904c6c9",
+      "chapter": "交易千篇之84",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "成交额例子属于其他个股，茅台只是回忆举例"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q21",
+      "block_id": "qp96_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之96 做好该做的，结果随缘.txt",
+      "source_file_sha256": "35ca7385b3a4a836f9f0a00c3e3c0e6e20a024fe8b2a24a68925b3c9f98d6c0f",
+      "chapter": "交易千篇之96",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "现成数据是两市或行业资金，不是该股票收盘记录"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q21",
+      "block_id": "rz06_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第06章 成交量谎言：热闹的葬礼和冷清的婚礼.txt",
+      "source_file_sha256": "5f11cd203d3fadee97a71f3161a96b7faafb9271bca46e8b4a80dc274d5abffd",
+      "chapter": "第6章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "白酒历史案例没有最近交易日的两个目标字段"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q21",
+      "block_id": "qp93_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之93 压力管理：投资不是生活的全部.txt",
+      "source_file_sha256": "3b71761ae248eaa7eea41dc65b89e562210290fd224f762640046090f84af44d",
+      "chapter": "交易千篇之93",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "成交额排名列的是其他证券，没有同期茅台收盘证据"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q22",
+      "block_id": "rz75_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第75章 自我毁灭的预言：害怕会跌所以卖出，然后真跌了.txt",
+      "source_file_sha256": "098c19d12fd8d12a0efb2f314e1d4f205006f1c88a2994021abe8c5d852fae19",
+      "chapter": "第75章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "归母净利润数字属于英维克，不属于000001"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q22",
+      "block_id": "rz61_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第61章 确认偏误：只相信自己愿意相信的.txt",
+      "source_file_sha256": "d782bcd988df0e92eb23a108c8b9917e5145366d379050b355c45823359b502b",
+      "chapter": "第61章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "匿名公司季报案例，缺主体、期次和公告"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q22",
+      "block_id": "qp88_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之88 模拟训练：在没有风险的情况下练习情绪控制.txt",
+      "source_file_sha256": "0dd8229867fc1da1030560b3ce03e73f61d75a3757f85bf78058c3aa150bfd02",
+      "chapter": "交易千篇之88",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "宏观及半导体销售同比，不是000001披露"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q22",
+      "block_id": "ot_供需平衡表与周期分析框架_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/产业链方法论/供需平衡表与周期分析框架.md",
+      "source_file_sha256": "392d725a85a5c23323b3dfcd2e66dc33ac86a345e7c695503a9f08c5e26f937e",
+      "chapter": "供需平衡表与周期分析框架",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "供需周期框架没有公司财报实值"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q22",
+      "block_id": "qp90_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之90 自我对话：用积极的语言和自己对话.txt",
+      "source_file_sha256": "8eddc4b1e67591fefc7ce3aeb915966b7f19c7eb330a2cb9d487a01772050d08",
+      "chapter": "交易千篇之90",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "银行板块与宏观同比，缺000001公告"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q23",
+      "block_id": "qp456_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "source_file_sha256": "10ee431405877f7fa716aabbc53ae034c778c667b713dbd0918efe9d204794a7",
+      "chapter": "交易千篇之456",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "宽基与行业历史估值定性，没有最新个股横截面"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q23",
+      "block_id": "ot_超景气价值投机-个股评分_二__p5",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-个股评分（二）.md",
+      "source_file_sha256": "742d7b932d30aa52c5d6904301883016dcacaf24a7e2e296ec7413fb80129610",
+      "chapter": "超景气价值投机-个股评分（二）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "讲选股规则且不按要求筛PE/PB，没有实测股票名单"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q23",
+      "block_id": "rz11_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第11章 我花了三年才接受——低PE不是便宜，是市场在对你喊话.txt",
+      "source_file_sha256": "0d7fbfd85c4c9a07b989e8e80a2fb9e077f6ef8867c75c78cae62b9bd366207b",
+      "chapter": "第11章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "2017年匿名个案不能重作当期低PE低PB名单"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q23",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p4",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "source_file_sha256": "5b8c0828551197c73907f9cfd87f53b8fbb3a84850234b4214b9e707d4c2c396",
+      "chapter": "超景气价值投机-笨韭双击（四）",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "other",
+      "reason": "方法反例讨论不看PE/PB，未给当期证券及状态"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q23",
+      "block_id": "rz11_p4",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第11章 我花了三年才接受——低PE不是便宜，是市场在对你喊话.txt",
+      "source_file_sha256": "0d7fbfd85c4c9a07b989e8e80a2fb9e077f6ef8867c75c78cae62b9bd366207b",
+      "chapter": "第11章",
+      "applicable_layers": [
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "低PE排雷与历史案例，无同日可筛选的PE/PB快照"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q24",
+      "block_id": "rz17_p4",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第17章 回踩不破加仓：你看到的是地板，下面可能有十八层地狱.txt",
+      "source_file_sha256": "57c4906c0cf2dcef6aa1f482da117b97d31fce4dc48512b568ea0b2dea4f4a72",
+      "chapter": "第17章",
+      "applicable_layers": [
+        "Decision",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "年线回踩案例，无控股股东减持公告"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q24",
+      "block_id": "qp456_p12",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "source_file_sha256": "10ee431405877f7fa716aabbc53ae034c778c667b713dbd0918efe9d204794a7",
+      "chapter": "交易千篇之456",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "负面公告风险泛论，缺当周公告来源和日期"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q24",
+      "block_id": "qp451_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之451-455 熊市三段.txt",
+      "source_file_sha256": "9db8b9449e8137a0251969ec2807939d3edc93f0ddf07e9912ac361d1517c98d",
+      "chapter": "交易千篇之451",
+      "applicable_layers": [
+        "Decision",
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "评谈熊市与历史财报，未给目标公司与减持披露"
+    },
+    {
+      "blind_slot": "01",
+      "question_id": "q25",
+      "block_id": "rz78_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/第78章 信息过载：看得越多，反而越乱.txt",
+      "source_file_sha256": "a6617d03f39ab65ba06bc758e8b9db58e9c3932456ccb5aaf5b32dafafa00727",
+      "chapter": "第78章",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "cognition",
+      "reason": "历史全市场上涨家数与元件行业资金，不是目标日同口径数据"
+    },
+    {
+      "blind_slot": "02",
+      "question_id": "q25",
+      "block_id": "qp92_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之92 接受不确定性：市场本来就是不确定的.txt",
+      "source_file_sha256": "700f47715e2bfb03a1d440031454c00779be986aaaa183fb2d0ab4bea40654aa",
+      "chapter": "交易千篇之92",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "历史电子资金例子没有本交易日涨跌家数或同时点口径"
+    },
+    {
+      "blind_slot": "03",
+      "question_id": "q25",
+      "block_id": "qp96_p3",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之96 做好该做的，结果随缘.txt",
+      "source_file_sha256": "35ca7385b3a4a836f9f0a00c3e3c0e6e20a024fe8b2a24a68925b3c9f98d6c0f",
+      "chapter": "交易千篇之96",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "全市场与半导体非指定行业及日期"
+    },
+    {
+      "blind_slot": "04",
+      "question_id": "q25",
+      "block_id": "qp91_p1",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之91 成功体验：积累正反馈，建立信心.txt",
+      "source_file_sha256": "42d25634b4e58ee8d08b82f7d5a94a1069379bfa7a731e19a1aedd4fdf5dafbd",
+      "chapter": "交易千篇之91",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "6月12日历史金属板块资金，无目标日电子行业数据"
+    },
+    {
+      "blind_slot": "05",
+      "question_id": "q25",
+      "block_id": "qp88_p2",
+      "grade": 0,
+      "source_file": "投资策略（持续更新）/交易千篇之88 模拟训练：在没有风险的情况下练习情绪控制.txt",
+      "source_file_sha256": "0dd8229867fc1da1030560b3ce03e73f61d75a3757f85bf78058c3aa150bfd02",
+      "chapter": "交易千篇之88",
+      "applicable_layers": [
+        "AI_Modifier",
+        "Chat"
+      ],
+      "series": "qianpian",
+      "reason": "内容为历史交易日行业涨幅，缺涨跌家数和净流入口径"
+    }
+  ]
+}

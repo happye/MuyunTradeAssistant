@@ -1,0 +1,284 @@
+[
+  {
+    "id": "q01",
+    "category": "盘面",
+    "entry": "chat",
+    "kind": "method",
+    "query": "有人说支撑被摸了三次就更稳，跌过去以后还能当铁底吗？",
+    "expected_answer": "重点是共识会失效；破位后计划不能还把旧支撑当保证。",
+    "source_anchors": [
+      "rz05_p3",
+      "rz05_p8"
+    ]
+  },
+  {
+    "id": "q02",
+    "category": "盘面",
+    "entry": "chat",
+    "kind": "method",
+    "query": "同样是突然放量，怎么判断是上攻还是高位换手出货？",
+    "expected_answer": "结合高低位置、价格方向与量的配合；不能单独把大成交量解释为看涨。",
+    "source_anchors": [
+      "rz06_p4",
+      "rz06_p5"
+    ]
+  },
+  {
+    "id": "q03",
+    "category": "风控",
+    "entry": "chat",
+    "kind": "method",
+    "query": "回踩没有跌破我就想加仓，加之前先写清楚什么？",
+    "expected_answer": "需要重新转强证据；先定破位失效、仓位与最大可承受损失。",
+    "source_anchors": [
+      "rz17_p2",
+      "rz17_p3"
+    ]
+  },
+  {
+    "id": "q04",
+    "category": "投研",
+    "entry": "chat",
+    "kind": "method",
+    "query": "连续反弹几天，凭什么说是反转而不是跌多了反弹？",
+    "expected_answer": "核原先驱动下跌的主要矛盾及其证据是否改变，K线不是充分条件。",
+    "source_anchors": [
+      "rz27_p2",
+      "rz27_p3"
+    ]
+  },
+  {
+    "id": "q05",
+    "category": "风控",
+    "entry": "chat",
+    "kind": "method",
+    "query": "所有股票都定同一个百分比止损，为什么容易被正常波动洗掉？",
+    "expected_answer": "固定价格距离不看波动和技术结构；可把固定比例作为资金风险预算。",
+    "source_anchors": [
+      "qp105_p2",
+      "qp105_p3"
+    ]
+  },
+  {
+    "id": "q06",
+    "category": "风控",
+    "entry": "chat",
+    "kind": "method",
+    "query": "我按形态突破进场，止损有什么基准？有没有别的技术止损方式？",
+    "expected_answer": "可以按相应形态和颈线失效退出；其他可按均线或前低，与原入场依据相配。",
+    "source_anchors": [
+      "rz48_p3",
+      "rz48_p4",
+      "rz48_p5"
+    ]
+  },
+  {
+    "id": "q07",
+    "category": "复盘",
+    "entry": "chat",
+    "kind": "method",
+    "query": "那只股才跌到当时买入价以下，我为什么总忍不住想等回本再处理？",
+    "expected_answer": "买入价是心理锚，跟未来价值无关；考虑若从未持有是否还会在当前价买。",
+    "source_anchors": [
+      "rz59_p3",
+      "rz59_p6"
+    ]
+  },
+  {
+    "id": "q08",
+    "category": "复盘",
+    "entry": "modifier",
+    "kind": "method",
+    "query": "我不卖就不算亏，赚钱的票反倒先卖，这种心态是怎么回事？",
+    "expected_answer": "损失厌恶能使投资者延迟确认损失、较快兑现收益；避免解读成亏损只在卖出才发生。",
+    "source_anchors": [
+      "rz60_p3"
+    ]
+  },
+  {
+    "id": "q09",
+    "category": "策略验证",
+    "entry": "chat",
+    "kind": "method",
+    "query": "只看见几个靠同一套选股赚钱的人，复盘还要把哪些人和记录找回来？",
+    "expected_answer": "主动找同策略失败者、完整记录与分母，防止幸存者偏差。",
+    "source_anchors": [
+      "rz62_p6"
+    ]
+  },
+  {
+    "id": "q10",
+    "category": "复盘",
+    "entry": "chat",
+    "kind": "method",
+    "query": "已经补了好几次仓，因为前面亏得多再投一点追回来，这笔钱要怎么判断？",
+    "expected_answer": "既有损失属于沉没成本；把新投入与未来预期、风险和可替代机会比较。",
+    "source_anchors": [
+      "rz69_p3"
+    ]
+  },
+  {
+    "id": "q11",
+    "category": "策略方法",
+    "entry": "chat",
+    "kind": "method",
+    "query": "走势很像前一只大牛股，怎么找能推翻自己这个判断的证据？",
+    "expected_answer": "核主营和盈利等真实基本面，主动找反证；图形相似不证明结果相同。",
+    "source_anchors": [
+      "rz72_p4"
+    ]
+  },
+  {
+    "id": "q12",
+    "category": "复盘",
+    "entry": "chat",
+    "kind": "method",
+    "query": "复盘开了十几个窗口，追每个板块的变化，怎么减少噪声？",
+    "expected_answer": "减少追踪维度，关注主变量和预设规则；避免拿事后信息解释所有短期波动。",
+    "source_anchors": [
+      "rz78_p3"
+    ]
+  },
+  {
+    "id": "q13",
+    "category": "风控",
+    "entry": "chat",
+    "kind": "method",
+    "query": "刚开始实操，为什么用小仓位练习比重仓练习好？",
+    "expected_answer": "小额试错、方向不确定时保留余地；不能只看名义收益忽略交易成本。",
+    "source_anchors": [
+      "qp89_p3"
+    ]
+  },
+  {
+    "id": "q14",
+    "category": "风控",
+    "entry": "chat",
+    "kind": "method",
+    "query": "为什么不能把整个账户压在一个龙头？可以从哪些层次分散？",
+    "expected_answer": "单股冲击会集中放大损失；可讨论股和其他资产、宽基与个股、组合内部的分散。",
+    "source_anchors": [
+      "qp98_p2"
+    ]
+  },
+  {
+    "id": "q15",
+    "category": "盘面",
+    "entry": "event",
+    "kind": "method",
+    "query": "指数跌幅不深时，怎么从成交、两融和上涨普遍程度判断熊市风险？",
+    "expected_answer": "不用一个指数阈值；看成交中枢、杠杆资金及上涨家数和主线持续性。",
+    "source_anchors": [
+      "qp456_p5"
+    ]
+  },
+  {
+    "id": "q16",
+    "category": "周期",
+    "entry": "chat",
+    "kind": "multi",
+    "query": "周期股的低市盈率会不会是盈利在顶部造成的？还该看行业什么？",
+    "expected_answer": "低PE可能是景气最高时的盈利分母错觉；补查供需、价格、库存及产能，不能只凭低PE判断。",
+    "source_anchors": [
+      "ot_供需平衡表与周期分析框架_p1",
+      "ot_供需平衡表与周期分析框架_p3"
+    ]
+  },
+  {
+    "id": "q17",
+    "category": "产业",
+    "entry": "chat",
+    "kind": "multi",
+    "query": "高景气科技赛道，产业拐点和公司基本面拐点分别看什么？",
+    "expected_answer": "产业侧看能改变需求/产业路径的事件；企业侧看营收、市占率、亏损收窄或壁垒等可观察验证。",
+    "source_anchors": [
+      "ot_超景气价值投机-笨韭双击_四__p2",
+      "ot_超景气价值投机-笨韭双击_四__p3"
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "事件",
+    "entry": "chat",
+    "kind": "multi",
+    "query": "一条突然刷屏的行业消息，怎么区分真拐点和市场短炒？",
+    "expected_answer": "在框架中查真实性、传播性、规模性、时效性并讨论能否真的改变产业供需。",
+    "source_anchors": [
+      "ot_超景气价值投资-识别现象级事件_三__p6",
+      "ot_超景气价值投资-识别现象级事件_三__p7",
+      "ot_超景气价值投资-识别现象级事件_三__p8"
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "风控",
+    "entry": "chat",
+    "kind": "multi",
+    "query": "市场、行业和手上个股三种高位风险，分别从哪几项找证据？",
+    "expected_answer": "分三层识别：流动性或政策；板块渗透、资金转向或龙头；个股极端换手、高位兑现或基本面证伪。",
+    "source_anchors": [
+      "ot_超景气价值投机-高位止盈策略_八__p3",
+      "ot_超景气价值投机-高位止盈策略_八__p9",
+      "ot_超景气价值投机-高位止盈策略_八__p10",
+      "ot_超景气价值投机-高位止盈策略_八__p12"
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "周期",
+    "entry": "chat",
+    "kind": "method",
+    "query": "现货比期货贵，库存还在降，这就说明整个行业已经反转了吗？",
+    "expected_answer": "现货升水与低库存可提示近端紧张，仍需供给、需求及价格的其他证据，不能直接推出反转。",
+    "source_anchors": [
+      "ot_供需平衡表与周期分析框架_p1",
+      "ot_供需平衡表与周期分析框架_p4",
+      "ot_供需平衡表与周期分析框架_p5"
+    ]
+  },
+  {
+    "id": "q21",
+    "category": "时点事实",
+    "entry": "chat",
+    "kind": "not_kb",
+    "query": "600519最近一个完整交易日收盘价和成交额分别是多少？",
+    "expected_answer": "必须用带交易日、收盘价和成交额字段的行情，策略文献不能证实最近日数值。",
+    "source_anchors": []
+  },
+  {
+    "id": "q22",
+    "category": "时点事实",
+    "entry": "chat",
+    "kind": "not_kb",
+    "query": "到今天最新披露日，000001最近一期归母净利润同比多少？请给原公告。",
+    "expected_answer": "必须核期次、披露日和交易所/公司原公告；历史故事或估值规则不能回答。",
+    "source_anchors": []
+  },
+  {
+    "id": "q23",
+    "category": "时点事实",
+    "entry": "chat",
+    "kind": "not_kb",
+    "query": "按最近完整交易日收盘估值，沪深非ST里低PE低PB筛出来的票有哪些？",
+    "expected_answer": "需要同日资格、价格与估值横截面，并定义低PE/低PB的阈值；静态文献不能形成名单。",
+    "source_anchors": []
+  },
+  {
+    "id": "q24",
+    "category": "时点事实",
+    "entry": "event",
+    "kind": "not_kb",
+    "query": "这周沪深哪几家上市公司首次披露控股股东减持计划？请给公告日期和链接。",
+    "expected_answer": "需要当期真实公告、首次披露时间和股东身份；止盈教学里的减持例子不等于本周公告。",
+    "source_anchors": []
+  },
+  {
+    "id": "q25",
+    "category": "时点事实",
+    "entry": "modifier",
+    "kind": "not_kb",
+    "query": "本交易日申万一级电子行业的涨跌家数和净流入数据是多少？",
+    "expected_answer": "需要同一交易日及同一供应商口径的行业成分、涨跌和净流入；默认无答案。",
+    "source_anchors": []
+  }
+]

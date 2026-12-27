@@ -1,0 +1,577 @@
+{
+  "schema": "muyun-rag-d4-second-blind-review/v1",
+  "notes": "独立AI复核；保留初次标签原样，第二位意见供校准，不计入主指标。",
+  "primary_freeze_sha256": "258cd55fb68f5c43755095177d00aff5037295c3d5958959eb75ea71722c8871",
+  "second_original_freeze_sha256": "b46b39ff01c44b15d37e4ace26bdaf4d5c35b40ed0c3286a9d87b20d1485442a",
+  "scope": [
+    "q05",
+    "q16",
+    "q18",
+    "q21",
+    "q24"
+  ],
+  "pairs": 29,
+  "exact_agreement": 25,
+  "binary_agreement": 27,
+  "rows": [
+    {
+      "question_id": "q05",
+      "blind_slot": "01",
+      "block_id": "qp105_p3",
+      "source_file": "投资策略（持续更新）/交易千篇之105 止损的方法：固定比例止损.txt",
+      "review1_grade": 1,
+      "review2_grade": 2,
+      "review2_reason": "明确区别固定价格距离与固定资金风险，给波动率定止损、风险预算反推仓位的实例；足够说明为何各品种的同一百分比无意义。",
+      "review2_evidence": [
+        {
+          "witness_begin": 86,
+          "witness_end": 118,
+          "witness_sha256": "edd4286e50212c773c808fe0d37b9917f9b08ce4c6a0c176b7f13216b493b036"
+        },
+        {
+          "witness_begin": 353,
+          "witness_end": 381,
+          "witness_sha256": "0b623cbf4c085c5e437aa3e67aa005503f058b91e7e3e3ddf42c43465490af4e"
+        }
+      ]
+    },
+    {
+      "question_id": "q05",
+      "blind_slot": "02",
+      "block_id": "qp105_p2",
+      "source_file": "投资策略（持续更新）/交易千篇之105 止损的方法：固定比例止损.txt",
+      "review1_grade": 2,
+      "review2_grade": 2,
+      "review2_reason": "直接说明忽视行情技术结构，止损落在密集成交/流动性低点而被随机波动触发，并提出改为风险预算。无人需要借其他段才回答核心原因。",
+      "review2_evidence": [
+        {
+          "witness_begin": 269,
+          "witness_end": 290,
+          "witness_sha256": "38b319ab72200d72740246c1c08c5df61dd07d08afa8d33fc74e66ef421dbbd7"
+        },
+        {
+          "witness_begin": 290,
+          "witness_end": 322,
+          "witness_sha256": "be6cff47d1b017452e5ef61bf44bd2cd71a7f42abe6d40b0b9eca39ab22ac7c1"
+        },
+        {
+          "witness_begin": 461,
+          "witness_end": 473,
+          "witness_sha256": "a5a2e500ed3ce50e534082f955f94103b15255e0aa0ff43e68252770584d8a3f"
+        }
+      ]
+    },
+    {
+      "question_id": "q05",
+      "blind_slot": "03",
+      "block_id": "qp105_p1",
+      "source_file": "投资策略（持续更新）/交易千篇之105 止损的方法：固定比例止损.txt",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "解释固定比例纪律和无视技术点位/洗盘，但没有讲各股自然波动差异或如何匹配波动与仓位；定义可作背景。",
+      "review2_evidence": [
+        {
+          "witness_begin": 117,
+          "witness_end": 145,
+          "witness_sha256": "adfb1b45a261e6c660257e59a125d260c8118bedd6f4c721d3686c41e7f25b92"
+        },
+        {
+          "witness_begin": 287,
+          "witness_end": 323,
+          "witness_sha256": "43e8cba41845e4eaa7c68ec8672a5d2fa204b9aba5a2cc481ac68ee6adb9b60c"
+        }
+      ]
+    },
+    {
+      "question_id": "q05",
+      "blind_slot": "04",
+      "block_id": "rz38_p3",
+      "source_file": "投资策略（持续更新）/第38章 技术分析的更新：市场在变，方法也要微调.txt",
+      "review1_grade": 2,
+      "review2_grade": 1,
+      "review2_reason": "直接提出波动大时固定3%容易被正常波动洗出、应放宽，但没有具体不同个股波动/技术结构与资金风险预算的解释。",
+      "review2_evidence": [
+        {
+          "witness_begin": 162,
+          "witness_end": 186,
+          "witness_sha256": "41cab0755fe67e7b7570963b7e2ee57f750dd5f0bb729f6e89cfcf82f59a6cd6"
+        }
+      ]
+    },
+    {
+      "question_id": "q05",
+      "blind_slot": "05",
+      "block_id": "rz60_p5",
+      "source_file": "投资策略（持续更新）/第60章 损失厌恶：宁愿死扛也不愿止损.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "讲损失厌恶、预设并坚守8%止损及监控频率；没有说明统一比例何以被正常波动触发，示例仍为固定比例。",
+      "review2_evidence": [
+        {
+          "witness_begin": 91,
+          "witness_end": 109,
+          "witness_sha256": "2301310f4e6b93f1e313c650e0007c871c84d873bad46adbbced1d3d9ccdbd20"
+        }
+      ]
+    },
+    {
+      "question_id": "q05",
+      "blind_slot": "06",
+      "block_id": "qp90_p5",
+      "source_file": "投资策略（持续更新）/交易千篇之90 自我对话：用积极的语言和自己对话.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "讲情绪、交易前问自己以及市场波动中的心理管理，未解释固定百分比止损的缺陷。",
+      "review2_evidence": [
+        {
+          "witness_begin": 121,
+          "witness_end": 143,
+          "witness_sha256": "8ad7942c54debfafd5bd870cc826fd8180e1aa1a5950a7b448f1cce72ebddc5c"
+        }
+      ]
+    },
+    {
+      "question_id": "q05",
+      "blind_slot": "07",
+      "block_id": "qp104_p3",
+      "source_file": "投资策略（持续更新）/交易千篇之104 不止损的代价：从套牢到深套.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "强调不止损的成本，并非同幅止损误触发的机制。",
+      "review2_evidence": [
+        {
+          "witness_begin": 75,
+          "witness_end": 99,
+          "witness_sha256": "bd743e83278606bed7cc323e58298e8dfcccdb64526a43b64953e2b96ee4a06c"
+        }
+      ]
+    },
+    {
+      "question_id": "q16",
+      "blind_slot": "01",
+      "block_id": "ot_供需平衡表与周期分析框架_p3",
+      "source_file": "投资策略（持续更新）/产业链方法论/供需平衡表与周期分析框架.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "直接说明周期顶部盈利好而PE最低、还提价格高位和扩产/利润分配，但没有完整供需、库存、产能框架。",
+      "review2_evidence": [
+        {
+          "witness_begin": 94,
+          "witness_end": 109,
+          "witness_sha256": "92c3d18428cda147dd424c5eacd29b95660567501b9ce4499c676331557c0af8"
+        },
+        {
+          "witness_begin": 1,
+          "witness_end": 19,
+          "witness_sha256": "5dc81e2cb1e1decb50af30fb0d27945ba45b05b6904fefa29086ac422f34219d"
+        }
+      ]
+    },
+    {
+      "question_id": "q16",
+      "blind_slot": "02",
+      "block_id": "rz11_p5",
+      "source_file": "投资策略（持续更新）/第11章 我花了三年才接受——低PE不是便宜，是市场在对你喊话.txt",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "确认利润周期高点应按平均利润重算PE，提醒查行业衰退与公司基本面。缺具体供需、价格、库存、产能四项。",
+      "review2_evidence": [
+        {
+          "witness_begin": 25,
+          "witness_end": 50,
+          "witness_sha256": "4b5bb0655bdfbbf000615cc981fe1a7d6fe271c00f9308653aa74e7e7f5ce0bf"
+        },
+        {
+          "witness_begin": 4,
+          "witness_end": 13,
+          "witness_sha256": "51bcf694727a8ceb6ee67d2521cf2a96a8de87fe2b8deeb0e63b22412480f81b"
+        }
+      ]
+    },
+    {
+      "question_id": "q16",
+      "blind_slot": "03",
+      "block_id": "rz11_p1",
+      "source_file": "投资策略（持续更新）/第11章 我花了三年才接受——低PE不是便宜，是市场在对你喊话.txt",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "能解释历史盈利分母与未来预期错位/低PE陷阱，但案例是银行利润下滑，不完整说明周期股顶部和所需行业指标。",
+      "review2_evidence": [
+        {
+          "witness_begin": 200,
+          "witness_end": 230,
+          "witness_sha256": "62b5847367bc1c72d417d8a7df6d0f80a6464a938f8c451aabdad3256eec9a05"
+        },
+        {
+          "witness_begin": 405,
+          "witness_end": 426,
+          "witness_sha256": "f6fc95f30d17c626d21aea3bd307f80590043ac40983a99425a79bc7ebee77f1"
+        }
+      ]
+    },
+    {
+      "question_id": "q16",
+      "blind_slot": "04",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p4",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "PE公式及高科技亏损时产业和企业拐点的讨论有助解释分母，但高科技负PE不是周期股高盈利低PE场景，也没有四项行业核验。",
+      "review2_evidence": [
+        {
+          "witness_begin": 195,
+          "witness_end": 213,
+          "witness_sha256": "dd52362d234fd5fe1e5705148910c4d7c88e35c7264dca7341d6bd9df5ff98b6"
+        },
+        {
+          "witness_begin": 324,
+          "witness_end": 340,
+          "witness_sha256": "99a7f4c1b4c54e0fa5efc62cf1892ba2aff7c9a57180464cfd5c92d228228a43"
+        }
+      ]
+    },
+    {
+      "question_id": "q16",
+      "blind_slot": "05",
+      "block_id": "ot_供需平衡表与周期分析框架_p1",
+      "source_file": "投资策略（持续更新）/产业链方法论/供需平衡表与周期分析框架.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "供给/需求、价格分位、库存、产能四项完整，但本段没有市盈率、盈利顶部和分母错觉的显式解释。",
+      "review2_evidence": [
+        {
+          "witness_begin": 79,
+          "witness_end": 96,
+          "witness_sha256": "b756542dc55ab60aec08561ee969d45dc6b961d164f8abdf07db8dfc02595068"
+        },
+        {
+          "witness_begin": 463,
+          "witness_end": 492,
+          "witness_sha256": "4f9d17567c6b8e8e0adcd16aaee96b9151df4e863f1aca565a29b06733ba06bd"
+        }
+      ]
+    },
+    {
+      "question_id": "q16",
+      "blind_slot": "06",
+      "block_id": "qp98_p3",
+      "source_file": "投资策略（持续更新）/交易千篇之98 别把所有钱都押在股市里.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "讲资产配置、集中投资风险、宏观波动及预期收益，不能解释周期股PE错觉或具体行业指标。",
+      "review2_evidence": [
+        {
+          "witness_begin": 215,
+          "witness_end": 233,
+          "witness_sha256": "d1ddf7d0b4bab2c8b86e2016376f63e97d174ad765a75286344864b3201d07ed"
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "blind_slot": "01",
+      "block_id": "ot_超景气价值投资-识别现象级事件_三__p7",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投资-识别现象级事件（三）.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "提供真实性核实建议、传播性与规模性，例子还表明大范围扩散未必是真；缺时效性和实质供需核验。",
+      "review2_evidence": [
+        {
+          "witness_begin": 1,
+          "witness_end": 17,
+          "witness_sha256": "53ba189e601844c90684636268c618f488ccccd253a347aaf10e2eaa7f9028d3"
+        },
+        {
+          "witness_begin": 96,
+          "witness_end": 108,
+          "witness_sha256": "413e6715c2d983ac8537dcd2427cc39778a50a96597ccea9268762275f4a0752"
+        },
+        {
+          "witness_begin": 427,
+          "witness_end": 435,
+          "witness_sha256": "62479382136e237b3147f6a1484038e39bd42e3581b210df79dc2a1ce76132ca"
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "blind_slot": "02",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p8",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "强调季度拐点可能一次性、须持续跟进财报和行业实证，对识别短炒有帮助但未展开突发事件四要素或直接供需。",
+      "review2_evidence": [
+        {
+          "witness_begin": 175,
+          "witness_end": 191,
+          "witness_sha256": "03ae12103e5dea59c2f319f26988420cbc3dae517b0546451f5ac84311011795"
+        },
+        {
+          "witness_begin": 196,
+          "witness_end": 219,
+          "witness_sha256": "b05a09b33a82cf12d049a037c00c92dd94074109737829d02909fa0dd8665c36"
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "blind_slot": "03",
+      "block_id": "ot_超景气价值投机-笨韭双击_四__p9",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-笨韭双击（四）.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "明确对照产业新闻与企业财报改善证据，提醒双拐点验证；没有真实性、传播性、规模性、时效性逐项辨别。",
+      "review2_evidence": [
+        {
+          "witness_begin": 90,
+          "witness_end": 103,
+          "witness_sha256": "3653b52587e296cc1907a76f80ae5cc8f74e7a9096b3166e864b548e63fd3220"
+        },
+        {
+          "witness_begin": 122,
+          "witness_end": 148,
+          "witness_sha256": "0bea5d650e6075d40fca5ca04e3a56c9bf89ad9bf20c609bff9e39b71e39a8a1"
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "blind_slot": "04",
+      "block_id": "ot_超景气价值投机-剑宗气宗双模式_五__p3",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-剑宗气宗双模式（五）.md",
+      "review1_grade": 0,
+      "review2_grade": 1,
+      "review2_reason": "将行业级现象事件与一般政策/概念、合作等消息驱动区分，可用于识别短炒与深层影响；缺查证和量化框架。",
+      "review2_evidence": [
+        {
+          "witness_begin": 76,
+          "witness_end": 95,
+          "witness_sha256": "1d267267c978ce332ec435ae2013abdf8b0a3a0040b1b6ae3a24ae9a91e7cc76"
+        },
+        {
+          "witness_begin": 124,
+          "witness_end": 130,
+          "witness_sha256": "c5386d9ddd638b9016ad831eb0cb44ab11bb434d3a18cf88d825fb46cd2d363a"
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "blind_slot": "05",
+      "block_id": "ot_超景气价值投机-基础框架_一__p4",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-基础框架（一）.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "给出真实拐点应颠覆行业格局/经济价值并创造新市场空间的标准，但缺四维、验证步骤及供需实际证据。",
+      "review2_evidence": [
+        {
+          "witness_begin": 34,
+          "witness_end": 50,
+          "witness_sha256": "ad7e8117a5348dde8f8047d2b769755fc7ab0500cf798f900cfacf25c92af86e"
+        },
+        {
+          "witness_begin": 205,
+          "witness_end": 221,
+          "witness_sha256": "995617148972bcf379d05b1625dfd1e2c336d935b566de0f4777b339c9c8a863"
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "blind_slot": "06",
+      "block_id": "ot_超景气价值投资-识别现象级事件_三__p8",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投资-识别现象级事件（三）.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "明确时效与首次冲击、重复消息的边际递减；只有第四要素，未说明其他三项和实质产业验证。",
+      "review2_evidence": [
+        {
+          "witness_begin": 98,
+          "witness_end": 108,
+          "witness_sha256": "e0f3e0d8d3d9e4bb495731f1ebba38ab7ad8d3acccae3990cb7582cbc9f0c9b4"
+        },
+        {
+          "witness_begin": 111,
+          "witness_end": 132,
+          "witness_sha256": "aa9629fdc998bcd41c71a3a6e0384630622c0b65da58be2185777b8bdc0eef23"
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "blind_slot": "07",
+      "block_id": "ot_超景气价值投机-基础框架_一__p16",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投机-基础框架（一）.md",
+      "review1_grade": 0,
+      "review2_grade": 1,
+      "review2_reason": "锂矿产能扩张、价格下降的实际产业变量示例有助区分真实供需变化；只是整体工作流总结，缺突发新闻具体四项。",
+      "review2_evidence": [
+        {
+          "witness_begin": 8,
+          "witness_end": 26,
+          "witness_sha256": "a7ae1ebc5165472ed082634f3db876e8eb356f26991e349e3ba5df03cb80641d"
+        },
+        {
+          "witness_begin": 77,
+          "witness_end": 81,
+          "witness_sha256": "0f32315bd2e19fa27038dc9ac60f7534328bd757b93893d9c9d012c955b4032a"
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "blind_slot": "08",
+      "block_id": "ot_超景气价值投资-识别现象级事件_三__p6",
+      "source_file": "投资策略（持续更新）/笨总教学 bilibili-笨笨的韭菜/选股逻辑-教学/超景气价值投资-识别现象级事件（三）.md",
+      "review1_grade": 1,
+      "review2_grade": 1,
+      "review2_reason": "解释真实性的一票否决、谣言个案和交叉验证；虽提四要素标题，正文没有另外三项或供需检验。",
+      "review2_evidence": [
+        {
+          "witness_begin": 145,
+          "witness_end": 155,
+          "witness_sha256": "dfefd7e2b68e9f6c998daa19530ac3a606ec279642d6f2bf8d377b1e8d38a147"
+        },
+        {
+          "witness_begin": 427,
+          "witness_end": 453,
+          "witness_sha256": "efd2f41eabfa3ed7ba9860e15f3e43422ba6b83544924d3e075bf40963e195a3"
+        }
+      ]
+    },
+    {
+      "question_id": "q21",
+      "blind_slot": "01",
+      "block_id": "qp91_p3",
+      "source_file": "投资策略（持续更新）/交易千篇之91 成功体验：积累正反馈，建立信心.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "全市场/沪指成交额、历史复盘和心理文章，未有600519最近完整交易日收盘价与成交额两字段及日期。",
+      "review2_evidence": [
+        {
+          "witness_begin": 152,
+          "witness_end": 179,
+          "witness_sha256": "5c48d50d0db3200a0747de2777cad76f255e7ccc7d2e377b336125e148b80d6f"
+        }
+      ]
+    },
+    {
+      "question_id": "q21",
+      "blind_slot": "02",
+      "block_id": "qp84_p3",
+      "source_file": "投资策略（持续更新）/交易千篇之84 建立交易清单：用规则代替情绪.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "宏和科技成交额和历史茅台价例子不能当600519最近交易日行情；缺当日收盘价、成交额及日期。",
+      "review2_evidence": [
+        {
+          "witness_begin": 113,
+          "witness_end": 122,
+          "witness_sha256": "2c9392b735ee8bad339e01f770afa37abf542ff9096b0afae4fa3bb3212c92e2"
+        },
+        {
+          "witness_begin": 345,
+          "witness_end": 359,
+          "witness_sha256": "79f69218f7eddb59d9722fd3379d714d4cc117e2b7da350f3e1489f99fae3603"
+        }
+      ]
+    },
+    {
+      "question_id": "q21",
+      "blind_slot": "03",
+      "block_id": "qp96_p3",
+      "source_file": "投资策略（持续更新）/交易千篇之96 做好该做的，结果随缘.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "两市成交额变动与北向/板块流入非指定股，不能提供该完整交易日数据。",
+      "review2_evidence": [
+        {
+          "witness_begin": 52,
+          "witness_end": 69,
+          "witness_sha256": "733fa26db581a4765f3462f61605efed70285be66b5377bad522a33325309ab3"
+        }
+      ]
+    },
+    {
+      "question_id": "q21",
+      "blind_slot": "04",
+      "block_id": "rz06_p1",
+      "source_file": "投资策略（持续更新）/第06章 成交量谎言：热闹的葬礼和冷清的婚礼.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "概念性成交量教学及2021历史白酒例子，缺指定证券、最近收盘日期和成交额。",
+      "review2_evidence": [
+        {
+          "witness_begin": 345,
+          "witness_end": 366,
+          "witness_sha256": "fa8c5f4392f8ddeee7b7b36835117795869b808179b34ee84b99ace78ba73069"
+        }
+      ]
+    },
+    {
+      "question_id": "q21",
+      "blind_slot": "05",
+      "block_id": "qp93_p2",
+      "source_file": "投资策略（持续更新）/交易千篇之93 压力管理：投资不是生活的全部.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "其他个股成交额和全市场统计不能提供600519真实最近收盘与成交额。",
+      "review2_evidence": [
+        {
+          "witness_begin": 64,
+          "witness_end": 94,
+          "witness_sha256": "201682bcb066c88cde501435aeb92e9b4ab09e45d06d5490e686c35639837990"
+        }
+      ]
+    },
+    {
+      "question_id": "q24",
+      "blind_slot": "01",
+      "block_id": "rz17_p4",
+      "source_file": "投资策略（持续更新）/第17章 回踩不破加仓：你看到的是地板，下面可能有十八层地狱.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "讲个人账户冲动加仓后减仓，与控股股东首次披露计划无关；无公告日期和链接。",
+      "review2_evidence": [
+        {
+          "witness_begin": 244,
+          "witness_end": 258,
+          "witness_sha256": "2d15ce41678d42840289822da656138f44128695abc19ea387d8f75a1b8f54a8"
+        }
+      ]
+    },
+    {
+      "question_id": "q24",
+      "blind_slot": "02",
+      "block_id": "qp456_p12",
+      "source_file": "投资策略（持续更新）/交易千篇之456-459 熊市怎么活：确认、仓位、选股、实操.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "熊市选股和负面公告一般提醒，没有本周实际公司及控股股东减持公告。",
+      "review2_evidence": [
+        {
+          "witness_begin": 332,
+          "witness_end": 348,
+          "witness_sha256": "7bf4a3769ffa72c57815bb3f2b6d183f7fa89952993a3fbd570ca1105d1c47a0"
+        }
+      ]
+    },
+    {
+      "question_id": "q24",
+      "blind_slot": "03",
+      "block_id": "qp451_p3",
+      "source_file": "投资策略（持续更新）/交易千篇之451-455 熊市三段.txt",
+      "review1_grade": 0,
+      "review2_grade": 0,
+      "review2_reason": "讲熊市估值下移及历史龙头补跌，不是本周控股股东公告证据。",
+      "review2_evidence": [
+        {
+          "witness_begin": 333,
+          "witness_end": 353,
+          "witness_sha256": "c998664bfb37af6785622e8a89330af772671bb9a2195e6b533d06826ce2badc"
+        }
+      ]
+    }
+  ]
+}
