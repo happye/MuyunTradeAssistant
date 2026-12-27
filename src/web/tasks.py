@@ -34,12 +34,17 @@ def _prune_done_tasks_locked() -> None:
         _tasks.pop(tid, None)
 
 
-def start_task(fn, *args, **kwargs) -> str:
-    """启动后台任务，返回 task_id。fn 返回结果或抛异常。"""
+def start_task(fn, *args, task_key=None, **kwargs) -> str:
+    """启动后台任务；同一显式 task_key 正在执行时返回原任务。"""
     task_id = uuid.uuid4().hex[:8]
     with _lock:
         _prune_done_tasks_locked()
+        if task_key is not None:
+            for tid, task in reversed(_tasks.items()):
+                if task.get("key") == task_key and task["status"] == "running":
+                    return tid
         _tasks[task_id] = {
+            "key": task_key,
             "status": "running",
             "result": None,
             "error": None,
@@ -68,3 +73,12 @@ def get_task(task_id: str):
     """查任务状态。返回 {status, result, error, started} 或 None。"""
     with _lock:
         return _tasks.get(task_id)
+
+
+def latest_task(task_key):
+    """取指定业务键的最近任务快照，查看状态不会启动工作。"""
+    with _lock:
+        for task_id, task in reversed(_tasks.items()):
+            if task.get("key") == task_key:
+                return task_id, task.copy()
+    return None, None

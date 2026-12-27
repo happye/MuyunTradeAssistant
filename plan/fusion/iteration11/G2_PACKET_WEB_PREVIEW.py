@@ -1,7 +1,7 @@
 """Run the real project Flask application for a loopback-only controlled G2 preview.
 Usage: python -B G2_PACKET_WEB_PREVIEW.py --project <candidate checkout> --state-dir <new temp dir> --port 18765
-Open http://127.0.0.1:18765; click real scan button, then candidate 600519 (A01 HOLD)
-and 000001 (A02 blocked EXIT). Actual app/HTMX/JS/routes/workers/proposals/evidence.
+Open http://127.0.0.1:18765; load fixtures, select 600519 (A01 HOLD), and explicitly analyze it,
+then do the same with 000001 (A02 blocked EXIT). Actual Flask/HTMX/routes/workers/proposals/evidence.
 Only controlled external leaves and seven-layer output are synthetic; no paid AI/market request.
 """
 import argparse
@@ -75,6 +75,7 @@ class Engine:
 web._scanner=SimpleNamespace(quick_scan=lambda **kw:([ScanCandidate(stock_code=c,stock_name=n,price=10.,
     change_pct=1.,turnover_rate=0.,volume_ratio=0.) for c,n in NAMES.items()],{'total_stocks':2}))
 web._orchestrator=Engine();web._portfolio=pm  # native _init_engines short-circuits on ready engines
+web.app.config["G2_CONTROLLED_PREVIEW"] = True
 AKShareClient.calculate_indicators=staticmethod(quote)
 NewsClient.get_macro_news_with_status=staticmethod(lambda **kw:([], 'empty'))
 
@@ -104,5 +105,5 @@ def getaddrinfo(host,*a,**kw):
     return native_getaddrinfo(host,*a,**kw)
 
 socket.socket.connect=connect;socket.socket.connect_ex=connect_ex;socket.getaddrinfo=getaddrinfo
-print(f'G2 controlled real Flask preview: http://127.0.0.1:{args.port} state={state}',flush=True)
+print(f'G2 controlled preview (fixed test securities, no live scanner): http://127.0.0.1:{args.port} state={state}',flush=True)
 web.app.run(host='127.0.0.1',port=args.port,debug=False,use_reloader=False,threaded=True)

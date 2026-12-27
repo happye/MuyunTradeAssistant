@@ -1,0 +1,27 @@
+<div class="p-3 border-b border-gray-200">
+    <div class="flex gap-2 items-center flex-wrap">
+        <span class="font-semibold text-sm">所选股票 {{ selected_code }}</span>
+        <button type="button" hx-post="{{ url_for('analyze', code=selected_code) }}"
+                hx-target="#analysis-panel" hx-swap="innerHTML" hx-sync="#analysis-panel:replace"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">
+            {{ "重新分析" if analysis_result else "开始深度分析" }}
+        </button>
+    </div>
+    {% if analysis_error %}
+    <p class="text-red-700 text-sm mt-2" role="alert">分析失败：{{ analysis_error }}</p>
+    {% elif analysis_result %}
+    <p class="text-sm mt-2">
+        {{ "上次分析 · 缓存" if analysis_cached else "分析完成" }}
+        | 完成时间：{{ analysis_finished or "未记录" }}
+        | 行情时间：{{ stock_data.quote_as_of or "未记录" }}
+    </p>
+    {% if analysis_cached %}
+    <p class="text-gray-600 text-sm">以下是当时的结果，未重新查询行情或账户。需要最新结果，请点“重新分析”。</p>
+    {% endif %}
+    {% else %}
+    <p class="text-gray-600 text-sm mt-2">{{ selection_message }} 点击按钮后才读取数据并开始分析。</p>
+    {% endif %}
+</div>
+{% if analysis_result %}
+{% include "fragments/analysis_panel.html" %}
+{% endif %}

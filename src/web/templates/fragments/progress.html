@@ -1,6 +1,7 @@
 {% if status == "running" %}
 <div hx-get="/{{ action }}/{{ task_id }}" hx-trigger="every 2s" hx-target="#{{ target }}" hx-swap="innerHTML"
-     class="text-blue-600 p-3">
+     {% if target == "analysis-panel" %}hx-sync="#analysis-panel:drop"{% endif %}
+     class="text-blue-600 p-3" role="status">
     {{ message|default("处理中") }} <span class="animate-pulse">⏳</span>
 </div>
 {% elif status == "error" %}

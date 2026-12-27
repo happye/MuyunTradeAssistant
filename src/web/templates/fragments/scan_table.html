@@ -1,3 +1,12 @@
+{% if config.G2_CONTROLLED_PREVIEW %}
+<p class="text-amber-800 bg-amber-50 text-sm p-2">离线验收样例，仅展示固定的 600519 / 000001；与筛选效果、当前行情无关。</p>
+{% elif scan_rule %}
+<p class="text-gray-600 text-sm p-2">筛选：{{ scan_rule_label }}
+    <span class="text-xs">({{ scan_rule }})</span>{% if scan_theme %} · 主题：{{ scan_theme }}{% endif %}</p>
+{% if scan_theme_fallback %}
+<p class="text-amber-800 text-sm p-2">主题未能用于筛选，本次仅按全市场规则扫描。</p>
+{% endif %}
+{% endif %}
 {% for warning in account_warnings %}
 <p class="text-yellow-600 text-sm p-2">{{ warning }}</p>
 {% endfor %}
@@ -16,10 +25,12 @@
     </thead>
     <tbody>
     {% for c in candidates %}
-        <tr class="hover:bg-blue-50 cursor-pointer border-b border-gray-100"
-            hx-post="/analyze/{{ c.stock_code }}" hx-target="#analysis-panel" hx-swap="innerHTML">
+        <tr class="hover:bg-blue-50 border-b border-gray-100">
             <td class="p-2">{{ loop.index }}</td>
-            <td class="font-mono">{{ c.stock_code }}</td>
+            <td><button type="button" class="font-mono text-blue-700 underline"
+                        hx-get="{{ url_for('analysis_selection', code=c.stock_code) }}"
+                        hx-target="#analysis-panel" hx-swap="innerHTML" hx-sync="#analysis-panel:replace"
+                        aria-label="查看 {{ c.stock_name }} {{ c.stock_code }}">{{ c.stock_code }}</button></td>
             <td>{{ c.stock_name }}</td>
             <td>{{ "%.2f"|format(c.price) if c.price else "-" }}</td>
             <td>{{ "%+.2f"|format(c.change_pct) if c.change_pct is not none else "-" }}</td>

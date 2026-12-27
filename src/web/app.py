@@ -6,16 +6,26 @@ _init_engines 在 work 函数内（不阻塞请求，progress 立即显示）。
 
 import logging
 import threading
+import time
+from datetime import datetime
 from pathlib import Path
 
-from flask import Flask, render_template, request
+from flask import Flask, make_response, render_template, request
 
-from src.web.tasks import get_task, start_task
+from src.web.tasks import get_task, latest_task, start_task
 
 logger = logging.getLogger(__name__)
 
 app = Flask(__name__, template_folder=str(Path(__file__).parent / "templates"))
 app.secret_key = "muyun-dev"
+
+_ANALYSIS_CACHE_SECONDS = 5 * 60
+_SCAN_RULES = {
+    "healthy_pullback": "健康回调（缩量小跌）",
+    "steady_advance": "温和上涨（放量上涨）",
+    "shrink_pullback": "缩量回调（深跌缩量）",
+    "value_pick": "低估值（按 PE / PB 和流动性筛选）",
+}
 
 _scanner = None
 _orchestrator = None
@@ -66,7 +76,7 @@ def _scan_work(rule="healthy_pullback", theme=None):
         rule_name=rule, market_query=theme, exclude_codes=exclude
     )
     result = {"candidates": candidates, "info": info, "count": len(candidates),
-              "account_warnings": account_warnings}
+              "account_warnings": account_warnings, "scan_rule": rule, "scan_theme": theme}
     if "error" in info:
         result["error"] = info["error"]
     return result
@@ -198,7 +208,7 @@ def _backtest_work(code, start, end, capital):
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", scan_rules=_SCAN_RULES)
 
 
 @app.route("/api/ping")
@@ -212,8 +222,9 @@ def scan():
     rule = request.form.get("rule", "healthy_pullback")
     theme = request.form.get("theme") or None
     task_id = start_task(_scan_work, rule, theme)
+    message = "加载固定验收样例…" if app.config.get("G2_CONTROLLED_PREVIEW") else "扫描中（全市场行情，约4分钟）"
     return render_template("fragments/progress.html", status="running", task_id=task_id,
-                           action="scan", target="scan-panel", message="扫描中（全市场行情，约4分钟）")
+                           action="scan", target="scan-panel", message=message)
 
 
 @app.route("/scan/<task_id>")
@@ -223,8 +234,9 @@ def scan_status(task_id):
         return render_template("fragments/progress.html", status="error",
                                action="scan", target="scan-panel", error="任务不存在"), 404
     if task["status"] == "running":
+        message = "加载固定验收样例…" if app.config.get("G2_CONTROLLED_PREVIEW") else "扫描中（约4分钟）"
         return render_template("fragments/progress.html", status="running", task_id=task_id,
-                               action="scan", target="scan-panel", message="扫描中（约4分钟）")
+                               action="scan", target="scan-panel", message=message)
     if task["status"] == "error":
         return render_template("fragments/progress.html", status="error",
                                action="scan", target="scan-panel", error=task["error"])
@@ -233,17 +245,56 @@ def scan_status(task_id):
         return render_template("fragments/progress.html", status="error",
                                action="scan", target="scan-panel", error=result["error"])
     candidates = result.get("candidates", [])
+    info = result.get("info", {})
+    rule = info.get("rule_name") or result.get("scan_rule")
     return render_template("fragments/scan_table.html", candidates=candidates,
+                           scan_rule=rule, scan_rule_label=_SCAN_RULES.get(rule, rule),
+                           scan_theme=result.get("scan_theme"),
+                           scan_theme_fallback=info.get("fallback_unfiltered"),
                            account_warnings=result.get("account_warnings", []))
+
+
+def _analysis_progress(task_id, message):
+    return render_template("fragments/progress.html", status="running", task_id=task_id,
+                           action="analyze-task", target="analysis-panel", message=message)
+
+
+def _analysis_result(result, code, task, *, cached=False):
+    finished_ts = task.get("finished_ts")
+    finished = datetime.fromtimestamp(finished_ts).astimezone().isoformat(
+        sep=" ", timespec="seconds") if finished_ts is not None else None
+    return render_template("fragments/analysis_selection.html", selected_code=code,
+                           analysis_cached=cached, analysis_finished=finished,
+                           analysis_result=True, **result)
+
+
+@app.route("/analysis-selection/<code>")
+def analysis_selection(code):
+    """只切换股票视图；不用行情接口、不新增分析或证据。"""
+    task_id, task = latest_task(("web-analysis", code))
+    if task is None:
+        html = render_template("fragments/analysis_selection.html", selected_code=code,
+                               selection_message="尚未开始分析。")
+    elif task["status"] == "running":
+        html = _analysis_progress(task_id, f"{code} 正在分析，继续查看同一次分析。")
+    elif task["status"] == "error" or not task["result"] or task["result"].get("error"):
+        html = render_template("fragments/analysis_selection.html", selected_code=code,
+                               selection_message="上次分析未成功。")
+    elif time.time() - task["finished_ts"] > _ANALYSIS_CACHE_SECONDS:
+        html = render_template("fragments/analysis_selection.html", selected_code=code,
+                               selection_message="上次分析已超过缓存时限。")
+    else:
+        html = _analysis_result(task["result"], code, task, cached=True)
+    response = make_response(html)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.route("/analyze/<code>", methods=["POST"])
 def analyze(code):
-    """触发深度分析（后台，progress 立即）"""
-    task_id = start_task(_analyze_work, code)
-    return render_template("fragments/progress.html", status="running", task_id=task_id,
-                           action="analyze-task", target="analysis-panel",
-                           message=f"分析 {code} 中（30-60s）")
+    """显式开始或重新分析；相同股票正在跑时沿用原任务。"""
+    task_id = start_task(_analyze_work, code, task_key=("web-analysis", code))
+    return _analysis_progress(task_id, f"正在深度分析 {code}（通常 30–60 秒）")
 
 
 @app.route("/analyze-task/<task_id>")
@@ -252,17 +303,15 @@ def analyze_status(task_id):
     if task is None:
         return render_template("fragments/progress.html", status="error",
                                action="analyze-task", target="analysis-panel", error="任务不存在"), 404
+    code = (task.get("key") or ("", ""))[1]
     if task["status"] == "running":
-        return render_template("fragments/progress.html", status="running", task_id=task_id,
-                               action="analyze-task", target="analysis-panel", message="分析中（30-60s）")
-    if task["status"] == "error":
-        return render_template("fragments/progress.html", status="error",
-                               action="analyze-task", target="analysis-panel", error=task["error"])
+        return _analysis_progress(task_id, f"正在深度分析 {code}（通常 30–60 秒）")
+    error = task["error"] if task["status"] == "error" else (task["result"] or {}).get("error")
+    if error:
+        return render_template("fragments/analysis_selection.html", selected_code=code,
+                               analysis_error=error)
     result = task["result"] or {}
-    if result.get("error"):
-        return render_template("fragments/progress.html", status="error",
-                               action="analyze-task", target="analysis-panel", error=result["error"])
-    return render_template("fragments/analysis_panel.html", **result)
+    return _analysis_result(result, code or result["stock_data"].stock_code, task)
 
 
 @app.route("/backtest/<code>", methods=["POST"])
