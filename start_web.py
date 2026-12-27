@@ -25,10 +25,23 @@ if sys.platform == "win32":
 
 from src.web.app import app
 
-if __name__ == "__main__":
+from werkzeug.serving import make_server
+
+
+def main():
     port = int(os.environ.get("PORT", 5000))
-    # 延迟 1s 开浏览器（等 flask 起来）
-    threading.Timer(1.0, lambda: webbrowser.open(f"http://localhost:{port}")).start()
-    # use_reloader=False: flask debug 默认开 reloader 启动主+子进程，
-    # 会导致 Timer 在两进程都跑 -> 开两次浏览器。关 reloader 单进程，开一次。
-    app.run(debug=True, use_reloader=False, port=port)
+    app.debug = True
+    try:
+        server = make_server("127.0.0.1", port, app, threaded=True)
+    except SystemExit as exc:
+        if exc.code == 1:
+            print("工作台未启动，未打开浏览器。若提示端口被占用，请先关闭旧工作台再运行。", file=sys.stderr)
+        raise
+    url = f"http://127.0.0.1:{server.server_port}"
+    print(f"暮云工作台：{url}", flush=True)
+    threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
+    server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
