@@ -409,6 +409,8 @@ class LotRules(BaseModel):
     security_id: str
     board: str = Field(description="板块（main/chinext/star/bj——规则差异来源）")
     min_order_qty: int = Field(gt=0, description="最低申报数量（股）")
+    max_order_qty: Optional[int] = Field(default=None, gt=0,
+        description="所核订单方式的单笔申报数量上限（股）；未提供时不假定上限或拆单")
     lot_step: int = Field(gt=0, description="递增单位（股；卖出零股规则独立由 sell_odd_lots_allowed 表达）")
     sell_odd_lots_allowed: bool = Field(default=True, description="卖出是否允许零股（清仓场景）")
     effective_from: str = Field(description="规则生效日期 YYYY-MM-DD（来源可查）")
@@ -473,7 +475,8 @@ def allocate_tradeable_budget(lines: list, snapshot: AccountSnapshot,
 
     - cash/NAV 未知或非有效正数、数量账户未核定 → CONDITIONAL（None≠0）；规则须有证券/生效日期/来源。
     - 预算含费不足最低申报量 → REJECTED + released_budget_weight（额度释放回池）
-    - 数量 = 可承担金额按 lot_step 向下取整；浮点不借取整突破上限
+    - 数量 = 可承担金额按 lot_step 向下取整；若规则明确提供该订单方式单笔上限，
+      同样按 lot_step 向下取整后限制在上限内，不自动拆单；浮点不借取整突破上限。
     - 卖出零股规则独立（buy 用 min_order_qty/lot_step；本函数只管新增买入——
       卖出数量由持仓批次与 R6 规则裁决）
     - 已持仓风险占用在 solve_budget 的压力约束内（不在此重复实现）；"未来回撤参数"
@@ -526,6 +529,9 @@ def allocate_tradeable_budget(lines: list, snapshot: AccountSnapshot,
                 blocked = "交易规则未知或不适用（证券/日期/来源未核定）"
             else:
                 rules_source = lr.source
+                if (lr.max_order_qty is not None
+                        and lr.max_order_qty // lr.lot_step * lr.lot_step < lr.min_order_qty):
+                    blocked = "申报上限与最低申报数量/递增单位不相容（请核对交易规则）"
         if not blocked:
             raw_price = price_provider(line.stock_code) if price_provider else None
             if isinstance(raw_price, (tuple, list)):
@@ -572,6 +578,8 @@ def allocate_tradeable_budget(lines: list, snapshot: AccountSnapshot,
         # 按 lot_step 向下取整（含费试算）
         affordable_cash = min(budget_amount, remaining_cash)
         qty = int(affordable_cash // (p * lr.lot_step) * lr.lot_step) if p > 0 else 0
+        if lr.max_order_qty is not None:
+            qty = min(qty, lr.max_order_qty // lr.lot_step * lr.lot_step)
         # 含费边界：数量取整后总成本+费用不得超过现金（最低佣金边界在此暴露）
         while qty >= lr.min_order_qty:
             amount = qty * p

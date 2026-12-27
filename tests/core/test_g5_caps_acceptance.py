@@ -54,3 +54,74 @@ def test_caps_partial_sell_recomputes_one_cash_pool_and_discrete_limits(tmp_path
     assert set(new_qty)=={'000002','688001'}
     assert (new_qty['000002'].quantity,new_qty['688001'].quantity)==(700,399)
     assert len(svc.log.events())==3
+
+
+# Known dated official limit-order quantity only, not a live exchange/broker/account adapter.
+SSE_RULE_SOURCE = ("https://www.sse.com.cn/lawandrules/sselawsrules2025/trade/universal/"
+                   "c/c_20260424_10816492.shtml §6.7 科创板限价申报")
+CAP_DAY = "2026-09-25"
+CAP_AT = datetime(2026, 9, 25, 15, tzinfo=ZoneInfo("Asia/Shanghai"))
+
+
+class ExplicitCapFixture(KnownFixture):
+    def __init__(self, max_qty=100000, *, star_only=True):
+        self.max_qty = max_qty
+        self.star_only = star_only
+
+    def lot_rules(self, security_id, as_of):
+        rule = super().lot_rules(security_id, as_of)
+        if security_id == "688001":
+            return LotRules(**{**rule.model_dump(), "max_order_qty": self.max_qty,
+                               "effective_from": "2026-07-06", "source": SSE_RULE_SOURCE})
+        if not self.star_only:
+            # Only a synthetic non-multiple upper bound to exercise the existing 100-share step.
+            return LotRules(**{**rule.model_dump(), "max_order_qty": self.max_qty})
+        return rule
+
+
+def _allocate_explicit_cap(codes, rule, *, cash=500000.0, nav=5000000.0, price=2.0):
+    from src.core.portfolio_policy import BudgetLine
+    from src.data.account_snapshot import AccountSnapshot
+    lines = [BudgetLine(stock_code=code, current_weight=0.0, add_weight=0.1,
+                        target_weight=0.1, horizon="MID") for code in codes]
+    snap = AccountSnapshot(as_of=CAP_AT, nav=nav, nav_priced_at=CAP_AT,
+                           cash_available=cash, data_completeness="QUANTITY_LEVEL")
+    return allocate_tradeable_budget(lines, snap, rule, as_of=CAP_DAY,
+                                     price_provider=lambda code: (price, CAP_AT))
+
+
+def test_dated_star_limit_quantity_is_a_single_order_cap_not_an_extra_ignored_field():
+    a, = _allocate_explicit_cap(["688001"], ExplicitCapFixture())
+    assert a.allocation_state is AllocationState.FEASIBLE
+    assert a.quantity == 100000
+    assert (a.estimated_cost, a.estimated_fee) == (200000.0, 60.0)
+    assert a.rules_source == SSE_RULE_SOURCE
+    assert a.indicative_weight == 0.1  # No automatic split or allocation increase.
+
+
+def test_quantity_cap_rounds_down_by_existing_lot_step():
+    a, = _allocate_explicit_cap(["000001"], ExplicitCapFixture(max_qty=1030, star_only=False))
+    assert a.allocation_state is AllocationState.FEASIBLE
+    assert (a.quantity, a.estimated_cost, a.estimated_fee) == (1000, 2000.0, 5.0)
+
+
+def test_explicit_cap_charges_only_actual_cost_and_fee_against_shared_cash():
+    rows = _allocate_explicit_cap(["688001", "000001"], ExplicitCapFixture(), cash=300100.)
+    assert len(rows) == 2 and all(a.allocation_state is AllocationState.FEASIBLE for a in rows)
+    assert [a.quantity for a in rows] == [100000, 50000]
+    total = sum(a.estimated_cost + a.estimated_fee for a in rows)
+    assert total == 300090.0 and total <= 300100.0
+    assert [a.indicative_weight for a in rows] == [0.1, 0.1]
+
+
+def test_unprovided_order_cap_keeps_preexisting_quantity_and_fee():
+    a, = _allocate_explicit_cap(["688001"], KnownFixture())
+    assert a.allocation_state is AllocationState.FEASIBLE
+    assert (a.quantity, a.estimated_cost, a.estimated_fee) == (249925, 499850.0, 149.95)
+
+
+def test_incompatible_explicit_order_cap_is_not_mislabeled_insufficient_cash():
+    a, = _allocate_explicit_cap(["000001"], ExplicitCapFixture(max_qty=50, star_only=False))
+    assert a.allocation_state is AllocationState.CONDITIONAL
+    assert a.quantity == 0 and a.estimated_cost is None and a.estimated_fee is None
+    assert "申报上限" in a.blocked_field and not a.rejected_reason
