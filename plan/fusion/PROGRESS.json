@@ -2318,6 +2318,11 @@
             "path": "plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md",
             "revision": "55236cf8f77dcd9a157ffb21992e041d681cfdad",
             "anchor": "真实DeepSeek单次2024Q1茅台官方49字段落，0→1正确数值，引用/数字一致；EXCERPT_GROUNDED、FACT_CHECKED 0；463/309 tokens。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_EXTRACTION_THINKING_ACCEPTANCE.md",
+            "revision": "2a7f8ebc9542bbdaceeaf55b89739d3fd1a4985b",
+            "anchor": "真实单源两次请求同一事实正确，错误嵌套修复，顶层思考关闭，输出309→128、总772→566；57代理/61主控定向通过。"
           }
         ],
         "basis": "current_plan_record"
@@ -2338,6 +2343,11 @@
             "path": "plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md",
             "revision": "55236cf8f77dcd9a157ffb21992e041d681cfdad",
             "anchor": "真实DeepSeek单次2024Q1茅台官方49字段落，0→1正确数值，引用/数字一致；EXCERPT_GROUNDED、FACT_CHECKED 0；463/309 tokens。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_EXTRACTION_THINKING_ACCEPTANCE.md",
+            "revision": "2a7f8ebc9542bbdaceeaf55b89739d3fd1a4985b",
+            "anchor": "真实单源两次请求同一事实正确，错误嵌套修复，顶层思考关闭，输出309→128、总772→566；57代理/61主控定向通过。"
           }
         ],
         "basis": "current_plan_record"
@@ -2345,12 +2355,12 @@
       "blockers": [
         {
           "type": "verification",
-          "reason": "已获用户本次有限真实模型调用许可，实际一次真实原件提取正确、引用逐字，仍为EXCERPT_GROUNDED。正式独立未见集、多形态准确率/引用置信校准及实际费用对照未核。",
+          "reason": "有限真实模型单例已验证、请求思考参数修复，实际同源观测总用量772→566；仍缺完整独立未见集、精确引用/置信校准及可比费用，不以单例计整卡。",
           "release_condition": "按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。"
         }
       ],
       "depends_on": [],
-      "next_action": "保持原标签与等级；按独立真实集严格核，单例不结卡。"
+      "next_action": "原有独立多种真实样本和评价预算需核；实际单例及参数修复已交付，不继续反复付费。"
     },
     {
       "id": "V1-G7-CORRECTIONS",
@@ -3846,6 +3856,57 @@
       "evidence": [
         "plan/fusion/iteration11/G2_WEB_MERGED_BROWSER_RECEIPT.json",
         "plan/fusion/iteration11/G2_NATIVE_CHAT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "G7-EXTRACTION-THINKING-20261227",
+      "date": "2026-12-27",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G7-EXTRACTION"
+      ],
+      "reason": "原生提取错误请求参数一处修复，实际同源两次输出token309→128，总772→566，61主控相关绿。原整卡独立样本未闭，分数不变。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 57,
+          "unknown": 2,
+          "lower": 51.351351351351354,
+          "upper": 53.153153153153156
+        },
+        "lower": 56.798124655267515,
+        "upper": 74.02555616841332,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 57,
+          "unknown": 2,
+          "lower": 51.351351351351354,
+          "upper": 53.153153153153156
+        },
+        "lower": 56.798124655267515,
+        "upper": 74.02555616841332,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G7_EXTRACTION_THINKING_ACCEPTANCE.md"
       ]
     }
   ],

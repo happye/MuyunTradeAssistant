@@ -652,15 +652,15 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 验收条件：按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。
 
-工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T06提取准确率与成本对照待办; [plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md](../../plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md)；定位：摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。; [plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md @55236cf8f77dcd9a157ffb21992e041d681cfdad](https://github.com/happye/MuyunTradeAssistant/blob/55236cf8f77dcd9a157ffb21992e041d681cfdad/plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md)；定位：真实DeepSeek单次2024Q1茅台官方49字段落，0→1正确数值，引用/数字一致；EXCERPT_GROUNDED、FACT_CHECKED 0；463/309 tokens。
+工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T06提取准确率与成本对照待办; [plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md](../../plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md)；定位：摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。; [plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md @55236cf8f77dcd9a157ffb21992e041d681cfdad](https://github.com/happye/MuyunTradeAssistant/blob/55236cf8f77dcd9a157ffb21992e041d681cfdad/plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md)；定位：真实DeepSeek单次2024Q1茅台官方49字段落，0→1正确数值，引用/数字一致；EXCERPT_GROUNDED、FACT_CHECKED 0；463/309 tokens。; [plan/fusion/iteration11/G7_EXTRACTION_THINKING_ACCEPTANCE.md @2a7f8ebc9542bbdaceeaf55b89739d3fd1a4985b](https://github.com/happye/MuyunTradeAssistant/blob/2a7f8ebc9542bbdaceeaf55b89739d3fd1a4985b/plan/fusion/iteration11/G7_EXTRACTION_THINKING_ACCEPTANCE.md)；定位：真实单源两次请求同一事实正确，错误嵌套修复，顶层思考关闭，输出309→128、总772→566；57代理/61主控定向通过。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T06提取准确率与成本对照待办; [plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md](../../plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md)；定位：摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。; [plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md @55236cf8f77dcd9a157ffb21992e041d681cfdad](https://github.com/happye/MuyunTradeAssistant/blob/55236cf8f77dcd9a157ffb21992e041d681cfdad/plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md)；定位：真实DeepSeek单次2024Q1茅台官方49字段落，0→1正确数值，引用/数字一致；EXCERPT_GROUNDED、FACT_CHECKED 0；463/309 tokens。
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：T06提取准确率与成本对照待办; [plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md](../../plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md)；定位：摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。; [plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md @55236cf8f77dcd9a157ffb21992e041d681cfdad](https://github.com/happye/MuyunTradeAssistant/blob/55236cf8f77dcd9a157ffb21992e041d681cfdad/plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md)；定位：真实DeepSeek单次2024Q1茅台官方49字段落，0→1正确数值，引用/数字一致；EXCERPT_GROUNDED、FACT_CHECKED 0；463/309 tokens。; [plan/fusion/iteration11/G7_EXTRACTION_THINKING_ACCEPTANCE.md @2a7f8ebc9542bbdaceeaf55b89739d3fd1a4985b](https://github.com/happye/MuyunTradeAssistant/blob/2a7f8ebc9542bbdaceeaf55b89739d3fd1a4985b/plan/fusion/iteration11/G7_EXTRACTION_THINKING_ACCEPTANCE.md)；定位：真实单源两次请求同一事实正确，错误嵌套修复，顶层思考关闭，输出309→128、总772→566；57代理/61主控定向通过。
 
 依赖：无
 
-- verification：已获用户本次有限真实模型调用许可，实际一次真实原件提取正确、引用逐字，仍为EXCERPT_GROUNDED。正式独立未见集、多形态准确率/引用置信校准及实际费用对照未核。；解除条件：按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。
+- verification：有限真实模型单例已验证、请求思考参数修复，实际同源观测总用量772→566；仍缺完整独立未见集、精确引用/置信校准及可比费用，不以单例计整卡。；解除条件：按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。
 
-下一步：保持原标签与等级；按独立真实集严格核，单例不结卡。
+下一步：原有独立多种真实样本和评价预算需核；实际单例及参数修复已交付，不继续反复付费。
 
 ### V1-G7-CORRECTIONS · 原件更正检索与追加修订
 
@@ -816,6 +816,7 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 - 2026-12-26 G7-WRITE-RACE-D2-20261226 / progress / V1-progress-1：五个独立实际迟到写入/清理竞态反例转绿，361相关、5424全量；原D2有限风险接受，验收+1，24/47。
 - 2026-12-27 G2-D4-USER-DECISIONS-20261227 / progress / V1-progress-1：G2真实浏览器和用户可见交互/视觉通过，D4独立AI盲审已完成，D1暂缓，D3独立于Dot日常研究；正式完整验收条件仍不足，指标和分母不变。
 - 2026-12-27 G2-PACKET-REAL-CHAT-20261227 / progress / V1-progress-1：真实浏览器与真实DeepSeek完整原生工具选择/证据/两终态自由解释均通过，G2闭合，验收+3；5469全量（含本轮Web/G4/RAG代码），无范围变更。
+- 2026-12-27 G7-EXTRACTION-THINKING-20261227 / progress / V1-progress-1：原生提取错误请求参数一处修复，实际同源两次输出token309→128，总772→566，61主控相关绿。原整卡独立样本未闭，分数不变。
 
 ## 历史遗留分流（不重复计分；待复核不是剔除V1）
 
