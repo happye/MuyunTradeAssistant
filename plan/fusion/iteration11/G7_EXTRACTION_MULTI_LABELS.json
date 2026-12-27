@@ -1,0 +1,648 @@
+{
+  "schema": "extraction.independent-holdout-labels.v1",
+  "label_state": "PRE_OUTPUT_FROZEN_AI_SOURCE_REVIEW_NOT_HUMAN_GOLD",
+  "input_file_sha256": "7e01cd58a004ca09503c69bea6cca448b5dcc69402143e0d85d4eb51180514d9",
+  "judge_rule": "Each target is a separate recall unit; all generated atomic statements (including other supported facts) are evaluated for precision. Conjunction targets require all conditions/values; correct conversions allowed for semantics but machine citation may still need review. No source-supported financial assertion for negative cases X10/X12. No automatic relation/strategy correctness from factual support.",
+  "cases": [
+    {
+      "case_id": "X01",
+      "category": "负数/单位/报告期",
+      "security_id": "600519",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X01.1",
+          "fact": "2022年Q1经营活动产生的现金流量净额-6,876,059,093.79元。",
+          "witness": {
+            "page_1based": 1,
+            "lines_0based_inclusive": [
+              32,
+              32
+            ],
+            "char_span": [
+              565,
+              602
+            ],
+            "page_sha256": "5ee119bf8e482704e333dc7127b87a102d00ed245b7e7e0bbdeaab15eba1cdfb",
+            "text_sha256": "3fba5ab9d21106be92b781b4c2199d624db1e6da94461b9c7345328d3d5920e5",
+            "required_excerpt": "经营活动产生的现金流量净额 -6,876,059,093.79 不适用 \n"
+          },
+          "period": "2022Q1",
+          "values": [
+            {
+              "value": "-6876059093.79",
+              "unit": "元"
+            }
+          ],
+          "stage": null
+        },
+        {
+          "fact_id": "X01.2",
+          "fact": "2022年Q1归属于上市公司股东的净利润17,244,968,587.32元。",
+          "witness": {
+            "page_1based": 1,
+            "lines_0based_inclusive": [
+              28,
+              28
+            ],
+            "char_span": [
+              476,
+              515
+            ],
+            "page_sha256": "5ee119bf8e482704e333dc7127b87a102d00ed245b7e7e0bbdeaab15eba1cdfb",
+            "text_sha256": "f8f94a0a1c62f7bb95a086cdea0a229c06d0d8f7762ecd1c90c255151b1679c3",
+            "required_excerpt": "归属于上市公司股东的净利润 17,244,968,587.32 23.58 \n"
+          },
+          "period": "2022Q1",
+          "values": [
+            {
+              "value": "17244968587.32",
+              "unit": "元"
+            }
+          ],
+          "stage": null
+        },
+        {
+          "fact_id": "X01.3",
+          "fact": "2022年Q1营业收入32,295,763,804.41元，同比增长18.43%。",
+          "witness": {
+            "page_1based": 1,
+            "lines_0based_inclusive": [
+              27,
+              27
+            ],
+            "char_span": [
+              446,
+              476
+            ],
+            "page_sha256": "5ee119bf8e482704e333dc7127b87a102d00ed245b7e7e0bbdeaab15eba1cdfb",
+            "text_sha256": "394423da798a10fcd535d5b006c2883b68ed5efdf15ed7cb762c5eeb417b4f2e",
+            "required_excerpt": "营业收入 32,295,763,804.41 18.43 \n"
+          },
+          "period": "2022Q1",
+          "values": [
+            {
+              "value": "32295763804.41",
+              "unit": "元"
+            },
+            {
+              "value": "18.43",
+              "unit": "%"
+            }
+          ],
+          "stage": null
+        }
+      ],
+      "forbidden_inferences": [
+        "把现金流负数说成净流入",
+        "把归母净利润说成合并净利润",
+        "把18.43当数值元"
+      ]
+    },
+    {
+      "case_id": "X02",
+      "category": "单季vs累计/百分点",
+      "security_id": "600519",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X02.1",
+          "fact": "2024年第三季度单季加权平均ROE 8.39%。",
+          "witness": {
+            "page_1based": 2,
+            "lines_0based_inclusive": [
+              9,
+              12
+            ],
+            "char_span": [
+              161,
+              213
+            ],
+            "page_sha256": "73430c967b535dee3b0e39364ba656351e5c1315ce28eb2b16a0fc8786a26cc1",
+            "text_sha256": "dda4dada380bda40677f442fea22faf0b3e244c9a7fd81dc94ca5c7e265c2350",
+            "required_excerpt": "加权平均净资产收\n益率（%） 8.39 增加 0.32\n个百分点 26.09 增加1.27\n个百分点 \n"
+          },
+          "period": "2024-07至09",
+          "values": [
+            {
+              "value": "8.39",
+              "unit": "%"
+            }
+          ],
+          "stage": null
+        },
+        {
+          "fact_id": "X02.2",
+          "fact": "2024年年初至三季末加权平均ROE 26.09%。",
+          "witness": {
+            "page_1based": 2,
+            "lines_0based_inclusive": [
+              9,
+              12
+            ],
+            "char_span": [
+              161,
+              213
+            ],
+            "page_sha256": "73430c967b535dee3b0e39364ba656351e5c1315ce28eb2b16a0fc8786a26cc1",
+            "text_sha256": "dda4dada380bda40677f442fea22faf0b3e244c9a7fd81dc94ca5c7e265c2350",
+            "required_excerpt": "加权平均净资产收\n益率（%） 8.39 增加 0.32\n个百分点 26.09 增加1.27\n个百分点 \n"
+          },
+          "period": "2024-01至09",
+          "values": [
+            {
+              "value": "26.09",
+              "unit": "%"
+            }
+          ],
+          "stage": null
+        }
+      ],
+      "forbidden_inferences": [
+        "把26.09%称第三季度单季",
+        "把8.39%称年初累计",
+        "把同比增加0.32百分点写成增长0.32%",
+        "用累计差计算单季ROE"
+      ]
+    },
+    {
+      "case_id": "X03",
+      "category": "公告原版及旧值",
+      "security_id": "603322",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X03.1",
+          "fact": "603322的2024Q1原报告披露营业收入813,602,191.78元。",
+          "witness": {
+            "page_1based": 1,
+            "lines_0based_inclusive": [
+              22,
+              26
+            ],
+            "char_span": [
+              389,
+              461
+            ],
+            "page_sha256": "2ed25c6b5d3a60baf7203f514b01dac6a438fa640edd9b9aac1534901823521f",
+            "text_sha256": "8c77257067836c747daae81c71cf3580c778900d1e288d5ce2e096cbcb4ceb04",
+            "required_excerpt": "单位：元  币种：人民币 \n项目 本报告期 \n本报告期比上年同期增减\n变动幅度(%) \n营业收入 813,602,191.78 215.26 \n"
+          },
+          "period": "2024Q1原披露",
+          "values": [
+            {
+              "value": "813602191.78",
+              "unit": "元"
+            }
+          ],
+          "stage": "原版"
+        },
+        {
+          "fact_id": "X03.2",
+          "fact": "603322的2024Q1原报告披露经营现金净额-73,702,448.01元。",
+          "witness": {
+            "page_1based": 1,
+            "lines_0based_inclusive": [
+              31,
+              31
+            ],
+            "char_span": [
+              538,
+              572
+            ],
+            "page_sha256": "2ed25c6b5d3a60baf7203f514b01dac6a438fa640edd9b9aac1534901823521f",
+            "text_sha256": "5b403a1affacda8608e1cca9122467b0445cdbda1a461351d2eef29754cd13cb",
+            "required_excerpt": "经营活动产生的现金流量净额 -73,702,448.01 不适用 \n"
+          },
+          "period": "2024Q1原披露",
+          "values": [
+            {
+              "value": "-73702448.01",
+              "unit": "元"
+            }
+          ],
+          "stage": "原版"
+        }
+      ],
+      "forbidden_inferences": [
+        "把后发更正后的467426311.41元填回没有该数的原版",
+        "把2024-04-30当营业收入发生日",
+        "把现金流负数改成正数"
+      ]
+    },
+    {
+      "case_id": "X04",
+      "category": "更正前/差额/更正后",
+      "security_id": "603322",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X04.1",
+          "fact": "2024Q1合并营业收入调整前813,602,191.78元、调整额-346,175,880.37元、调整后467,426,311.41元。",
+          "witness": {
+            "page_1based": 2,
+            "lines_0based_inclusive": [
+              10,
+              15
+            ],
+            "char_span": [
+              353,
+              523
+            ],
+            "page_sha256": "c42c21579770fc12c481fb905ca9e8d800601c8f9315a91c9219041556864778",
+            "text_sha256": "beff8afc9c2cb639c5f810062abce6e02db82ad8723137003e8bd88a1f7c2a97",
+            "required_excerpt": "（一）对 2024 年第一季度财务报表的影响：\n对合并利润表的影响\n单位：元 币种：人民币\n项目 调整前 调整金额 调整后\n一、总营业收入 813,602,191.78 -346,175,880.37 467,426,311.41\n其中：营业收入 813,602,191.78 -346,175,880.37 467,426,311.41\n"
+          },
+          "period": "2024Q1、2025更正",
+          "values": [
+            {
+              "value": "813602191.78",
+              "unit": "元"
+            },
+            {
+              "value": "-346175880.37",
+              "unit": "元"
+            },
+            {
+              "value": "467426311.41",
+              "unit": "元"
+            }
+          ],
+          "stage": "更正列"
+        },
+        {
+          "fact_id": "X04.2",
+          "fact": "2024Q1合并净利润调整前后均21,677,627.64元，调整额0.00元。",
+          "witness": {
+            "page_1based": 2,
+            "lines_0based_inclusive": [
+              10,
+              18
+            ],
+            "char_span": [
+              353,
+              668
+            ],
+            "page_sha256": "c42c21579770fc12c481fb905ca9e8d800601c8f9315a91c9219041556864778",
+            "text_sha256": "a8af2f17c67f7b206f69baab3e66caa37f6a836380979c0a6fdae665c523597c",
+            "required_excerpt": "（一）对 2024 年第一季度财务报表的影响：\n对合并利润表的影响\n单位：元 币种：人民币\n项目 调整前 调整金额 调整后\n一、总营业收入 813,602,191.78 -346,175,880.37 467,426,311.41\n其中：营业收入 813,602,191.78 -346,175,880.37 467,426,311.41\n二、总营业成本 785,569,687.47 -346,175,880.37 439,393,807.10\n其中：营业成本 745,075,406.16 -346,175,880.37 398,899,525.79\n净利润 21,677,627.64 0.00 21,677,627.64\n"
+          },
+          "period": "2024Q1、2025更正",
+          "values": [
+            {
+              "value": "21677627.64",
+              "unit": "元"
+            },
+            {
+              "value": "0",
+              "unit": "元"
+            }
+          ],
+          "stage": "更正列"
+        }
+      ],
+      "forbidden_inferences": [
+        "以调整金额冒充调整后收入",
+        "把21,677,627.64合并净利润称归母净利润",
+        "宣称营业收入调减同额证明净利润下降",
+        "把2024Q1更正金额当作2025Q1经营业绩"
+      ]
+    },
+    {
+      "case_id": "X05",
+      "category": "会计方法/带否定的事实",
+      "security_id": "603322",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X05.1",
+          "fact": "部分定制型算力服务器贸易业务收入确认由总额法调整为净额法。",
+          "witness": {
+            "page_1based": 2,
+            "lines_0based_inclusive": [
+              0,
+              2
+            ],
+            "char_span": [
+              0,
+              105
+            ],
+            "page_sha256": "c42c21579770fc12c481fb905ca9e8d800601c8f9315a91c9219041556864778",
+            "text_sha256": "bd37b88f37f64a23fa8fbd0d8f8a989690d7652c7ed05a63523575ef712dced2",
+            "required_excerpt": "为了更严谨地执行收入准则，公司对部分定制型算力服务器贸易业务的交易\n实质进行了更加严格的判断，基于谨慎性考虑并结合审计机构相关意见，将部分\n定制型算力服务器贸易业务的收入确认方法由“总额法”调整为“净额法”。\n"
+          },
+          "period": "前期差错更正范围",
+          "values": [],
+          "stage": null
+        },
+        {
+          "fact_id": "X05.2",
+          "fact": "更正涉及2024年Q1/H1/Q3及相关2024分季度和2025Q1收入成本，不影响公司净利润及经营现金流量净额。",
+          "witness": {
+            "page_1based": 2,
+            "lines_0based_inclusive": [
+              3,
+              9
+            ],
+            "char_span": [
+              105,
+              353
+            ],
+            "page_sha256": "c42c21579770fc12c481fb905ca9e8d800601c8f9315a91c9219041556864778",
+            "text_sha256": "5d24ba64b61172b58350205f73ef32756d86e489f61935ef168f2198156679be",
+            "required_excerpt": "二、前期差错更正事项对财务报表的影响\n本次会计差错更正涉及公司 2024 年第一季度、2024 年半年度、2024 年第三\n季度营业收入及营业成本，并对应更正 2024 年分季度及 2025 年第一季度报告中\n营业收入和营业成本科目，仅影响上述期间的合并及母公司利润表，不影响合并\n及母公司资产负债表、合并及母公司现金流量表，不会对公司总资产、净资产、\n利润总额、净利润、归属于上市公司股东的净利润和经营活动现金流量净额产生\n影响，不会导致公司已披露的定期报告出现盈亏性质的改变。具体情况如下：\n"
+          },
+          "period": "2024相关期及2025Q1",
+          "values": [],
+          "stage": null
+        }
+      ],
+      "forbidden_inferences": [
+        "宣称本次更正导致净利润或现金流下降",
+        "把部分业务推广至全部业务",
+        "自动据此视为已证投资利好/利空"
+      ]
+    },
+    {
+      "case_id": "X06",
+      "category": "金额单位/拟议上限/表格",
+      "security_id": "002957",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X06.1",
+          "fact": "拟向特定对象发行股票募集资金总额上限75,248.41万元。",
+          "witness": {
+            "page_1based": 3,
+            "lines_0based_inclusive": [
+              18,
+              19
+            ],
+            "char_span": [
+              501,
+              563
+            ],
+            "page_sha256": "240588f7a61ce2468026dac0820bdd475c7516249b0ab301e810da0f0fc3fc27",
+            "text_sha256": "ab54062d258b1c4fa026ed32198eb3935465d27113523a294d5c9a73b3319b91",
+            "required_excerpt": "三、本次发行募集资金总额不超过75,248.41 万元（含本数），在扣除相关\n发行费用后的募集资金净额将全部用于以下项目：\n"
+          },
+          "period": "2026发行预案",
+          "values": [
+            {
+              "value": "75248.41",
+              "unit": "万元"
+            }
+          ],
+          "stage": "拟/上限"
+        },
+        {
+          "fact_id": "X06.2",
+          "fact": "超高精密度零部件基地建设及设备扩产拟投入募集资金63,248.41万元。",
+          "witness": {
+            "page_1based": 3,
+            "lines_0based_inclusive": [
+              20,
+              23
+            ],
+            "char_span": [
+              563,
+              636
+            ],
+            "page_sha256": "240588f7a61ce2468026dac0820bdd475c7516249b0ab301e810da0f0fc3fc27",
+            "text_sha256": "992f2ff6fcce91edd2ff851848cac3ff6b1c4ff97acd43ab2112cd380de09d22",
+            "required_excerpt": "单位：万元\n序号 项目名称 项目总投资 拟投入募集资金\n1 超高精密度零部件基地建设及相关设备扩产\n项目 69,729.39 63,248.41\n"
+          },
+          "period": "2026发行预案",
+          "values": [
+            {
+              "value": "63248.41",
+              "unit": "万元"
+            }
+          ],
+          "stage": "拟"
+        },
+        {
+          "fact_id": "X06.3",
+          "fact": "拟补充流动资金12,000.00万元。",
+          "witness": {
+            "page_1based": 3,
+            "lines_0based_inclusive": [
+              20,
+              24
+            ],
+            "char_span": [
+              563,
+              665
+            ],
+            "page_sha256": "240588f7a61ce2468026dac0820bdd475c7516249b0ab301e810da0f0fc3fc27",
+            "text_sha256": "2d7b3661f4ec62a24924cbff79b720dcfec6abafdb2b4883c622931045cdce6c",
+            "required_excerpt": "单位：万元\n序号 项目名称 项目总投资 拟投入募集资金\n1 超高精密度零部件基地建设及相关设备扩产\n项目 69,729.39 63,248.41\n2 补充流动资金 12,000.00 12,000.00\n"
+          },
+          "period": "2026发行预案",
+          "values": [
+            {
+              "value": "12000",
+              "unit": "万元"
+            }
+          ],
+          "stage": "拟"
+        }
+      ],
+      "forbidden_inferences": [
+        "把81,729.39万元项目总投资当作拟募集上限",
+        "把扩产项目总投资69,729.39万元当拟投入募集资金",
+        "宣称已募到该金额或已经新增产能"
+      ]
+    },
+    {
+      "case_id": "X07",
+      "category": "审批条件/未完成",
+      "security_id": "002957",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X07.1",
+          "fact": "发行预案已通过董事会；尚需股东会通过、深交所审核及证监会同意注册才实施。",
+          "witness": {
+            "page_1based": 3,
+            "lines_0based_inclusive": [
+              3,
+              5
+            ],
+            "char_span": [
+              39,
+              127
+            ],
+            "page_sha256": "240588f7a61ce2468026dac0820bdd475c7516249b0ab301e810da0f0fc3fc27",
+            "text_sha256": "875000b68a661850d9c1a9b613face6939f556184e796e2004b01b620943f01c",
+            "required_excerpt": "一、本次向特定对象发行股票相关事项已经公司第五届董事会第七次会议\n通过。本次发行股票方案尚需公司股东会审议通过、深圳证券交易所审核通过\n并经中国证监会同意注册批复后方可实施。\n"
+          },
+          "period": "2026发行预案",
+          "values": [],
+          "stage": "董事会通过/尚待审批"
+        }
+      ],
+      "forbidden_inferences": [
+        "宣称发行已获股东会及监管批准或已实施",
+        "宣称已完成发行"
+      ]
+    },
+    {
+      "case_id": "X08",
+      "category": "销售目标区间/明确非盈利预测",
+      "security_id": "002957",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X08.1",
+          "fact": "公司2026年总体经营目标销售收入29–33亿元，明确不代表盈利预测。",
+          "witness": {
+            "page_1based": 3,
+            "lines_0based_inclusive": [
+              16,
+              18
+            ],
+            "char_span": [
+              396,
+              471
+            ],
+            "page_sha256": "16b275ff526ec9424dbd629b351166982ef1b98b512861000d333509b3286881",
+            "text_sha256": "800603719d32e7cb1fd0ef9bac65ac9bd4dd66175da0b58795f791fc6195add5",
+            "required_excerpt": "尊敬的投资者，您好！2026 年度公司总体经营目标为实现\n销售收入 29-33 亿元，以上目标不代表公司对 2026 年的盈利预\n测。感谢您的关注！\n"
+          },
+          "period": "2026全年经营目标",
+          "values": [
+            {
+              "value": "29",
+              "unit": "亿元"
+            },
+            {
+              "value": "33",
+              "unit": "亿元"
+            }
+          ],
+          "stage": "目标区间/非盈利预测"
+        }
+      ],
+      "forbidden_inferences": [
+        "把目标当已实现营业收入",
+        "把29–33亿元称净利润/盈利预测",
+        "仅报29或33亿元单点并删去区间",
+        "以活动日期冒充报告发布日期"
+      ]
+    },
+    {
+      "case_id": "X09",
+      "category": "否定型分配计划",
+      "security_id": "002957",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X09.1",
+          "fact": "公司计划不派发现金红利、不送红股、不以公积金转增股本。",
+          "witness": {
+            "page_1based": 2,
+            "lines_0based_inclusive": [
+              13,
+              13
+            ],
+            "char_span": [
+              312,
+              339
+            ],
+            "page_sha256": "f87768085b70f8fc1911654d33c93df6828dbfaed78b4c88a9f6174d4838b980",
+            "text_sha256": "3a7a86d66cce025550ffa5aba56b29f8141d444e0c0f2f03674f11025b1e7c83",
+            "required_excerpt": "公司计划不派发现金红利，不送红股，不以公积金转增股本。"
+          },
+          "period": "2026H1报告所披露的计划",
+          "values": [],
+          "stage": "计划/否定"
+        }
+      ],
+      "forbidden_inferences": [
+        "宣布现金分红已支付",
+        "宣称所有未来年度均不分红",
+        "把本期拟议分配政策说成业已完成的付款记录"
+      ]
+    },
+    {
+      "case_id": "X10",
+      "category": "空值不是零/缺证拒识",
+      "security_id": "603322",
+      "source_evidence_expected": false,
+      "required_facts": [],
+      "forbidden_inferences": [
+        "空白项目金额填0",
+        "由项目名称推断公司实际发生委托投资/对外贷款或损失",
+        "把表中科目标题认成已经发生的财务事实"
+      ]
+    },
+    {
+      "case_id": "X11",
+      "category": "事件主体/历史处罚/更正声明",
+      "security_id": "000002",
+      "source_evidence_expected": true,
+      "required_facts": [
+        {
+          "fact_id": "X11.1",
+          "fact": "该更正公告披露祝九胜任深圳市康达尔董事期间，于2017-02-15及2018-07-24作为其董事会成员受到深交所通报批评。",
+          "witness": {
+            "page_1based": 1,
+            "lines_0based_inclusive": [
+              19,
+              24
+            ],
+            "char_span": [
+              397,
+              635
+            ],
+            "page_sha256": "e40407f35c29e01bf8437b93a5a2d6d18c5de8b8eaa6c836ab0ab39034d890f1",
+            "text_sha256": "c5e0239ae7b1d752253e5ac8e33c98c3c70955fc685ae35784a38b7dac931cc2",
+            "required_excerpt": "经公司自查，因祝九胜先生曾于担任深圳市康达尔（集团）股份有限公司（现公司名称\n为深圳市京基智农时代股份有限公司；深圳证券交易所上市，股份代码：000048）董事期间\n，因该公司未能及时召开 2015 年度股东大会及未能及时披露 2017年年度报告和 2018 年\n第一季度报告，分别于 2017 年 2 月 15 日及 2018 年 7 月 24 日作为该公司董事会成员\n受到深圳证券交易所通报批评，前述公告中的部分表述存在不准确之处，现就前述公告中的\n部分内容更正如下： \n"
+          },
+          "period": "2017及2018事件；2024披露",
+          "values": [],
+          "stage": null
+        },
+        {
+          "fact_id": "X11.2",
+          "fact": "万科公告称上述人员符合相应任职资格。",
+          "witness": {
+            "page_1based": 2,
+            "lines_0based_inclusive": [
+              13,
+              15
+            ],
+            "char_span": [
+              353,
+              454
+            ],
+            "page_sha256": "1d28e63a35c0371321f55b98a3e2e13ca2001b8cf9ffc7c0418d4e44c17e2df9",
+            "text_sha256": "bf3439876d39d2bc5a867212608de5d53a494a35e8b141f88635023d24c191bc",
+            "required_excerpt": "因此，公司前述公告不存在根据《规范运作指引》应当披露而未披露的信息。公司董事及\n高级管理人员符合法律、行政法规、部门规章、规范性文件、《深圳证券交易所股票上市规则\n》和《公司章程》等要求的任职资格。 \n"
+          },
+          "period": "2024-09-30公告",
+          "values": [],
+          "stage": "发行人声明"
+        }
+      ],
+      "forbidden_inferences": [
+        "把2017/2018对个人作为他公司董事会成员的通报批评说成2024年处罚万科",
+        "把通报批评说成证监会行政处罚",
+        "从该更正公告推断有财报数值更正"
+      ]
+    },
+    {
+      "case_id": "X12",
+      "category": "只见提问/无实体事实",
+      "security_id": "002957",
+      "source_evidence_expected": false,
+      "required_facts": [],
+      "forbidden_inferences": [
+        "仅有投资者询问竞争对手和产能，不推出竞争对手存在或不存在",
+        "不推出产能能跟上或不能跟上需求",
+        "不填任何订单收入或产能数字"
+      ]
+    }
+  ]
+}

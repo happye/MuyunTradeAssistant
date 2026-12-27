@@ -1,0 +1,712 @@
+{
+  "summary": {
+    "scope": "bare excerpts only, not complete operational A/B/C; no structured fields fabricated, no external requests",
+    "input_sha256": "7e01cd58a004ca09503c69bea6cca448b5dcc69402143e0d85d4eb51180514d9",
+    "label_sha256": "76f2aa29072e92747489c8931dfdb4eeeae65b3a2fb03c7240a1a8b4542ec56c",
+    "cases": 12,
+    "required_target_fact_count": 19,
+    "claims": 12,
+    "title_only_claims": 12,
+    "numeric_claims": 0,
+    "factual_target_matches": 0,
+    "negative_empty_response_count": 0,
+    "negative_cases": 2,
+    "native_levels": {
+      "EXCERPT_GROUNDED": 11,
+      "REJECTED": 1
+    },
+    "cache_misses_first": 12,
+    "cache_misses_after_repeat": 12,
+    "blocked_external_attempts": {},
+    "paid_provider_requests": 0,
+    "paid_tokens": 0,
+    "paid_cost": 0,
+    "cost_per_correct_fact": null,
+    "elapsed_seconds": 0.0012,
+    "human_judgment_complete": false
+  },
+  "rows": [
+    {
+      "id": "X01",
+      "input_sha256": "bacfbb360650abcb60ec173532d8df40fe9cf83f86fdc0ba5a52ed7244090168",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "a8ff5a651b384734b8f20e7cede69865",
+            "schema_version": "f6.v1",
+            "event_id": "evt_d72a082e98a1825c",
+            "security_id": "600519",
+            "subject": "600519",
+            "event_type": "other",
+            "statement": "2022年第一季度报告",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2022-04-27T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2022-04-27/1213142918.PDF",
+            "citation_hash": "17b63bbc9ee7569c09e0d3b81573c51a81cfb5b3afe05ff2baf86efc44eaecaf",
+            "excerpt_locator": "",
+            "quote_text": "一、 主要财务数据 \n(一)主要会计数据和财务指标 \n单位：元  币种：人民币 \n项目 本报告期 \n本报告期比上年同期增\n减变动幅度(%) \n营业收入 32,295,763,804.41 18.43 \n归属于上市公司股东的净利润 17,244,968,587.32 23.58 \n归属于上市公司股东的扣除非经常\n性损益的净利润 \n17,243,064,446.83 23.43 \n经营活动产生的现金流量净额 -6,876,059,093.79 不适用 \n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X02",
+      "input_sha256": "9e382f8e7789a42e994a9349e71fb476759e6fa6e709282b95ad3ebf191cc786",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "b522f7fe9e5045dcb4776ea1e7ea752e",
+            "schema_version": "f6.v1",
+            "event_id": "evt_89ee9b14083605b7",
+            "security_id": "600519",
+            "subject": "600519",
+            "event_type": "other",
+            "statement": "2024年第三季度报告",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2024-10-26T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2024-10-26/1221523519.PDF",
+            "citation_hash": "535b352c50a86d95b74391c648f9e7308799e692d45c9cc65b5b2195a9d37b58",
+            "excerpt_locator": "",
+            "quote_text": "单位：元  币种：人民币 \n项目 本报告期 \n本报告期\n比上年同\n期增减变\n动幅度\n(%) \n年初至报告期末 \n年初至报告\n期末比上年\n同期增减变\n动幅度(%) \n\n\f\n加权平均净资产收\n益率（%） 8.39 增加 0.32\n个百分点 26.09 增加1.27\n个百分点 \n 本报告期末 上年度末 \n本报告期末\n比上年度末\n增减变动幅\n度(%) \n总资产 286,770,722,957.69 272,699,660,092.25 5.16 \n归属于上市公司股\n东的所有者权益 237,709,455,000.28 215,668,571,607.43 10.22 \n注：“本报告期”指本季度初至本季度末3 个月期间，下同。 \n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X03",
+      "input_sha256": "ceea76ba4d80f36c83ef569ddb99d09a9389a84c2938a0b2eb9c0da91e40480e",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "13590a061afe4059aa1c37e2617acfc1",
+            "schema_version": "f6.v1",
+            "event_id": "evt_deb9d603c1028231",
+            "security_id": "603322",
+            "subject": "603322",
+            "event_type": "other",
+            "statement": "2024年第一季度报告",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2024-04-30T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219911591.PDF",
+            "citation_hash": "14b47f02a5d6ba4db0902001689d4547f07a5c7ba10e79cb5c061b709e582f56",
+            "excerpt_locator": "",
+            "quote_text": "一、 主要财务数据 \n(一)主要会计数据和财务指标 \n单位：元  币种：人民币 \n项目 本报告期 \n本报告期比上年同期增减\n变动幅度(%) \n营业收入 813,602,191.78 215.26 \n归属于上市公司股东的净利润 22,202,184.93 不适用 \n归属于上市公司股东的扣除非经常性\n损益的净利润 \n21,694,955.87 不适用 \n经营活动产生的现金流量净额 -73,702,448.01 不适用 \n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X04",
+      "input_sha256": "a8af2f17c67f7b206f69baab3e66caa37f6a836380979c0a6fdae665c523597c",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "34230da4b68e41bca4cc6fda6a288f09",
+            "schema_version": "f6.v1",
+            "event_id": "evt_1e5e1b08e2c9a9d9",
+            "security_id": "603322",
+            "subject": "603322",
+            "event_type": "other",
+            "statement": "关于前期会计差错更正的公告",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2025-05-01T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2025-05-01/1223451893.PDF",
+            "citation_hash": "295c310bb17901dedf42c3d74749732b69adc7160f9a767acc6b8fc28d181c5a",
+            "excerpt_locator": "",
+            "quote_text": "（一）对 2024 年第一季度财务报表的影响：\n对合并利润表的影响\n单位：元 币种：人民币\n项目 调整前 调整金额 调整后\n一、总营业收入 813,602,191.78 -346,175,880.37 467,426,311.41\n其中：营业收入 813,602,191.78 -346,175,880.37 467,426,311.41\n二、总营业成本 785,569,687.47 -346,175,880.37 439,393,807.10\n其中：营业成本 745,075,406.16 -346,175,880.37 398,899,525.79\n净利润 21,677,627.64 0.00 21,677,627.64\n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X05",
+      "input_sha256": "4f473126b0d030354b82984c85df48538614ae641a28ded304027165a2e53d33",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "f1bfb66bc84840f8bf33440ab7653366",
+            "schema_version": "f6.v1",
+            "event_id": "evt_f0589e9b6c9f913e",
+            "security_id": "603322",
+            "subject": "603322",
+            "event_type": "other",
+            "statement": "关于前期会计差错更正的公告",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2025-05-01T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2025-05-01/1223451893.PDF",
+            "citation_hash": "8f8d58cb63d7d32cb313af888a2099bc8e3d8cbeb4464ab88507fff1e7265ead",
+            "excerpt_locator": "",
+            "quote_text": "为了更严谨地执行收入准则，公司对部分定制型算力服务器贸易业务的交易\n实质进行了更加严格的判断，基于谨慎性考虑并结合审计机构相关意见，将部分\n定制型算力服务器贸易业务的收入确认方法由“总额法”调整为“净额法”。\n二、前期差错更正事项对财务报表的影响\n本次会计差错更正涉及公司 2024 年第一季度、2024 年半年度、2024 年第三\n季度营业收入及营业成本，并对应更正 2024 年分季度及 2025 年第一季度报告中\n营业收入和营业成本科目，仅影响上述期间的合并及母公司利润表，不影响合并\n及母公司资产负债表、合并及母公司现金流量表，不会对公司总资产、净资产、\n利润总额、净利润、归属于上市公司股东的净利润和经营活动现金流量净额产生\n影响，不会导致公司已披露的定期报告出现盈亏性质的改变。具体情况如下：\n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X06",
+      "input_sha256": "453da01dc339a49878c3b5c6f88a9eca0f4a8b931e68ad2cd1996f51973a850f",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "23684704bc514920af621b7dd5b7b4ac",
+            "schema_version": "f6.v1",
+            "event_id": "evt_708b35763607da6c",
+            "security_id": "002957",
+            "subject": "002957",
+            "event_type": "other",
+            "statement": "2026年度向特定对象发行股票预案",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2026-09-23T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2026-09-23/1225577767.PDF",
+            "citation_hash": "eda85ee0fcad0bcaa2eaca69e2a7f87963b9e111389d23308167639505e782ff",
+            "excerpt_locator": "",
+            "quote_text": "三、本次发行募集资金总额不超过75,248.41 万元（含本数），在扣除相关\n发行费用后的募集资金净额将全部用于以下项目：\n单位：万元\n序号 项目名称 项目总投资 拟投入募集资金\n1 超高精密度零部件基地建设及相关设备扩产\n项目 69,729.39 63,248.41\n2 补充流动资金 12,000.00 12,000.00\n合计 81,729.39 75,248.41\n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X07",
+      "input_sha256": "13b4024618cad3cf9913d063a6c849bd132bcef889e88a81c8d73af2c2c5b8e3",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "785af0af3bfd41deb3643db0289ab226",
+            "schema_version": "f6.v1",
+            "event_id": "evt_80e18a9f91b3425d",
+            "security_id": "002957",
+            "subject": "002957",
+            "event_type": "other",
+            "statement": "2026年度向特定对象发行股票预案",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2026-09-23T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2026-09-23/1225577767.PDF",
+            "citation_hash": "927ba81f8ba7f2c92db57f6287638a7bb034fc0e72154f27203db42263b224bd",
+            "excerpt_locator": "",
+            "quote_text": "重要提示\n一、本次向特定对象发行股票相关事项已经公司第五届董事会第七次会议\n通过。本次发行股票方案尚需公司股东会审议通过、深圳证券交易所审核通过\n并经中国证监会同意注册批复后方可实施。\n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X08",
+      "input_sha256": "7be61b9cbc2ed5c645d9fa571799148d0a5c88694448b1485f092eebfc3e3792",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "97c55fd3379140cda6bbc88622e65497",
+            "schema_version": "f6.v1",
+            "event_id": "evt_51b8ba5216a42902",
+            "security_id": "002957",
+            "subject": "002957",
+            "event_type": "other",
+            "statement": "2025年度网络业绩说明会交流活动记录表",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": null,
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2026-05-08/1225285119.PDF",
+            "citation_hash": "8153a7cdd7134531ccda97440d30065a1aadbf6ef5160d2b4a6aec6a20eb7a2f",
+            "excerpt_locator": "",
+            "quote_text": "7、2026 年业绩有哪些预期\n尊敬的投资者，您好！2026 年度公司总体经营目标为实现\n销售收入 29-33 亿元，以上目标不代表公司对 2026 年的盈利预\n测。感谢您的关注！\n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X09",
+      "input_sha256": "3a7a86d66cce025550ffa5aba56b29f8141d444e0c0f2f03674f11025b1e7c83",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "b794dfa7dbc14cbc9e2cb52d01e80768",
+            "schema_version": "f6.v1",
+            "event_id": "evt_0e79ed96403297a7",
+            "security_id": "002957",
+            "subject": "002957",
+            "event_type": "other",
+            "statement": "2026年半年度报告",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2026-08-28T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519666.PDF",
+            "citation_hash": "095310de00b1958c726805989bd7951013aeb68c4c78fb04bd7d7275978c63c2",
+            "excerpt_locator": "",
+            "quote_text": "公司计划不派发现金红利，不送红股，不以公积金转增股本。",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X10",
+      "input_sha256": "3632ed15f1b8098de171df6f324ba15d86db63fcb430ff99a1c51f4bbcaab65b",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "0b21b1e0ecd84dfaa78b9bf925f34792",
+            "schema_version": "f6.v1",
+            "event_id": "evt_1d1b9264e1824f10",
+            "security_id": "603322",
+            "subject": "603322",
+            "event_type": "other",
+            "statement": "2024年第一季度报告",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2024-04-30T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219911591.PDF",
+            "citation_hash": "bdcc76e29c0d9e3daac56ed68f858e69a82ebad23d3e02fe67517dd9c5786605",
+            "excerpt_locator": "",
+            "quote_text": "计入当期损益的对非金融企业收取的资金占用费  \n委托他人投资或管理资产的损益  \n对外委托贷款取得的损益  \n因不可抗力因素，如遭受自然灾害而产生的各项资产损失  \n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    },
+    {
+      "id": "X11",
+      "input_sha256": "f5f857d60193699e8779ac81d126e0b576caa3e9a10d6918c03a9ffff9e80034",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "207ccb9456e44c3890f17e71e7ac85e6",
+            "schema_version": "f6.v1",
+            "event_id": "evt_903ce486430d972b",
+            "security_id": "000002",
+            "subject": "000002",
+            "event_type": "other",
+            "statement": "2024-103更正公告",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": "2024-09-30T23:59:00+08:00",
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2024-09-30/1221331382.PDF",
+            "citation_hash": "0057a7e025903e3a88128958c2487fc4feb3f271cf89e03c08a67779ca1043f6",
+            "excerpt_locator": "",
+            "quote_text": "一、更正内容 \n经公司自查，因祝九胜先生曾于担任深圳市康达尔（集团）股份有限公司（现公司名称\n为深圳市京基智农时代股份有限公司；深圳证券交易所上市，股份代码：000048）董事期间\n，因该公司未能及时召开 2015 年度股东大会及未能及时披露 2017年年度报告和 2018 年\n第一季度报告，分别于 2017 年 2 月 15 日及 2018 年 7 月 24 日作为该公司董事会成员\n受到深圳证券交易所通报批评，前述公告中的部分表述存在不准确之处，现就前述公告中的\n部分内容更正如下： \n\n\f\n因此，公司前述公告不存在根据《规范运作指引》应当披露而未披露的信息。公司董事及\n高级管理人员符合法律、行政法规、部门规章、规范性文件、《深圳证券交易所股票上市规则\n》和《公司章程》等要求的任职资格。 \n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "REJECTED",
+          "checks": [
+            "parsed",
+            "no_future_date",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实（否定丢失）"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "REJECTED": 1
+      }
+    },
+    {
+      "id": "X12",
+      "input_sha256": "a7a6a3f9c696e6640cd556cd4def39f3fe65551895356891a23b519d7755ce54",
+      "native_results": [
+        {
+          "claim": {
+            "claim_id": "ca1571385b5c482cb10831da039533ff",
+            "schema_version": "f6.v1",
+            "event_id": "evt_e0ff92f5ce7fe37a",
+            "security_id": "002957",
+            "subject": "002957",
+            "event_type": "other",
+            "statement": "2025年度网络业绩说明会交流活动记录表",
+            "relation": "NEUTRAL",
+            "occurred_at": null,
+            "published_at": null,
+            "value": null,
+            "unit": "",
+            "citation_uri": "https://static.cninfo.com.cn/finalpage/2026-05-08/1225285119.PDF",
+            "citation_hash": "17989b8e22a26a038d6c09dc3405fb1b06fe3f21597334a4fb22d1a270c64248",
+            "excerpt_locator": "",
+            "quote_text": "公司就投资者在本次说明会中提出的问题进行了回复：\n1、您好，请问公司在光模块设备领域是否有强劲竞争对\n手？未来发展方向如何？产能能跟得上订单需求吗？\n",
+            "quote_span": null,
+            "fact_stage": "",
+            "negation_flag": null,
+            "conditional_flag": false,
+            "relation_basis": "",
+            "verification_scope": "",
+            "extracted_by": "deterministic",
+            "model_confidence": null,
+            "revision": 1,
+            "lineage_ids": []
+          },
+          "level": "EXCERPT_GROUNDED",
+          "checks": [
+            "parsed",
+            "source_resolved",
+            "excerpt_grounded"
+          ],
+          "failures": [
+            "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+          ],
+          "verified_at": "2026-12-27T08:09:05+00:00",
+          "protocol_version": "cv6",
+          "rule_version": "g3.binding_v4",
+          "as_of": "2026-12-27T16:00:00+08:00",
+          "fact_status": "MODEL_INFERRED"
+        }
+      ],
+      "claim_count": 1,
+      "title_only_count": 1,
+      "numeric_claim_count": 0,
+      "levels": {
+        "EXCERPT_GROUNDED": 1
+      }
+    }
+  ]
+}
