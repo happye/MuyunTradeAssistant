@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope_revision": "V1-progress-1",
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "product_base_commit": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
   "basis": "existing_contracts_and_acceptance_records_not_full_code_audit",
   "scope_fingerprint": "acac4bccdafe6b60e96c8c7e7ec05ba0a1093e33ea7c750f89317705a40d5dd1",
@@ -380,6 +380,11 @@
           {
             "path": "plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json",
             "anchor": "统一终态包、六入口、真实行动包落盘和G1恢复；Web实际浏览器尚未核"
+          },
+          {
+            "path": "plan/fusion/iteration11/G2_WEB_MERGED_BROWSER_RECEIPT.json",
+            "revision": "6388ae1c98374954ed99fa721998d96a614e51a1",
+            "anchor": "真实Chromium显式点击、切换与缓存和两终态ID落盘一致；规则对照；390px移动端。"
           }
         ],
         "basis": "2026-12-26 真实CLI/Chat工具/today/Flask后台与模板/Textual Pilot实现及回归通过"
@@ -395,22 +400,27 @@
           {
             "path": "plan/fusion/iteration11/G2_PACKET_ACCEPTANCE.json",
             "anchor": "统一终态包、六入口、真实行动包落盘和G1恢复；Web实际浏览器尚未核"
+          },
+          {
+            "path": "plan/fusion/iteration11/G2_WEB_MERGED_BROWSER_RECEIPT.json",
+            "revision": "6388ae1c98374954ed99fa721998d96a614e51a1",
+            "anchor": "真实Chromium显式点击、切换与缓存和两终态ID落盘一致；规则对照；390px移动端。"
           }
         ],
-        "basis": "现有原计划明确Web需真实preview；云机缺Chromium程序、官方CDN403、另云浏览器连接被拒；真实DeepSeek自由解释未验证。"
+        "basis": "2026-12-27 用户本机旧预览与云端实际Chromium新版交互验证已完成；真实DeepSeek自由解释仍待验。"
       },
       "blockers": [
         {
           "type": "verification",
-          "reason": "真实浏览器预览不可运行；Web实际POST/任务轮询和模板回归通过，不能替代浏览器交互。真实DeepSeek自由解释尚未测试。",
-          "release_condition": "使用原生Web预览脚本在可运行浏览器中完成A01/A02真实点击与同ID核验；用已授权模型核用户端解释不改写终态。"
+          "reason": "真实浏览器交互已通过，真实DeepSeek自由解释尚未核；云机本地Key随重置丢失，原加密备份需本人解锁。",
+          "release_condition": "用已授权模型核真实用户端解释不改写终态；数据库与原始证据及动作保持一致。"
         }
       ],
       "depends_on": [
         "V1-G2-RESEARCH-READ",
         "V1-G1-READ"
       ],
-      "next_action": "工程已交付，按G2_PACKET_WEB_PREVIEW.py在可用浏览器验A01/A02及真实模型解释；其他可开发卡继续。"
+      "next_action": "已完成实际浏览器验收和可见交互修复；待原已授权DeepSeek恢复后核真实自由解释。"
     },
     {
       "id": "V1-G3-EVIDENCE",
@@ -1471,7 +1481,7 @@
         "V1-G6-VERSION",
         "V1-G6-REPLAY"
       ],
-      "next_action": "审批草案已完成；真实观察窗口、指标阈值、成本基线及样本定义需用户明确冻结，尚未启动正式G6。"
+      "next_action": "Dot单独盘前盘后定时任务已设，不属于项目开发；正式G6效用验证协议仍草案，待用户独立确认阈值和基线。"
     },
     {
       "id": "V1-G6-OBSERVATION",
@@ -2093,14 +2103,14 @@
       "blockers": [
         {
           "type": "verification",
-          "reason": "H至Q各有限子范围已接收，逐入口启动预算已收口（Q为bb与pos plan all）；缓存输入资格、硬资源界、物理取消、费用上限及完整配置/数据/提示词身份仍待，不能由子批替代。",
+          "reason": "H至Q各有限子范围已接收，逐入口启动预算已收口（Q为bb与pos plan all）；缓存输入资格、硬资源界、物理取消、费用上限及完整配置/数据/提示词身份仍待，不能由子批替代。（12月27日用户指示暂缓低价值扩展，保持现状。）",
           "release_condition": "核定现有批量入口的全链总期限、资源上限、任务输入/配置身份、成功复用及失败续跑行为，经有界场景验收；保留已验扫描补算monotonic截止，不把某单次30秒当整批预算。"
         }
       ],
       "depends_on": [
         "V1-G7-SESSION"
       ],
-      "next_action": "逐入口启动预算已在T05-Q（cf973dc）收口，不再按入口追加字母卡。剩余深水项（缓存输入资格、硬资源界、物理取消、费用上限）先做价值评估或由用户决定是否纳入V1，再排期；见plan/fusion/COLLAB_OPTIMIZATION_PROPOSAL_20261028.md第3.b/3.i节。指标不变。"
+      "next_action": "12月27日用户明确低优先/无较大提升则不扩展D1；现有各入口启动预算保持，完整缓存身份、硬资源界、物理取消及费用上限暂缓，不变更分母或状态。"
     },
     {
       "id": "V1-G7-PERF-COST",
@@ -2191,6 +2201,11 @@
           {
             "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
             "anchor": "旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_RAG_D4_BLIND_RECEIPT.md",
+            "revision": "af489cbe78520dcce482ef0a120f37301329c9e7",
+            "anchor": "25财经题149对独立AI盲审；29对第二盲审；两版真BGE同库对照，排名不变、证据55→69、出处0→68。"
           }
         ],
         "basis": "historical_acceptance_record"
@@ -2206,19 +2221,24 @@
           {
             "path": "plan/fusion/iteration11/G6_PREREG_D3_DRAFT.md",
             "anchor": "旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_RAG_D4_BLIND_RECEIPT.md",
+            "revision": "af489cbe78520dcce482ef0a120f37301329c9e7",
+            "anchor": "25财经题149对独立AI盲审；29对第二盲审；两版真BGE同库对照，排名不变、证据55→69、出处0→68。"
           }
         ],
-        "basis": "current_plan_record"
+        "basis": "D4已批准并完成冻结独立AI盲审基线；真人正式标签及最终真实回复引用归属仍未核。"
       },
       "blockers": [
         {
           "type": "verification",
-          "reason": "旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。",
-          "release_condition": "使用冻结独立评估集分别验证召回/排序/引用归属，工具存在不自证效果，不用自动标签循环自证。"
+          "reason": "D4已批准，149对独立AI盲审及29对独立复核完成；池内召回75.2%/nDCG0.750未提升，真人独立复核及实际模型引用质量未验。",
+          "release_condition": "按已冻结独立评估集核真人标签、召回/排序和最终引用归属，真实工具路由；不把AI自证或工具上下文当最终回复。"
         }
       ],
       "depends_on": [],
-      "next_action": "旧ISS-028关闭人工约150对标签与当前D4独立质量门冲突，等用户决定独立标签或保持待核，不以V2开发回归代替。"
+      "next_action": "按D4盲审暴露的关键原文截断缺陷做一次针对性修复；保留冻结评测，真人独立评审和实际模型引用仍待。"
     },
     {
       "id": "V1-G7-EXTRACTION",
@@ -3665,6 +3685,61 @@
       "evidence": [
         "plan/fusion/iteration11/G7_WRITE_RACE_ACCEPTANCE.json",
         "plan/fusion/iteration11/G7_D2_LIMITED_RULING.md"
+      ]
+    },
+    {
+      "id": "G2-D4-USER-DECISIONS-20261227",
+      "date": "2026-12-27",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G2-PACKET",
+        "V1-G7-RAG-QUALITY",
+        "V1-G7-BATCH-BUDGET",
+        "V1-G6-PREREG"
+      ],
+      "reason": "G2真实浏览器和用户可见交互/视觉通过，D4独立AI盲审已完成，D1暂缓，D3独立于Dot日常研究；正式完整验收条件仍不足，指标和分母不变。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 54,
+          "unknown": 2,
+          "lower": 48.648648648648646,
+          "upper": 50.450450450450454
+        },
+        "lower": 55.44677330391616,
+        "upper": 72.67420481706196,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 54,
+          "unknown": 2,
+          "lower": 48.648648648648646,
+          "upper": 50.450450450450454
+        },
+        "lower": 55.44677330391616,
+        "upper": 72.67420481706196,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G2_WEB_MERGED_BROWSER_RECEIPT.json",
+        "plan/fusion/iteration11/G7_RAG_D4_BLIND_RECEIPT.md"
       ]
     }
   ],
