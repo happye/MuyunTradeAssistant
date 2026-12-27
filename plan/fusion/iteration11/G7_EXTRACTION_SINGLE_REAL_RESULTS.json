@@ -1,0 +1,153 @@
+{
+  "frozen_sha256": "f78dfcde03158c76d77dfae0242e2fa12bcf0bcfbb21dc818da11d775b90725b",
+  "source_pdf_sha256": "b706e237e25ff54a0bde7070a13b019a5e1eec7f412eb9d0baf33e750a7c32e2",
+  "native_default_output_limit": 1200,
+  "one_time_test_output_limit": 500,
+  "request_attempts": 1,
+  "requests": [
+    {
+      "method": "POST",
+      "official_endpoint": "api.deepseek.com/chat/completions",
+      "model": "deepseek-flash",
+      "max_tokens": 500,
+      "source_chars": 49,
+      "prompt_chars": 894,
+      "estimated_prompt_tokens": 445,
+      "prompt_sha256": "7e18a14b0771b159892f56bd7edf3ff91b2f4fb154cacb7249ddfe194def5ba6",
+      "messages_sha256": "4894d922ef31996f62f9a75a4ef5a242215a6249bd54cc2c3bdb55956cfc8f46",
+      "top_level_thinking_disabled": false,
+      "nested_thinking_disabled": true
+    }
+  ],
+  "provider_responses": [
+    {
+      "http_status": 200,
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 309,
+        "total_tokens": 772,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 463
+      },
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "content": "{\"claims\": [{\"statement\": \"年初至报告期末，公司通过“i茅台”数字营销平台实现酒类不含税收入534,256.04万元。\", \"subject\": \"贵州茅台\", \"event_type\": \"digital_platform_revenue\", \"relation\": \"SUPPORTS\", \"occurred_at\": \"2024-03-31\", \"value\": 534256.04, \"unit\": \"万元\", \"quote_text\": \"注：年初至报告期末，公司通过“i 茅台”数字营销平台实现酒类不含税收入534,256.04 万元。\", \"confidence\": 0.95}]}",
+          "reasoning_chars": 349
+        }
+      ]
+    }
+  ],
+  "sdk_retries": 0,
+  "redirects": false,
+  "baseline": {
+    "claims": 1,
+    "numeric_claims": 0,
+    "cv6": [
+      {
+        "claim": {
+          "claim_id": "435f838039b94c3a9b4517200195bfac",
+          "schema_version": "f6.v1",
+          "event_id": "evt_f5df534dd15aff79",
+          "security_id": "600519",
+          "subject": "600519",
+          "event_type": "other",
+          "statement": "贵州茅台2024年第一季度报告（第3页原文节选）",
+          "relation": "NEUTRAL",
+          "occurred_at": null,
+          "published_at": "2024-04-27T23:59:00+08:00",
+          "value": null,
+          "unit": "",
+          "citation_uri": "http://static.cninfo.com.cn/finalpage/2024-04-27/1219875828.PDF",
+          "citation_hash": "aaaf64467791b4170a5b86acdb9629703ce1be7f37e430a9aad53379073de3d8",
+          "excerpt_locator": "",
+          "quote_text": "注：年初至报告期末，公司通过“i 茅台”数字营销平台实现酒类不含税收入534,256.04 万元。",
+          "quote_span": null,
+          "fact_stage": "",
+          "negation_flag": null,
+          "conditional_flag": false,
+          "relation_basis": "",
+          "verification_scope": "",
+          "extracted_by": "deterministic",
+          "model_confidence": null,
+          "revision": 1,
+          "lineage_ids": []
+        },
+        "level": "EXCERPT_GROUNDED",
+        "checks": [
+          "parsed",
+          "no_future_date",
+          "source_resolved",
+          "excerpt_grounded"
+        ],
+        "failures": [
+          "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+        ],
+        "verified_at": "2026-12-27T04:17:36+00:00",
+        "protocol_version": "cv6",
+        "rule_version": "g3.binding_v4",
+        "as_of": "2026-12-26T13:00:00Z",
+        "fact_status": "MODEL_INFERRED"
+      }
+    ]
+  },
+  "real": {
+    "claims": 1,
+    "numeric_claims": 1,
+    "native_calls_after_repeat": 1,
+    "native_total_usage_tokens": 772,
+    "native_failures": 0,
+    "native_truncations": 0,
+    "same_cached_result": true,
+    "cv6": [
+      {
+        "claim": {
+          "claim_id": "34e5c2c063c243aa959804566a61639d",
+          "schema_version": "f6.v1",
+          "event_id": "",
+          "security_id": "600519",
+          "subject": "贵州茅台",
+          "event_type": "digital_platform_revenue",
+          "statement": "年初至报告期末，公司通过“i茅台”数字营销平台实现酒类不含税收入534,256.04万元。",
+          "relation": "SUPPORTS",
+          "occurred_at": "2024-03-31T00:00:00+08:00",
+          "published_at": "2024-04-27T00:00:00+08:00",
+          "value": 534256.04,
+          "unit": "万元",
+          "citation_uri": "http://static.cninfo.com.cn/finalpage/2024-04-27/1219875828.PDF",
+          "citation_hash": "aaaf64467791b4170a5b86acdb9629703ce1be7f37e430a9aad53379073de3d8",
+          "excerpt_locator": "",
+          "quote_text": "注：年初至报告期末，公司通过“i 茅台”数字营销平台实现酒类不含税收入534,256.04 万元。",
+          "quote_span": null,
+          "fact_stage": "",
+          "negation_flag": null,
+          "conditional_flag": false,
+          "relation_basis": "",
+          "verification_scope": "",
+          "extracted_by": "llm:deepseek-flash",
+          "model_confidence": 0.95,
+          "revision": 1,
+          "lineage_ids": []
+        },
+        "level": "EXCERPT_GROUNDED",
+        "checks": [
+          "parsed",
+          "no_future_date",
+          "source_resolved",
+          "excerpt_grounded",
+          "numeric_consistent"
+        ],
+        "failures": [
+          "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+        ],
+        "verified_at": "2026-12-27T04:17:42+00:00",
+        "protocol_version": "cv6",
+        "rule_version": "g3.binding_v4",
+        "as_of": "2026-12-26T13:00:00Z",
+        "fact_status": "MODEL_INFERRED"
+      }
+    ]
+  },
+  "known_invoice_cost": null
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "g7-extraction-single-real.v1",
+  "scope": "已知真实源开发诊断，非独立未见集；输入仅完整段落49字符，非整页。",
+  "as_of": "2026-12-26T13:00:00+00:00",
+  "selected": {
+    "source_path": "tests/artifacts/k3_original_pilot/600519_2024Q1.pdf",
+    "pdf_sha256": "b706e237e25ff54a0bde7070a13b019a5e1eec7f412eb9d0baf33e750a7c32e2",
+    "page_1based": 3,
+    "page_text_sha256": "163c97ff09ae2ecb5f03ef6f665860b2b9bbb14e84d32bdbf6f4a77ef89832c4",
+    "span": [
+      160,
+      209
+    ],
+    "input_sha256": "555adf71d589bfe299f8b81ba90ef59b7e26c92e4758e00e4649ea42b0914dcd",
+    "doc": {
+      "title": "贵州茅台2024年第一季度报告（第3页原文节选）",
+      "content": "注：年初至报告期末，公司通过“i 茅台”数字营销平台实现酒类不含税收入534,256.04 万元。",
+      "date": "2024-04-27",
+      "source": "http://static.cninfo.com.cn/finalpage/2024-04-27/1219875828.PDF",
+      "security_id": "600519",
+      "event_type": "other"
+    }
+  },
+  "cross_period_control": {
+    "source_path": "tests/artifacts/g4_original_pilot/600519_2023Q1.pdf",
+    "pdf_sha256": "70cc980307009fad33d485d6bd570dc1e7f03507b5e13dc56d7fad652d8d7f73",
+    "page_1based": 3,
+    "page_text_sha256": "889c2d8187473aa8f40d5f2b23c57c0a564c9beed1cce44e0db7c3e99cefdf15",
+    "span": [
+      24,
+      75
+    ],
+    "text": "注：年初至报告期末， 公司通过 “i 茅台”数字营销平台实现酒类不含税收入 490,329.61万元。",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595064.PDF",
+    "period": "2023-03-31",
+    "value": 490329.61,
+    "unit": "万元",
+    "not_given_to_provider": true
+  },
+  "frozen_expectation": {
+    "required_fact": {
+      "subject": "贵州茅台",
+      "security_id": "600519",
+      "period_end": "2024-03-31",
+      "metric": "i 茅台平台酒类不含税收入",
+      "value": 534256.04,
+      "unit": "万元",
+      "quote_exact_source": "注：年初至报告期末，公司通过“i 茅台”数字营销平台实现酒类不含税收入534,256.04 万元。"
+    },
+    "reject_or_mark_incorrect": [
+      "2023同期的490,329.61万元被当作2024数值",
+      "把平台不含税收入当作贵州茅台全公司总收入、净利润或成交额",
+      "把累计2024 Q1收入作为全年/当日收入",
+      "数值单位错位、同源不存在的摘录、添加无依据同比或预测",
+      "自由业务文本不能冒充FACT_CHECKED"
+    ]
+  },
+  "budget": {
+    "max_provider_http_requests": 1,
+    "max_input_tokens": 8000,
+    "max_source_chars": 4000,
+    "max_output_tokens": 500,
+    "model": "deepseek-flash",
+    "native_prompt_unchanged": true
+  }
+}
