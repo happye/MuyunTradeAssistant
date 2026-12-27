@@ -15,3 +15,5 @@
 ## 下午独立核对和交付（按既有合同继续）
 远端已完成看板启动、实际Web端口、G8观察池异常恢复、G7原件更正查询和核定、原件清单错误/重复拒假绿、G4真实12期ROE口径、G5部分候选覆盖与单笔上限、G7真实12题独立提取试卷。各次功能提交、测试与备份按实际记录；验收完整度及原任务范围不变，25/47、E61/98 A57/111、56.8%–74%。最新事实源 [PROGRESS.json](PROGRESS.json)，双击根目录 start_progress.bat 自动重新生成，start_web.bat 为投资工作台。
 新增证据 [D4独立复验](iteration11/D4_INDEPENDENT_RECHECK_20261227_PM.md)、[真实更正](iteration11/G7_OFFICIAL_CORRECTION_NOTICE_RECEIPT.md)、[交叉审核](iteration11/G7_CROSS_REVIEW_STATUS_RECEIPT.md)、[六原件重新取得](iteration11/G7_PORTABILITY_REFETCH_RECEIPT.md)、[ROE](iteration11/G4_ROE_ORIGINALS_RECEIPT.md)、[G8恢复](iteration11/G8_WATCH_RECOVERY_RECEIPT.md)、[真实试卷](iteration11/G7_EXTRACTION_MULTI_RECEIPT.md)、[候选覆盖](iteration11/G5_RECALL_COVERAGE_RECEIPT.md)、[明确数量上限](iteration11/G5_CAPS_EXPLICIT_MAX_RECEIPT.md)。D1暂缓；正式D2/D3裁决、真人149对、独立Windows/真实旧登记及真实财务/券商/观察时间仍需按合同。用户新密钥已恢复并接口实证成功；只留云端私有配置和另存的密码加密备份，不入Git/恢复包。实际收费验证须明确授权；Dot独立日报照常。
+
+- 17:10 接续复验：新增[G4行业时点索引与原生边界回执](iteration11/G4_INDUSTRY_PIT_INDEX_RECEIPT.md)；协会两份原件各一次403，取得公开索引六行和发行人发布时间旁证，三证券七截止点原生复验未倒填，正式G4不变。云机重置后从已核SHA恢复包重建97依赖、BGE512及837知识块；私有密钥配置已随旧机失效，密码加密备份仍在用户资料库，不入Git。无收费请求。

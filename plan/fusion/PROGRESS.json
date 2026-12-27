@@ -770,6 +770,14 @@
           {
             "path": "plan/fusion/iteration11/G4_G7_ALTERNATIVE_SOURCE_CHECK.md",
             "anchor": "2021Q3证监会历史分类前置锚；万科港交所IFRS旁证、中文查询403；茅台发行人目录。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_INDUSTRY_PIT_INDEX_RECEIPT.md",
+            "anchor": "两期公开索引6/6证券行及四期发布日旁证；协会PDF原件403；原生21个时点严格核验/条件对照，五个资料截点及真实终端不倒填，未改历史资格。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_INDUSTRY_PIT_DATED_EVIDENCE.json",
+            "anchor": "实际6份发行人PDF哈希、四期日期、固定6点及茅台12期的时间边界矩阵；均未新增严格历史资格。"
           }
         ],
         "basis": "current_plan_record"
@@ -777,14 +785,14 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "证监会2021Q3原始分类取得并核茅台，只有历史前置锚；2023/24协会原件已知403/503，今日分类不可倒填。",
+          "reason": "2021Q3证监会原件为历史锚；2023H2/2024H2公开索引6行和发行人日期旁证已读，原PDF403，2024H1发布日期已知但原表未核；同日时序/完整关联版本未核，今日分类不可倒填。",
           "release_condition": "既定证券×已观测期间的行业适用与公开时点可核验，latest-only不进入历史严格PIT；不借当次C15追认历史。"
         }
       ],
       "depends_on": [
         "V1-G4-RAW-MAPPED"
       ],
-      "next_action": "取得真实历史日期有效的行业分类原件与发布时间、按原计划口径核对，不绕过来源访问限制。"
+      "next_action": "结合已定位的原件链接及四期发行人日期，取得各历史截止日适用协会分类原件和实际公开时点；2024年报不得使用15天后才发布的2024H2表。"
     },
     {
       "id": "V1-G4-ROE",
@@ -4129,6 +4137,60 @@
         "plan/fusion/iteration11/G8_WATCH_RECOVERY_RECEIPT.md",
         "plan/fusion/iteration11/G7_MOUTAI_ISSUER_DIRECTORY_RECEIPT.md",
         "plan/fusion/iteration11/CLOUD_PM_FULL_GUARD_RECEIPT.md"
+      ]
+    },
+    {
+      "id": "PM-20261227-G4-INDUSTRY-DATE-RECHECK",
+      "date": "2026-12-27",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G4-INDUSTRY-PIT"
+      ],
+      "reason": "补充真实协会公开索引行和发行人发布日期，原生21个时点及现金资料入口复验不倒填；未取得协会原件，保持原合同、分数与业务代码不变。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 57,
+          "unknown": 2,
+          "lower": 51.351351351351354,
+          "upper": 53.153153153153156
+        },
+        "lower": 56.798124655267515,
+        "upper": 74.02555616841332,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 57,
+          "unknown": 2,
+          "lower": 51.351351351351354,
+          "upper": 53.153153153153156
+        },
+        "lower": 56.798124655267515,
+        "upper": 74.02555616841332,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G4_INDUSTRY_PIT_INDEX_RECEIPT.md",
+        "plan/fusion/iteration11/G4_INDUSTRY_PIT_HTTP_RECEIPT.json",
+        "plan/fusion/iteration11/G4_INDUSTRY_PIT_BOUNDARY_REPLAY.py",
+        "plan/fusion/iteration11/G4_INDUSTRY_PIT_DATED_EVIDENCE.json"
       ]
     }
   ],

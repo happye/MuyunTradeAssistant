@@ -1,0 +1,527 @@
+{
+  "card": "V1-G4-INDUSTRY-PIT",
+  "decision": "UNKNOWN / not accepted",
+  "scope": [
+    "fixed 6 report points",
+    "600519 12 initial editions",
+    "2 real industry-change controls outside cohort"
+  ],
+  "source_pdfs_verified": [
+    {
+      "file": "2025-04-29_002299_change.pdf",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223360681.PDF",
+      "purpose": "CONTROL_2024H2",
+      "attempt": 1,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "final_uri": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223360681.PDF",
+      "bytes": 91753,
+      "status": "ORIGINAL_PDF_BYTES",
+      "sha256": "ce18b40c7860db24e097369fbf667f2b03d0c86d1a6ec1df6eb229f90b124a1c",
+      "issuer_code": "002299",
+      "pdf_pages": 1,
+      "physical_page": 1,
+      "text_sha256": "1b2f46d7cd0284e8b484ca92390565c4f0e10a798b11bb71462e486817f6a5e4",
+      "verified_tokens": [
+        "2024年下半年上市公司行业分类结果",
+        "A03畜牧业",
+        "CA13农副食品加工业"
+      ]
+    },
+    {
+      "file": "2024-10-16_601028_change.pdf",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-10-16/1221395732.PDF",
+      "purpose": "CONTROL_2024H1",
+      "attempt": 1,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "final_uri": "https://static.cninfo.com.cn/finalpage/2024-10-16/1221395732.PDF",
+      "bytes": 138211,
+      "status": "ORIGINAL_PDF_BYTES",
+      "sha256": "01113ab23b16f8e2acdf0a0e40689c06d07b52249ce731ac6cb39574d962a7d0",
+      "issuer_code": "601028",
+      "pdf_pages": 1,
+      "physical_page": 1,
+      "text_sha256": "56da8780f7e4c75ac0c45dea95c401d20708db9cb092fee68bb1a21ceedfc5b0",
+      "verified_tokens": [
+        "2024年上半年上市公司行业分类结果",
+        "F51",
+        "B09"
+      ]
+    },
+    {
+      "file": "2025-04-28_000615_FY.pdf",
+      "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-28/efa2aeca-9a39-4e77-a298-9017d1676983.PDF",
+      "purpose": "2024H1_PUBLICATION_ATTESTATION",
+      "attempt": 1,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "final_uri": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-28/efa2aeca-9a39-4e77-a298-9017d1676983.PDF",
+      "bytes": 1707127,
+      "status": "ORIGINAL_PDF_BYTES",
+      "sha256": "6f83b0dfbee9155be7f11822f092471c1ed67857a24bd2e5fc8680e4daafa69f",
+      "issuer_code": "000615",
+      "pdf_pages": 217,
+      "physical_page": 11,
+      "text_sha256": "f74348ddecc9f0b17903dc7386ed1f73abe02efccf716f350e3fe1a81574e5a7",
+      "verified_tokens": [
+        "2024年9月30日",
+        "2024年上半年上市公司行业分类结果"
+      ]
+    },
+    {
+      "file": "2024-04-13_002264_FY.pdf",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-13/1219593702.PDF",
+      "purpose": "2023H1_PUBLICATION_ATTESTATION",
+      "attempt": 1,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "final_uri": "https://static.cninfo.com.cn/finalpage/2024-04-13/1219593702.PDF",
+      "bytes": 4779640,
+      "status": "ORIGINAL_PDF_BYTES",
+      "sha256": "acfe4789f54abee3b2a58f25ce3cd2d3e34dfad69e532501d1a357197e534c69",
+      "filename_corrected_after_issuer_code_check": true,
+      "issuer_code": "002264",
+      "pdf_pages": 223,
+      "physical_page": 11,
+      "text_sha256": "66d4f10d246cb7e30c9a3e8b45763ab40cbb484adf0892785eafcc7f479d9203",
+      "verified_tokens": [
+        "2024年2月8日",
+        "2023年上半年上市公司行业分类结果"
+      ]
+    },
+    {
+      "file": "2025-04-26_600410_summary.pdf",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223324845.PDF",
+      "purpose": "2023H2_PUBLICATION_ATTESTATION",
+      "attempt": 1,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "final_uri": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223324845.PDF",
+      "bytes": 179661,
+      "status": "ORIGINAL_PDF_BYTES",
+      "sha256": "84cddaf079d6a145bfea3351023f9739264f75ecaa326989ef799fb63882724b",
+      "issuer_code": "600410",
+      "pdf_pages": 9,
+      "physical_page": 3,
+      "text_sha256": "d54572a1236b223dc5a63e2ec49020aafdcd083706dc9949553274cb729f9854",
+      "verified_tokens": [
+        "2024年4月3日",
+        "2023年下半年上市公司行业分类结果"
+      ]
+    },
+    {
+      "file": "2025-08-30_002616_H1.pdf",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-08-30/1224626073.pdf",
+      "purpose": "2024H2_PUBLICATION_ATTESTATION",
+      "attempt": 1,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "final_uri": "https://static.cninfo.com.cn/finalpage/2025-08-30/1224626073.pdf",
+      "bytes": 3554887,
+      "status": "ORIGINAL_PDF_BYTES",
+      "sha256": "18ffd2d4649bc66ccfed61072954db08b22458ed349b6dcb5d47d5c491f53a60",
+      "issuer_code": "002616",
+      "pdf_pages": 139,
+      "physical_page": 10,
+      "text_sha256": "17adb476510fdaded0231b1d809e257babf1ac3c43aa170f7e330b5e2fb7cd6e",
+      "verified_tokens": [
+        "2025年4月18日",
+        "2024年下半年上市公司行业分类结果"
+      ]
+    }
+  ],
+  "source_download_failures": [
+    {
+      "file": "2023-03-31_reform_IR.pdf",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216301830.PDF",
+      "purpose": "PREVIOUS_CLASSIFICATION_REFORM_CONTEXT",
+      "attempt": 1,
+      "status": "REQUEST_ERROR",
+      "error": "<urlopen error timed out>"
+    }
+  ],
+  "known_publication_dates": [
+    {
+      "edition": "CSRC2021Q3",
+      "public_date": "2021-11-10",
+      "raw_target_row": "600519 previously archived; older anchor"
+    },
+    {
+      "edition": "CAPCO2023H1",
+      "public_date": "2024-02-08",
+      "raw_target_row": "missing target rows"
+    },
+    {
+      "edition": "CAPCO2023H2",
+      "public_date": "2024-04-03",
+      "raw_target_row": "indexed-only target rows (no original bytes)"
+    },
+    {
+      "edition": "CAPCO2024H1",
+      "public_date": "2024-09-30",
+      "raw_target_row": "missing target rows"
+    },
+    {
+      "edition": "CAPCO2024H2",
+      "public_date": "2025-04-18",
+      "raw_target_row": "indexed-only target rows (no original bytes)"
+    }
+  ],
+  "fixed_manifest_sha256": "0478578ed2e1d2a993d26c8722463894c1662bba4d122916872caed528a30323",
+  "twelve_manifest_sha256": "4f9d17af47a10f9fea78ed8395e8f09274b4f12d68a536d8e28305a408c4fc4d",
+  "six_report_points": [
+    {
+      "security_id": "000002",
+      "period_end": "2024-03-31",
+      "financial_report_public_date": "2024-04-30",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H1",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_issue_available_at_period_end": false,
+      "report_source_sha256": "9b6448abe7897ee462f905fb1273630d1c157fa4f5cd2d73c8ac8ef3cd551341",
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "security_id": "000002",
+      "period_end": "2024-06-30",
+      "financial_report_public_date": "2024-08-31",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_issue_available_at_period_end": false,
+      "report_source_sha256": "3c7e7373935d74d7bdea36a27c2c0782836a40e8c93cad81ca787376575e5462",
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "security_id": "000002",
+      "period_end": "2024-09-30",
+      "financial_report_public_date": "2024-10-31",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": "CAPCO2024H1",
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2024H1",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_issue_available_at_period_end": false,
+      "report_source_sha256": "b6b0ba38fd55459ccc155f79f4df70b5f6075c6e3cd1b6f6297eb611ff825b8e",
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "security_id": "600519",
+      "period_end": "2024-03-31",
+      "financial_report_public_date": "2024-04-27",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H1",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_issue_available_at_period_end": false,
+      "report_source_sha256": "b706e237e25ff54a0bde7070a13b019a5e1eec7f412eb9d0baf33e750a7c32e2",
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "security_id": "600519",
+      "period_end": "2024-06-30",
+      "financial_report_public_date": "2024-08-09",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_issue_available_at_period_end": false,
+      "report_source_sha256": "898b37d6529d0042aa66461bae11b84a47f9337c2ff1d572155bfa71fca77c58",
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "security_id": "600519",
+      "period_end": "2024-09-30",
+      "financial_report_public_date": "2024-10-26",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": "CAPCO2024H1",
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2024H1",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_issue_available_at_period_end": false,
+      "report_source_sha256": "ebeccbbe12b5b1a9dfa5ada16c956cba6fa30a6fb917f95856da16c1a719ce98",
+      "strict_pit": "UNKNOWN"
+    }
+  ],
+  "twelve_report_points": [
+    {
+      "period": "2022Q1",
+      "period_end": "2022-03-31",
+      "financial_report_public_date": "2022-04-27",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2022H1",
+      "period_end": "2022-06-30",
+      "financial_report_public_date": "2022-08-03",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2022Q3",
+      "period_end": "2022-09-30",
+      "financial_report_public_date": "2022-10-17",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2022FY",
+      "period_end": "2022-12-31",
+      "financial_report_public_date": "2023-03-31",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2023Q1",
+      "period_end": "2023-03-31",
+      "financial_report_public_date": "2023-04-26",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2023H1",
+      "period_end": "2023-06-30",
+      "financial_report_public_date": "2023-08-03",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2023Q3",
+      "period_end": "2023-09-30",
+      "financial_report_public_date": "2023-10-21",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2023FY",
+      "period_end": "2023-12-31",
+      "financial_report_public_date": "2024-04-03",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CSRC2021Q3",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H1",
+        "same_day_unordered": "CAPCO2023H2",
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2024Q1",
+      "period_end": "2024-03-31",
+      "financial_report_public_date": "2024-04-27",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H1",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2024H1",
+      "period_end": "2024-06-30",
+      "financial_report_public_date": "2024-08-09",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2024Q3",
+      "period_end": "2024-09-30",
+      "financial_report_public_date": "2024-10-26",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2023H2",
+        "same_day_unordered": "CAPCO2024H1",
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2024H1",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    },
+    {
+      "period": "2024FY",
+      "period_end": "2024-12-31",
+      "financial_report_public_date": "2025-04-03",
+      "period_end_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2024H1",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "financial_report_day_cutoff": {
+        "strictly_earlier_known_edition": "CAPCO2024H1",
+        "same_day_unordered": null,
+        "strict_historical_classification": "UNKNOWN",
+        "note": "known public dates only; unknown complete effective/revision chain and exact intraday time"
+      },
+      "original_published_time": null,
+      "strict_pit": "UNKNOWN"
+    }
+  ],
+  "exact_published_time": null,
+  "cohort_new_strict_pit_passes": 0
+}

@@ -430,13 +430,13 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 
 工程证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4历史行业/PIT UNKNOWN; [plan/fusion/iteration11/G4_G7_ALTERNATIVE_SOURCE_CHECK.md](../../plan/fusion/iteration11/G4_G7_ALTERNATIVE_SOURCE_CHECK.md)；定位：2021Q3证监会历史分类前置锚；万科港交所IFRS旁证、中文查询403；茅台发行人目录。；理由：本条为数据、观察或裁决交付，不另计工程实现；其验收点仍计入V1。
 
-验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4历史行业/PIT UNKNOWN; [plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md](../../plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md)；定位：600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。; [plan/fusion/iteration11/G4_CASH_ORIGINALS_RECEIPT.md @77d2822fd4c4c1ad825910497f4b89609249a3c1](https://github.com/happye/MuyunTradeAssistant/blob/77d2822fd4c4c1ad825910497f4b89609249a3c1/plan/fusion/iteration11/G4_CASH_ORIGINALS_RECEIPT.md)；定位：历史协会两份原件分别一次请求403 AccessDenied，未绕授权。; [plan/fusion/iteration11/G4_G7_ALTERNATIVE_SOURCE_CHECK.md](../../plan/fusion/iteration11/G4_G7_ALTERNATIVE_SOURCE_CHECK.md)；定位：2021Q3证监会历史分类前置锚；万科港交所IFRS旁证、中文查询403；茅台发行人目录。
+验收证据：[MILESTONES.md @f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b](https://github.com/happye/MuyunTradeAssistant/blob/f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b/MILESTONES.md)；定位：G4历史行业/PIT UNKNOWN; [plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md](../../plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md)；定位：600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。; [plan/fusion/iteration11/G4_CASH_ORIGINALS_RECEIPT.md @77d2822fd4c4c1ad825910497f4b89609249a3c1](https://github.com/happye/MuyunTradeAssistant/blob/77d2822fd4c4c1ad825910497f4b89609249a3c1/plan/fusion/iteration11/G4_CASH_ORIGINALS_RECEIPT.md)；定位：历史协会两份原件分别一次请求403 AccessDenied，未绕授权。; [plan/fusion/iteration11/G4_G7_ALTERNATIVE_SOURCE_CHECK.md](../../plan/fusion/iteration11/G4_G7_ALTERNATIVE_SOURCE_CHECK.md)；定位：2021Q3证监会历史分类前置锚；万科港交所IFRS旁证、中文查询403；茅台发行人目录。; [plan/fusion/iteration11/G4_INDUSTRY_PIT_INDEX_RECEIPT.md](../../plan/fusion/iteration11/G4_INDUSTRY_PIT_INDEX_RECEIPT.md)；定位：两期公开索引6/6证券行及四期发布日旁证；协会PDF原件403；原生21个时点严格核验/条件对照，五个资料截点及真实终端不倒填，未改历史资格。; [plan/fusion/iteration11/G4_INDUSTRY_PIT_DATED_EVIDENCE.json](../../plan/fusion/iteration11/G4_INDUSTRY_PIT_DATED_EVIDENCE.json)；定位：实际6份发行人PDF哈希、四期日期、固定6点及茅台12期的时间边界矩阵；均未新增严格历史资格。
 
 依赖：V1-G4-RAW-MAPPED
 
-- data：证监会2021Q3原始分类取得并核茅台，只有历史前置锚；2023/24协会原件已知403/503，今日分类不可倒填。；解除条件：既定证券×已观测期间的行业适用与公开时点可核验，latest-only不进入历史严格PIT；不借当次C15追认历史。
+- data：2021Q3证监会原件为历史锚；2023H2/2024H2公开索引6行和发行人日期旁证已读，原PDF403，2024H1发布日期已知但原表未核；同日时序/完整关联版本未核，今日分类不可倒填。；解除条件：既定证券×已观测期间的行业适用与公开时点可核验，latest-only不进入历史严格PIT；不借当次C15追认历史。
 
-下一步：取得真实历史日期有效的行业分类原件与发布时间、按原计划口径核对，不绕过来源访问限制。
+下一步：结合已定位的原件链接及四期发行人日期，取得各历史截止日适用协会分类原件和实际公开时点；2024年报不得使用15天后才发布的2024H2表。
 
 ### V1-G4-ROE · 长期ROE字段和判据资格
 
@@ -818,6 +818,7 @@ V1合同进度指数 / 确认下界–可能上界。E=工程met权重/工程适
 - 2026-12-27 G2-PACKET-REAL-CHAT-20261227 / progress / V1-progress-1：真实浏览器与真实DeepSeek完整原生工具选择/证据/两终态自由解释均通过，G2闭合，验收+3；5469全量（含本轮Web/G4/RAG代码），无范围变更。
 - 2026-12-27 G7-EXTRACTION-THINKING-20261227 / progress / V1-progress-1：原生提取错误请求参数一处修复，实际同源两次输出token309→128，总772→566，61主控相关绿。原整卡独立样本未闭，分数不变。
 - 2026-12-27 PM-20261227-VERIFIED-INCREMENTS / progress / V1-progress-1：本日下午真实入口、D4独立重跑、异常恢复、更正查询与核定、六原件重取/唯一性验真、ROE口径、G5覆盖与单笔规则、12例独立提取试卷；10个代码/证据提交，原合同的完整验收条件未满足，分数不变。 完整回归5515通过、0失败；茅台官网14页实查及noai手册澄清。
+- 2026-12-27 PM-20261227-G4-INDUSTRY-DATE-RECHECK / progress / V1-progress-1：补充真实协会公开索引行和发行人发布日期，原生21个时点及现金资料入口复验不倒填；未取得协会原件，保持原合同、分数与业务代码不变。
 
 ## 历史遗留分流（不重复计分；待复核不是剔除V1）
 
