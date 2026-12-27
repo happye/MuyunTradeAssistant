@@ -385,12 +385,17 @@
             "path": "plan/fusion/iteration11/G2_WEB_MERGED_BROWSER_RECEIPT.json",
             "revision": "6388ae1c98374954ed99fa721998d96a614e51a1",
             "anchor": "真实Chromium显式点击、切换与缓存和两终态ID落盘一致；规则对照；390px移动端。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G2_NATIVE_CHAT_RECEIPT.json",
+            "revision": "e4ef6af6dde20a8d05e510c884244960009a66ba",
+            "anchor": "2026-12-27真实DeepSeek Flash：两次HTTP200，原生自动工具调用两个analyze_stock，两终态ID、资格、工具/系统/落盘/最终模型回复一致。"
           }
         ],
         "basis": "2026-12-26 真实CLI/Chat工具/today/Flask后台与模板/Textual Pilot实现及回归通过"
       },
       "acceptance": {
-        "status": "unmet",
+        "status": "met",
         "evidence": [
           {
             "path": "MILESTONES.md",
@@ -405,22 +410,21 @@
             "path": "plan/fusion/iteration11/G2_WEB_MERGED_BROWSER_RECEIPT.json",
             "revision": "6388ae1c98374954ed99fa721998d96a614e51a1",
             "anchor": "真实Chromium显式点击、切换与缓存和两终态ID落盘一致；规则对照；390px移动端。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G2_NATIVE_CHAT_RECEIPT.json",
+            "revision": "e4ef6af6dde20a8d05e510c884244960009a66ba",
+            "anchor": "2026-12-27真实DeepSeek Flash：两次HTTP200，原生自动工具调用两个analyze_stock，两终态ID、资格、工具/系统/落盘/最终模型回复一致。"
           }
         ],
-        "basis": "2026-12-27 用户本机旧预览与云端实际Chromium新版交互验证已完成；真实DeepSeek自由解释仍待验。"
+        "basis": "原六入口工程与存储验收、真实Chromium A01/A02、真实DeepSeek完整原生ChatAgent自动工具链和两终态解释均已核定；受控行情输入，不代表真实市场表现。"
       },
-      "blockers": [
-        {
-          "type": "verification",
-          "reason": "真实浏览器交互已通过，真实DeepSeek自由解释尚未核；云机本地Key随重置丢失，原加密备份需本人解锁。",
-          "release_condition": "用已授权模型核真实用户端解释不改写终态；数据库与原始证据及动作保持一致。"
-        }
-      ],
+      "blockers": [],
       "depends_on": [
         "V1-G2-RESEARCH-READ",
         "V1-G1-READ"
       ],
-      "next_action": "已完成实际浏览器验收和可见交互修复；待原已授权DeepSeek恢复后核真实自由解释。"
+      "next_action": "已按原支持范围闭合；后续保持现有同终态与数据资格，不宣称金融效果已验。"
     },
     {
       "id": "V1-G3-EVIDENCE",
@@ -555,6 +559,11 @@
           {
             "path": "plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md",
             "anchor": "固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G3_REAL_MID_20261227_RECEIPT.md",
+            "revision": "0f6d2ed157de03b0862cac0d35f51a2d50249eb7",
+            "anchor": "3份真实官方原件补受益业务、订单和确认收入政策、拟观察窗口；5EXCERPT 1REJECTED 0FACT_CHECKED；MID仍UNESTABLISHED。"
           }
         ],
         "basis": "current_plan_record"
@@ -562,7 +571,7 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。",
+          "reason": "真实3份官方原件补齐业务收入和订单/机制材料，5EXCERPT/1REJECTED，0FACT_CHECKED且固定观察窗口历史已过期。缺独立客户/细分利润证据、合格命题和用户确认风险。",
           "release_condition": "按既有合同取得真实、合法、可解析且时点合格的三命题支撑，独立核验成立；当前002957仍EXCERPT/UNESTABLISHED。"
         }
       ],
@@ -570,7 +579,7 @@
         "V1-G3-EVIDENCE",
         "V1-G3-LOOP"
       ],
-      "next_action": "固定候选仍缺独立业务暴露、利润传导、观察窗口/反证三命题，已核既有原文不能凑或改写。"
+      "next_action": "真实3份官方原件补齐业务收入和订单/机制材料，5EXCERPT/1REJECTED，0FACT_CHECKED且固定观察窗口历史已过期。缺独立客户/细分利润证据、合格命题和用户确认风险。"
     },
     {
       "id": "V1-G4-TEMPLATE",
@@ -748,6 +757,11 @@
           {
             "path": "plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md",
             "anchor": "600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_CASH_ORIGINALS_RECEIPT.md",
+            "revision": "77d2822fd4c4c1ad825910497f4b89609249a3c1",
+            "anchor": "历史协会两份原件分别一次请求403 AccessDenied，未绕授权。"
           }
         ],
         "basis": "current_plan_record"
@@ -755,14 +769,14 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。",
+          "reason": "原12期材料齐；此前行业历史503，本轮2023H2及2024H2独立官方PDF均403 ACL拒绝；历史行业原件/精准公布时点仍缺。",
           "release_condition": "既定证券×已观测期间的行业适用与公开时点可核验，latest-only不进入历史严格PIT；不借当次C15追认历史。"
         }
       ],
       "depends_on": [
         "V1-G4-RAW-MAPPED"
       ],
-      "next_action": "600519连续12报告期原件均核SHA、公开日期；历史行业协会原件503、精确公告时点/版本链仍缺。"
+      "next_action": "原12期材料齐；此前行业历史503，本轮2023H2及2024H2独立官方PDF均403 ACL拒绝；历史行业原件/精准公布时点仍缺。"
     },
     {
       "id": "V1-G4-ROE",
@@ -855,6 +869,11 @@
           {
             "path": "plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md",
             "anchor": "三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_CASH_ORIGINALS_RECEIPT.md",
+            "revision": "77d2822fd4c4c1ad825910497f4b89609249a3c1",
+            "anchor": "12期官方合并净利润及经营现金24当期/24比较值，16比较15相等；2022Q1原生解析修复4/4，旧2024proof身份不变。"
           }
         ],
         "basis": "current_plan_record"
@@ -870,6 +889,11 @@
           {
             "path": "plan/fusion/iteration11/G4_12_PERIOD_ORIGINAL_RECEIPT.md",
             "anchor": "三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G4_CASH_ORIGINALS_RECEIPT.md",
+            "revision": "77d2822fd4c4c1ad825910497f4b89609249a3c1",
+            "anchor": "12期官方合并净利润及经营现金24当期/24比较值，16比较15相等；2022Q1原生解析修复4/4，旧2024proof身份不变。"
           }
         ],
         "basis": "current_plan_record"
@@ -877,7 +901,7 @@
       "blockers": [
         {
           "type": "data",
-          "reason": "三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。",
+          "reason": "12期24当期和24比较真实值核实，2022Q1现金流补齐并兼容旧proof；仍缺严格PIT和同修订口径多期适用、历史行业、供应商原始数据及独立经济判据。",
           "release_condition": "合格多期材料与期间资格支持现金持续性结论，证据不足维持UNKNOWN，不填values_by_period激活旧TRUE。"
         }
       ],
@@ -885,7 +909,7 @@
         "V1-G4-CURRENT-CASH",
         "V1-G4-INDUSTRY-PIT"
       ],
-      "next_action": "三年连续12报告期原件齐全，季度/累计/TTM字段机器资格、供应商原始口径、更正链和独立现金持续性阈值仍未验。"
+      "next_action": "保持现金持续性UNKNOWN，先核合格长期判据、真实供应商及历史行业。"
     },
     {
       "id": "V1-G4-VALUATION",
@@ -2206,6 +2230,16 @@
             "path": "plan/fusion/iteration11/G7_RAG_D4_BLIND_RECEIPT.md",
             "revision": "af489cbe78520dcce482ef0a120f37301329c9e7",
             "anchor": "25财经题149对独立AI盲审；29对第二盲审；两版真BGE同库对照，排名不变、证据55→69、出处0→68。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_RAG_CONTEXT_ACCEPTANCE.md",
+            "revision": "0389c69dbee906d1a31396b9a9cdc1903e83433c",
+            "anchor": "9条独立开发题5/5已检目标的关键原文可见，排序不变；长句回归0→800字3块。"
+          },
+          {
+            "path": "plan/fusion/iteration11/D4_REAL_CHAT_Q05_RECEIPT.md",
+            "revision": "d6789de7c020fdd4613f6e01d445494b263e8bf9",
+            "anchor": "Q05 DeepSeek两次真实请求，模型自主检索9唯一块，500输出测试上限截断，逐主张核验及原资料算术矛盾。"
           }
         ],
         "basis": "historical_acceptance_record"
@@ -2226,6 +2260,16 @@
             "path": "plan/fusion/iteration11/G7_RAG_D4_BLIND_RECEIPT.md",
             "revision": "af489cbe78520dcce482ef0a120f37301329c9e7",
             "anchor": "25财经题149对独立AI盲审；29对第二盲审；两版真BGE同库对照，排名不变、证据55→69、出处0→68。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_RAG_CONTEXT_ACCEPTANCE.md",
+            "revision": "0389c69dbee906d1a31396b9a9cdc1903e83433c",
+            "anchor": "9条独立开发题5/5已检目标的关键原文可见，排序不变；长句回归0→800字3块。"
+          },
+          {
+            "path": "plan/fusion/iteration11/D4_REAL_CHAT_Q05_RECEIPT.md",
+            "revision": "d6789de7c020fdd4613f6e01d445494b263e8bf9",
+            "anchor": "Q05 DeepSeek两次真实请求，模型自主检索9唯一块，500输出测试上限截断，逐主张核验及原资料算术矛盾。"
           }
         ],
         "basis": "D4已批准并完成冻结独立AI盲审基线；真人正式标签及最终真实回复引用归属仍未核。"
@@ -2233,12 +2277,12 @@
       "blockers": [
         {
           "type": "verification",
-          "reason": "D4已批准，149对独立AI盲审及29对独立复核完成；池内召回75.2%/nDCG0.750未提升，真人独立复核及实际模型引用质量未验。",
+          "reason": "25题149对独立AI盲审完成；真实Q05原生Chat检索成功，回复因500 token测试上限截断并有证据不足的概率主张/知识源算术矛盾。5/5已检目标证据截断修复；排序仍75.2%召回。正式真人及独立多题引用评价仍待。",
           "release_condition": "按已冻结独立评估集核真人标签、召回/排序和最终引用归属，真实工具路由；不把AI自证或工具上下文当最终回复。"
         }
       ],
       "depends_on": [],
-      "next_action": "按D4盲审暴露的关键原文截断缺陷做一次针对性修复；保留冻结评测，真人独立评审和实际模型引用仍待。"
+      "next_action": "保留冻结集，真人独立标签审核和真实各类型引用质量对照；知识源矛盾由用户核定，不擅改策略。"
     },
     {
       "id": "V1-G7-EXTRACTION",
@@ -2269,6 +2313,11 @@
           {
             "path": "plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md",
             "anchor": "摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md",
+            "revision": "55236cf8f77dcd9a157ffb21992e041d681cfdad",
+            "anchor": "真实DeepSeek单次2024Q1茅台官方49字段落，0→1正确数值，引用/数字一致；EXCERPT_GROUNDED、FACT_CHECKED 0；463/309 tokens。"
           }
         ],
         "basis": "current_plan_record"
@@ -2284,19 +2333,24 @@
           {
             "path": "plan/fusion/iteration11/G7_EXTRACTION_OFFLINE_RECEIPT.md",
             "anchor": "摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。"
+          },
+          {
+            "path": "plan/fusion/iteration11/G7_EXTRACTION_SINGLE_REAL_ACCEPTANCE.md",
+            "revision": "55236cf8f77dcd9a157ffb21992e041d681cfdad",
+            "anchor": "真实DeepSeek单次2024Q1茅台官方49字段落，0→1正确数值，引用/数字一致；EXCERPT_GROUNDED、FACT_CHECKED 0；463/309 tokens。"
           }
         ],
         "basis": "current_plan_record"
       },
       "blockers": [
         {
-          "type": "authorization",
-          "reason": "摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。",
+          "type": "verification",
+          "reason": "已获用户本次有限真实模型调用许可，实际一次真实原件提取正确、引用逐字，仍为EXCERPT_GROUNDED。正式独立未见集、多形态准确率/引用置信校准及实际费用对照未核。",
           "release_condition": "按独立集验证提取准确率、引用与置信度及可取得成本，不改legacy评分公式；真实费用须明确授权。"
         }
       ],
       "depends_on": [],
-      "next_action": "摘录保存接口真实3红→绿，冻结7原件零费用诊断；缺真实独立盲标、模型授权、逐事实准确度与实际费用。"
+      "next_action": "保持原标签与等级；按独立真实集严格核，单例不结卡。"
     },
     {
       "id": "V1-G7-CORRECTIONS",
@@ -3740,6 +3794,58 @@
       "evidence": [
         "plan/fusion/iteration11/G2_WEB_MERGED_BROWSER_RECEIPT.json",
         "plan/fusion/iteration11/G7_RAG_D4_BLIND_RECEIPT.md"
+      ]
+    },
+    {
+      "id": "G2-PACKET-REAL-CHAT-20261227",
+      "date": "2026-12-27",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G2-PACKET"
+      ],
+      "reason": "真实浏览器与真实DeepSeek完整原生工具选择/证据/两终态自由解释均通过，G2闭合，验收+3；5469全量（含本轮Web/G4/RAG代码），无范围变更。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 54,
+          "unknown": 2,
+          "lower": 48.648648648648646,
+          "upper": 50.450450450450454
+        },
+        "lower": 55.44677330391616,
+        "upper": 72.67420481706196,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 57,
+          "unknown": 2,
+          "lower": 51.351351351351354,
+          "upper": 53.153153153153156
+        },
+        "lower": 56.798124655267515,
+        "upper": 74.02555616841332,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G2_WEB_MERGED_BROWSER_RECEIPT.json",
+        "plan/fusion/iteration11/G2_NATIVE_CHAT_RECEIPT.json"
       ]
     }
   ],
