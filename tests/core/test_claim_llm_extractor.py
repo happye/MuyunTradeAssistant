@@ -118,3 +118,38 @@ def test_parse_helpers():
     dt = _parse_aware_dt("2026-09-01")
     assert dt is not None and dt.tzinfo is not None  # naive 补东八区
     assert _parse_aware_dt("垃圾") is None
+
+
+@pytest.mark.parametrize("model,expected_thinking", [
+    ("deepseek-flash", {"type": "disabled"}),
+    ("deepseek-chat", None),
+    ("kimi-k2.6", None),
+])
+def test_native_sdk_thinking_parameter_is_not_nested(model, expected_thinking):
+    """Use the actual SDK serializer; in-memory transport never contacts a provider."""
+    import httpx
+    from openai import OpenAI
+
+    requests = []
+
+    def inspect_request(request):
+        body = json.loads(request.content)
+        requests.append(body)
+        return httpx.Response(200, json={
+            "id": "test-serializer", "object": "chat.completion", "created": 0, "model": model,
+            "choices": [{"index": 0, "finish_reason": "stop",
+                         "message": {"role": "assistant", "content": _GOOD_JSON}}],
+            "usage": {"prompt_tokens": 200, "completion_tokens": 121, "total_tokens": 321},
+        })
+
+    http_client = httpx.Client(transport=httpx.MockTransport(inspect_request))
+    with OpenAI(api_key="not-a-real-key", base_url="https://example.invalid",
+                http_client=http_client, max_retries=0) as client:
+        ext = LLMClaimExtractor(client=client, model=model)
+        claims = ext.extract(dict(_DOC))
+        assert ext.extract(dict(_DOC)) == claims
+        assert len(claims) == 1 and len(requests) == 1 and ext.last_usage_tokens == 321
+
+    body = requests[0]
+    assert "extra_body" not in body  # SDK helper kwargs must not become a nested JSON field.
+    assert body.get("thinking") == expected_thinking

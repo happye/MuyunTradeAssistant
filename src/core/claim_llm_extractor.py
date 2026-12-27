@@ -149,7 +149,7 @@ class LLMClaimExtractor(ClaimExtractor):
             ],
             max_tokens=CALL_MAX_TOKENS,
             temperature=CALL_TEMPERATURE,
-            extra_body=self._extra_body(),
+            **self._extra_body(),
         )
         usage = getattr(resp, "usage", None)
         if usage is not None:
