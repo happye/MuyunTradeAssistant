@@ -1,0 +1,47 @@
+{
+  "g2": {
+    "hold": {
+      "id": "f7581262918a4145ae066ccfb66ba67c",
+      "action": "HOLD",
+      "execution": "NOT_NEEDED"
+    },
+    "exit": {
+      "id": "8255d470caba4dabb7db681c35d33724",
+      "action": "EXIT",
+      "execution": "BLOCKED"
+    },
+    "explicitAnalysisPOSTs": 2,
+    "evidenceRows": 2,
+    "externalRequests": 0,
+    "errors": [],
+    "mobile": {
+      "viewport": 390,
+      "document": 390,
+      "card": [
+        326,
+        326
+      ],
+      "columnTracks": [
+        "358px",
+        "358px"
+      ]
+    }
+  },
+  "ruleCases": [
+    {
+      "filter": "healthy_pullback",
+      "candidate": "600519",
+      "otherAbsent": "000001"
+    },
+    {
+      "filter": "value_pick",
+      "candidate": "000001",
+      "otherAbsent": "600519"
+    }
+  ],
+  "rules": {
+    "externalRequests": 0,
+    "scanPOSTs": 2,
+    "errors": []
+  }
+}

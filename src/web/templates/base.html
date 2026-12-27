@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>暮云思辨投资助手</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='workbench.css') }}">
     <script src="{{ url_for('static', filename='tailwind.js') }}"></script>
     <script src="{{ url_for('static', filename='htmx.min.js') }}"></script>
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="muyun-workbench min-h-screen">
     {% block content %}{% endblock %}
     <!-- htmx 自动 process 在本环境没触发（tailwind Play CDN 干扰），手动 process 绑定 hx-* + swap 后重 process -->
     <script>

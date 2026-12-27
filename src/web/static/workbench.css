@@ -1,0 +1,176 @@
+.muyun-workbench {
+    background: #edf2f8;
+    color: #15243b;
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+
+.muyun-workbench :is(button, input, select, summary):focus-visible {
+    outline: 2px solid #1859a4;
+    outline-offset: 3px;
+}
+
+.workbench-columns > * {
+    min-width: 0;
+}
+
+.analysis-card {
+    display: grid;
+    gap: 1rem;
+    line-height: 1.55;
+    min-width: 0;
+}
+
+.analysis-header {
+    align-items: end;
+    background: #142841;
+    border-radius: .75rem;
+    color: #f8fbff;
+    display: grid;
+    gap: .8rem 1rem;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding: .9rem 1rem;
+}
+
+.analysis-caption {
+    color: #415b76;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    margin: 0 0 .25rem;
+}
+
+.analysis-header .analysis-caption,
+.analysis-as-of {
+    color: #c2d2e5;
+}
+
+.analysis-security,
+.analysis-price {
+    font-size: 1.35rem;
+    font-weight: 740;
+    line-height: 1.25;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.analysis-security span,
+.analysis-price span {
+    color: #c2d2e5;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.analysis-price,
+.quote-move,
+.packet-line {
+    font-variant-numeric: tabular-nums;
+}
+
+.quote-move {
+    align-self: center;
+    border-radius: 99px;
+    font-size: .84rem;
+    font-weight: 720;
+    justify-self: start;
+    margin: 0;
+    padding: .17rem .6rem;
+    white-space: nowrap;
+}
+
+/* A 股展示：涨红跌绿；符号与明文说明不依赖颜色辨认。 */
+.quote-move--up   { background: #fee2e2; color: #991b1b; }
+.quote-move--down { background: #dcfce7; color: #166534; }
+.quote-move--flat { background: #e2e8f0; color: #334155; }
+.quote-move--unknown { background: #fef3c7; color: #854d0e; }
+
+.analysis-as-of {
+    font-size: .79rem;
+    grid-column: 1 / -1;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.analysis-decision,
+.analysis-account,
+.analysis-diagnostics {
+    border: 1px solid #d9e3ef;
+    border-radius: .7rem;
+    overflow-wrap: anywhere;
+    padding: .75rem .9rem;
+}
+
+.analysis-decision { background: #f8fbff; }
+
+.decision-headline {
+    border-bottom: 1px solid #d9e3ef;
+    color: #173760;
+    font-size: 1.04rem;
+    font-weight: 740;
+    margin: 0 0 .55rem;
+    padding: 0 0 .55rem;
+}
+
+.packet-line,
+.analysis-account > p,
+.analysis-diagnostics-body {
+    font-size: .875rem;
+    margin: .25rem 0;
+}
+
+.packet-line--attention,
+.analysis-notice {
+    background: #fffbeb;
+    border-inline-start: 3px solid #ad650a;
+    color: #78350f;
+    font-size: .875rem;
+    padding: .3rem .55rem;
+}
+
+.analysis-notice--error {
+    background: #fef2f2;
+    border-color: #b91c1c;
+    color: #991b1b;
+}
+
+.analysis-diagnostics > summary {
+    color: #324e6b;
+    cursor: pointer;
+    font-size: .875rem;
+    font-weight: 650;
+}
+
+.analysis-diagnostics-body {
+    border-top: 1px solid #d9e3ef;
+    margin-top: .5rem;
+    padding-top: .5rem;
+}
+
+.analysis-diagnostics-body :is(p, ul) { margin: .25rem 0; }
+
+.analysis-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.analysis-button {
+    background: #fff;
+    border: 1px solid #9aacc2;
+    border-radius: .45rem;
+    color: #203a58;
+    cursor: pointer;
+    font-size: .83rem;
+    font-weight: 650;
+    padding: .45rem .75rem;
+}
+
+.analysis-button:hover { background: #edf3fb; }
+.analysis-button--primary { background: #1d4875; border-color: #1d4875; color: #fff; }
+.analysis-button--primary:hover { background: #17385d; }
+
+@media (max-width: 760px) {
+    .muyun-workbench .workbench-columns { grid-template-columns: minmax(0, 1fr); }
+    .muyun-workbench .workbench-detail { grid-column: auto; }
+    .analysis-header { grid-template-columns: minmax(0, 1fr) auto; }
+    .analysis-header > :first-child { grid-column: 1 / -1; }
+}
