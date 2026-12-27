@@ -9,6 +9,8 @@ from pathlib import Path
 VERSION = "cash_numeric_proof.v1"
 PARSER_VERSION = "cash_q1_table.v1"
 PARTIAL_PARSER_VERSION = "cash_q1_table_partial.v2"
+THREE_LINE_PARSER_VERSION = "cash_q1_table.v2"
+THREE_LINE_PARTIAL_PARSER_VERSION = "cash_q1_table_partial.v3"
 CALCULATION_VERSION = "decimal_ratio_half_up_6.v1"
 PDF_LIMIT = 20 * 1024 * 1024
 GAPS = {
@@ -88,6 +90,13 @@ def _ratio(cfo, np):
         return (cfo / np).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
 
 
+def _parser_version(rows, *, partial=False):
+    """Version the extended locator only when the original three-line layout is used."""
+    if any(r["table"] == "CFO" and r["end_line"] == r["line"] + 2 for r in rows):
+        return THREE_LINE_PARTIAL_PARSER_VERSION if partial else THREE_LINE_PARSER_VERSION
+    return PARTIAL_PARSER_VERSION if partial else PARSER_VERSION
+
+
 def _parse(pages, security_id, *, partial=False):
     """Only two explicit Q1 consolidated tables; never use supplier values to pick rows."""
     if (not isinstance(pages, list) or not 1 <= len(pages) <= 6
@@ -138,11 +147,20 @@ def _parse(pages, security_id, *, partial=False):
                 headers.append(context["table"] + ":INVALID")
                 context = None
                 continue
+            original = raw_line
             label = line
             end_line = line_no
             if context["table"] == "CFO" and line == "经营活动产生的现金流量净" and line_no + 1 < len(lines):
-                label += re.sub(r"\s+", "", lines[line_no + 1])
+                tail = lines[line_no + 1]
+                original += tail
                 end_line += 1
+                # Official 2022Q1: the last label character and the two values
+                # can be on separate consecutive lines. Only that exact layout
+                # may consume the next line; the numeric row gate below remains.
+                if tail.strip() == "额" and end_line + 1 < len(lines):
+                    end_line += 1
+                    original += " " + lines[end_line]
+                label = re.sub(r"\s+", "", original)
             # Remove only the explicit total-row annotation, never parent or continuing-profit labels.
             if context["table"] == "NP":
                 match = re.fullmatch(r"(?:[一二三四五六七八九十]+[、.])?净利润(?:[（(]净亏损以.*?填列[）)])?(.+)", label)
@@ -151,7 +169,6 @@ def _parse(pages, security_id, *, partial=False):
             if not match:
                 continue
             # Retain whitespace between the two column tokens for unambiguous boundaries.
-            original = raw_line if end_line == line_no else raw_line + lines[end_line]
             if context["table"] == "NP":
                 suffix = re.sub(r"^\s*(?:[一二三四五六七八九十]+[、.]\s*)?净利润(?:[（(]净亏损以.*?填列[）)])?", "", original)
             else:
@@ -293,7 +310,7 @@ def verify(store, security_id, material_id, *, as_of, extractor=None):
         rows, parse_gaps, year = [], ["extraction"], None
     checks, gaps = _calculate(rows, receipt, context)
     gaps = sorted(set(gaps + parse_gaps))
-    record = {"schema": VERSION, "parser_version": PARSER_VERSION, "calculation_version": CALCULATION_VERSION,
+    record = {"schema": VERSION, "parser_version": _parser_version(rows), "calculation_version": CALCULATION_VERSION,
         "material_id": material_id, "security_id": sid, "report_year": year,
         "dependencies": _dependencies(reference, receipt, context), "rows": rows,
         "checks": checks, "gaps": gaps, "result": _result(gaps)}
@@ -314,7 +331,8 @@ def verify(store, security_id, material_id, *, as_of, extractor=None):
 
 def _validate(record, security_id, context):
     if (not isinstance(record, dict) or record.get("schema") != VERSION
-            or record.get("parser_version") != PARSER_VERSION or record.get("calculation_version") != CALCULATION_VERSION
+            or record.get("parser_version") not in (PARSER_VERSION, THREE_LINE_PARSER_VERSION)
+            or record.get("calculation_version") != CALCULATION_VERSION
             or record.get("security_id") != security_id or record.get("proof_id") != _identity(record)
             or record.get("result") not in RESULTS):
         raise ValueError("proof identity or version invalid")
@@ -339,13 +357,16 @@ def _validate(record, security_id, context):
                 or any(type(row[k]) is not int or not 0 <= row[k] < 40 for k in ("page", "header_page"))
                 or row["page"] < row["header_page"]
                 or any(type(row[k]) is not int or not 0 <= row[k] <= 400000 for k in ("line", "end_line", "header_line"))
-                or not row["line"] <= row["end_line"] <= row["line"] + 1):
+                or not row["line"] <= row["end_line"] <= row["line"] + (
+                    2 if row["table"] == "CFO" and record["parser_version"] == THREE_LINE_PARSER_VERSION else 1)):
             raise ValueError("proof row binding invalid")
         _number(row["token"])
         selected = receipt["pages"] if receipt["pages"] is not None else list(range(6))
         if (any(p not in selected for p in range(row["header_page"], row["page"] + 1))
                 or (row["page"] == row["header_page"] and row["line"] <= row["header_line"])):
             raise ValueError("proof page continuity invalid")
+    if record["parser_version"] != _parser_version(rows):
+        raise ValueError("proof parser version incompatible with locator")
     if rows and len({(r["table"], r["role"]) for r in rows}) != 4:
         raise ValueError("proof duplicate rows")
     checks, arithmetic_gaps = _calculate(rows, receipt, context)

@@ -300,7 +300,7 @@ def check_source(store, security_id, material_id, *, requested_as_of=None, fetch
         http_status=200 if pdf is not None else None, fetched_byte_count=len(pdf) if pdf is not None else None,
         fetched_sha256=hashlib.sha256(pdf).hexdigest() if pdf is not None else None,
         qualified_field_observations=fields, field_snapshot=snapshot.model_dump(mode='json'),
-        source_version=SOURCE_VERSION, parser_version=numeric.PARTIAL_PARSER_VERSION,
+        source_version=SOURCE_VERSION, parser_version=numeric._parser_version(rows, partial=True),
         field_version=FIELD_VERSION, formula_version=FORMULA_VERSION,
         numeric_comparison_version=numeric.CALCULATION_VERSION, report_year=year)
     if fields:

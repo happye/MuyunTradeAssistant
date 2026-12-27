@@ -1,0 +1,771 @@
+{
+  "schema": "g4.original_cash_observation.v1",
+  "security_id": "600519",
+  "qualification": "ORIGINAL_TABLE_OBSERVATIONS_ONLY_NOT_PIT_OR_LONG_TERM_AUTHORIZATION",
+  "cumulative_reports": [
+    {
+      "report_period": "2022Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-04-27/1213142918.PDF",
+      "sha256": "0cbbf5cf40e9f1ded2e48563b3f21ca294b75b5a94a25e29e1b47b8cd3370f12",
+      "published_date": "2022-04-27",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 7,
+        "header_line": 40,
+        "row_page": 9,
+        "first_line": 3,
+        "last_line": 3,
+        "current_ytd_cny": "17952116145.80",
+        "comparative_previous_ytd_cny": "14772030035.62"
+      },
+      "operatingCashFlow": {
+        "header_page": 10,
+        "header_line": 3,
+        "row_page": 10,
+        "first_line": 40,
+        "last_line": 42,
+        "current_ytd_cny": "-6876059093.79",
+        "comparative_previous_ytd_cny": "-1484892858.66"
+      }
+    },
+    {
+      "report_period": "2022H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-08-03/1214203817.PDF",
+      "sha256": "e331829196d257817d204b534bcbb2ca4172ec67b6c908b994ab05feb848acfb",
+      "published_date": "2022-08-03",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 30,
+        "header_line": 10,
+        "row_page": 31,
+        "first_line": 15,
+        "last_line": 17,
+        "current_ytd_cny": "31105364072.66",
+        "comparative_previous_ytd_cny": "26206683856.15"
+      },
+      "operatingCashFlow": {
+        "header_page": 33,
+        "header_line": 22,
+        "row_page": 34,
+        "first_line": 3,
+        "last_line": 3,
+        "current_ytd_cny": "-11163941.30",
+        "comparative_previous_ytd_cny": "21719470732.97"
+      }
+    },
+    {
+      "report_period": "2022Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-10-17/1214804759.PDF",
+      "sha256": "9d0e46a4bf55bc300083eb63045dc846078a68a4a702ff28ffd91f211bfee03b",
+      "published_date": "2022-10-17",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 7,
+        "header_line": 40,
+        "row_page": 8,
+        "first_line": 40,
+        "last_line": 40,
+        "current_ytd_cny": "46313993773.41",
+        "comparative_previous_ytd_cny": "39574961191.11"
+      },
+      "operatingCashFlow": {
+        "header_page": 9,
+        "header_line": 38,
+        "row_page": 10,
+        "first_line": 23,
+        "last_line": 23,
+        "current_ytd_cny": "9405337008.75",
+        "comparative_previous_ytd_cny": "36752297355.92"
+      }
+    },
+    {
+      "report_period": "2022FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+      "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+      "published_date": "2023-03-31",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 58,
+        "header_line": 34,
+        "row_page": 59,
+        "first_line": 31,
+        "last_line": 31,
+        "current_ytd_cny": "65375136766.75",
+        "comparative_previous_ytd_cny": "55720529956.46"
+      },
+      "operatingCashFlow": {
+        "header_page": 61,
+        "header_line": 26,
+        "row_page": 62,
+        "first_line": 6,
+        "last_line": 6,
+        "current_ytd_cny": "36698595830.03",
+        "comparative_previous_ytd_cny": "64028676147.37"
+      }
+    },
+    {
+      "report_period": "2023Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595064.PDF",
+      "sha256": "70cc980307009fad33d485d6bd570dc1e7f03507b5e13dc56d7fad652d8d7f73",
+      "published_date": "2023-04-26",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 7,
+        "header_line": 39,
+        "row_page": 9,
+        "first_line": 6,
+        "last_line": 6,
+        "current_ytd_cny": "21524725630.16",
+        "comparative_previous_ytd_cny": "17952116145.80"
+      },
+      "operatingCashFlow": {
+        "header_page": 10,
+        "header_line": 7,
+        "row_page": 10,
+        "first_line": 38,
+        "last_line": 38,
+        "current_ytd_cny": "5244796293.93",
+        "comparative_previous_ytd_cny": "-6876059093.79"
+      }
+    },
+    {
+      "report_period": "2023H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-03/1217453695.PDF",
+      "sha256": "68e0f9f282227e9502ae201320c8358d98dfce25643f7d595a1a869eeea5c222",
+      "published_date": "2023-08-03",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 30,
+        "header_line": 36,
+        "row_page": 31,
+        "first_line": 40,
+        "last_line": 42,
+        "current_ytd_cny": "37331971189.28",
+        "comparative_previous_ytd_cny": "31105364072.66"
+      },
+      "operatingCashFlow": {
+        "header_page": 34,
+        "header_line": 15,
+        "row_page": 35,
+        "first_line": 10,
+        "last_line": 12,
+        "current_ytd_cny": "30387178194.96",
+        "comparative_previous_ytd_cny": "-11163941.30"
+      }
+    },
+    {
+      "report_period": "2023Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-10-21/1218110141.PDF",
+      "sha256": "cd3dfa7c07f692a2173639acd08e2153ba80a4e9070a5e189fcf16831050a7d3",
+      "published_date": "2023-10-21",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 8,
+        "header_line": 9,
+        "row_page": 9,
+        "first_line": 22,
+        "last_line": 23,
+        "current_ytd_cny": "54827171371.97",
+        "comparative_previous_ytd_cny": "46313993773.41"
+      },
+      "operatingCashFlow": {
+        "header_page": 10,
+        "header_line": 34,
+        "row_page": 11,
+        "first_line": 18,
+        "last_line": 18,
+        "current_ytd_cny": "50002007018.66",
+        "comparative_previous_ytd_cny": "9405337008.75"
+      }
+    },
+    {
+      "report_period": "2023FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-03/1219506510.PDF",
+      "sha256": "2125ff97a452ea79b0d784e2432f7d224b6aecc330b644b593477d69e22f4ed1",
+      "published_date": "2024-04-03",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 63,
+        "header_line": 12,
+        "row_page": 64,
+        "first_line": 15,
+        "last_line": 17,
+        "current_ytd_cny": "77521476277.80",
+        "comparative_previous_ytd_cny": "65376039957.88"
+      },
+      "operatingCashFlow": {
+        "header_page": 66,
+        "header_line": 36,
+        "row_page": 67,
+        "first_line": 12,
+        "last_line": 12,
+        "current_ytd_cny": "66593247721.09",
+        "comparative_previous_ytd_cny": "36698595830.03"
+      }
+    },
+    {
+      "report_period": "2024Q1",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219875828.PDF",
+      "sha256": "b706e237e25ff54a0bde7070a13b019a5e1eec7f412eb9d0baf33e750a7c32e2",
+      "published_date": "2024-04-27",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 8,
+        "header_line": 21,
+        "row_page": 9,
+        "first_line": 33,
+        "last_line": 33,
+        "current_ytd_cny": "24882347326.74",
+        "comparative_previous_ytd_cny": "21524725630.16"
+      },
+      "operatingCashFlow": {
+        "header_page": 10,
+        "header_line": 34,
+        "row_page": 11,
+        "first_line": 22,
+        "last_line": 23,
+        "current_ytd_cny": "9187422415.09",
+        "comparative_previous_ytd_cny": "5244796293.93"
+      }
+    },
+    {
+      "report_period": "2024H1",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-09/1220825189.PDF",
+      "sha256": "898b37d6529d0042aa66461bae11b84a47f9337c2ff1d572155bfa71fca77c58",
+      "published_date": "2024-08-09",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 30,
+        "header_line": 33,
+        "row_page": 31,
+        "first_line": 43,
+        "last_line": 45,
+        "current_ytd_cny": "43176914345.12",
+        "comparative_previous_ytd_cny": "37331971189.28"
+      },
+      "operatingCashFlow": {
+        "header_page": 34,
+        "header_line": 18,
+        "row_page": 35,
+        "first_line": 14,
+        "last_line": 16,
+        "current_ytd_cny": "36621833812.63",
+        "comparative_previous_ytd_cny": "30387178194.96"
+      }
+    },
+    {
+      "report_period": "2024Q3",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-10-26/1221523519.PDF",
+      "sha256": "ebeccbbe12b5b1a9dfa5ada16c956cba6fa30a6fb917f95856da16c1a719ce98",
+      "published_date": "2024-10-26",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 8,
+        "header_line": 3,
+        "row_page": 9,
+        "first_line": 10,
+        "last_line": 10,
+        "current_ytd_cny": "63031462239.55",
+        "comparative_previous_ytd_cny": "54827171371.97"
+      },
+      "operatingCashFlow": {
+        "header_page": 10,
+        "header_line": 9,
+        "row_page": 10,
+        "first_line": 43,
+        "last_line": 43,
+        "current_ytd_cny": "44421386217.45",
+        "comparative_previous_ytd_cny": "50002007018.66"
+      }
+    },
+    {
+      "report_period": "2024FY",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+      "published_date": "2025-04-03",
+      "published_time": null,
+      "period_basis": "YTD_ORIGINAL_CURRENT_COLUMN",
+      "netProfit": {
+        "header_page": 63,
+        "header_line": 16,
+        "row_page": 64,
+        "first_line": 18,
+        "last_line": 18,
+        "current_ytd_cny": "89334728025.90",
+        "comparative_previous_ytd_cny": "77521476277.80"
+      },
+      "operatingCashFlow": {
+        "header_page": 66,
+        "header_line": 36,
+        "row_page": 67,
+        "first_line": 17,
+        "last_line": 17,
+        "current_ytd_cny": "92463692168.43",
+        "comparative_previous_ytd_cny": "66593247721.09"
+      }
+    }
+  ],
+  "cross_year_comparisons": [
+    {
+      "subject_period": "2022Q1",
+      "newer_document": "2023Q1",
+      "field": "netProfit",
+      "original_cny": "17952116145.80",
+      "later_comparative_cny": "17952116145.80",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2022Q1",
+      "newer_document": "2023Q1",
+      "field": "operatingCashFlow",
+      "original_cny": "-6876059093.79",
+      "later_comparative_cny": "-6876059093.79",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2022H1",
+      "newer_document": "2023H1",
+      "field": "netProfit",
+      "original_cny": "31105364072.66",
+      "later_comparative_cny": "31105364072.66",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2022H1",
+      "newer_document": "2023H1",
+      "field": "operatingCashFlow",
+      "original_cny": "-11163941.30",
+      "later_comparative_cny": "-11163941.30",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2022Q3",
+      "newer_document": "2023Q3",
+      "field": "netProfit",
+      "original_cny": "46313993773.41",
+      "later_comparative_cny": "46313993773.41",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2022Q3",
+      "newer_document": "2023Q3",
+      "field": "operatingCashFlow",
+      "original_cny": "9405337008.75",
+      "later_comparative_cny": "9405337008.75",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2022FY",
+      "newer_document": "2023FY",
+      "field": "netProfit",
+      "original_cny": "65375136766.75",
+      "later_comparative_cny": "65376039957.88",
+      "difference_cny": "903191.13"
+    },
+    {
+      "subject_period": "2022FY",
+      "newer_document": "2023FY",
+      "field": "operatingCashFlow",
+      "original_cny": "36698595830.03",
+      "later_comparative_cny": "36698595830.03",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2023Q1",
+      "newer_document": "2024Q1",
+      "field": "netProfit",
+      "original_cny": "21524725630.16",
+      "later_comparative_cny": "21524725630.16",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2023Q1",
+      "newer_document": "2024Q1",
+      "field": "operatingCashFlow",
+      "original_cny": "5244796293.93",
+      "later_comparative_cny": "5244796293.93",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2023H1",
+      "newer_document": "2024H1",
+      "field": "netProfit",
+      "original_cny": "37331971189.28",
+      "later_comparative_cny": "37331971189.28",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2023H1",
+      "newer_document": "2024H1",
+      "field": "operatingCashFlow",
+      "original_cny": "30387178194.96",
+      "later_comparative_cny": "30387178194.96",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2023Q3",
+      "newer_document": "2024Q3",
+      "field": "netProfit",
+      "original_cny": "54827171371.97",
+      "later_comparative_cny": "54827171371.97",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2023Q3",
+      "newer_document": "2024Q3",
+      "field": "operatingCashFlow",
+      "original_cny": "50002007018.66",
+      "later_comparative_cny": "50002007018.66",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2023FY",
+      "newer_document": "2024FY",
+      "field": "netProfit",
+      "original_cny": "77521476277.80",
+      "later_comparative_cny": "77521476277.80",
+      "difference_cny": "0.00"
+    },
+    {
+      "subject_period": "2023FY",
+      "newer_document": "2024FY",
+      "field": "operatingCashFlow",
+      "original_cny": "66593247721.09",
+      "later_comparative_cny": "66593247721.09",
+      "difference_cny": "0.00"
+    }
+  ],
+  "quarter_arithmetic_candidates": [
+    {
+      "quarter": "2022Q1",
+      "source_reports": [
+        "2022Q1"
+      ],
+      "as_of_no_earlier_than_declared_date": "2022-04-27",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "17952116145.80",
+      "operatingCashFlow_cny": "-6876059093.79"
+    },
+    {
+      "quarter": "2022Q2",
+      "source_reports": [
+        "2022Q1",
+        "2022H1"
+      ],
+      "as_of_no_earlier_than_declared_date": "2022-08-03",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "13153247926.86",
+      "operatingCashFlow_cny": "6864895152.49"
+    },
+    {
+      "quarter": "2022Q3",
+      "source_reports": [
+        "2022H1",
+        "2022Q3"
+      ],
+      "as_of_no_earlier_than_declared_date": "2022-10-17",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "15208629700.75",
+      "operatingCashFlow_cny": "9416500950.05"
+    },
+    {
+      "quarter": "2022Q4",
+      "source_reports": [
+        "2022Q3",
+        "2022FY"
+      ],
+      "as_of_no_earlier_than_declared_date": "2023-03-31",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "19061142993.34",
+      "operatingCashFlow_cny": "27293258821.28"
+    },
+    {
+      "quarter": "2023Q1",
+      "source_reports": [
+        "2023Q1"
+      ],
+      "as_of_no_earlier_than_declared_date": "2023-04-26",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "21524725630.16",
+      "operatingCashFlow_cny": "5244796293.93"
+    },
+    {
+      "quarter": "2023Q2",
+      "source_reports": [
+        "2023Q1",
+        "2023H1"
+      ],
+      "as_of_no_earlier_than_declared_date": "2023-08-03",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "15807245559.12",
+      "operatingCashFlow_cny": "25142381901.03"
+    },
+    {
+      "quarter": "2023Q3",
+      "source_reports": [
+        "2023H1",
+        "2023Q3"
+      ],
+      "as_of_no_earlier_than_declared_date": "2023-10-21",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "17495200182.69",
+      "operatingCashFlow_cny": "19614828823.70"
+    },
+    {
+      "quarter": "2023Q4",
+      "source_reports": [
+        "2023Q3",
+        "2023FY"
+      ],
+      "as_of_no_earlier_than_declared_date": "2024-04-03",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "22694304905.83",
+      "operatingCashFlow_cny": "16591240702.43"
+    },
+    {
+      "quarter": "2024Q1",
+      "source_reports": [
+        "2024Q1"
+      ],
+      "as_of_no_earlier_than_declared_date": "2024-04-27",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "24882347326.74",
+      "operatingCashFlow_cny": "9187422415.09"
+    },
+    {
+      "quarter": "2024Q2",
+      "source_reports": [
+        "2024Q1",
+        "2024H1"
+      ],
+      "as_of_no_earlier_than_declared_date": "2024-08-09",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "18294567018.38",
+      "operatingCashFlow_cny": "27434411397.54"
+    },
+    {
+      "quarter": "2024Q3",
+      "source_reports": [
+        "2024H1",
+        "2024Q3"
+      ],
+      "as_of_no_earlier_than_declared_date": "2024-10-26",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "19854547894.43",
+      "operatingCashFlow_cny": "7799552404.82"
+    },
+    {
+      "quarter": "2024Q4",
+      "source_reports": [
+        "2024Q3",
+        "2024FY"
+      ],
+      "as_of_no_earlier_than_declared_date": "2025-04-03",
+      "qualification": "OBSERVATION_ONLY_NOT_PIT_OR_SAME_VERSION_PROOF",
+      "netProfit_cny": "26303265786.35",
+      "operatingCashFlow_cny": "48042305950.98"
+    }
+  ],
+  "native_q1": [
+    {
+      "report_period": "2022Q1",
+      "source_sha256": "0cbbf5cf40e9f1ded2e48563b3f21ca294b75b5a94a25e29e1b47b8cd3370f12",
+      "parser_version": "cash_q1_table.v2",
+      "native_result": "PENDING_REVIEW",
+      "matched_original_values": 4,
+      "existing_supplier_payload_count": 0,
+      "native_rows": [
+        {
+          "column": 1,
+          "end_line": 42,
+          "header_line": 3,
+          "header_page": 9,
+          "line": 40,
+          "page": 9,
+          "period_end": "2021-03-31",
+          "period_start": "2021-01-01",
+          "role": "comparative",
+          "table": "CFO",
+          "token": "-1,484,892,858.66"
+        },
+        {
+          "column": 1,
+          "end_line": 3,
+          "header_line": 40,
+          "header_page": 6,
+          "line": 3,
+          "page": 8,
+          "period_end": "2021-03-31",
+          "period_start": "2021-01-01",
+          "role": "comparative",
+          "table": "NP",
+          "token": "14,772,030,035.62"
+        },
+        {
+          "column": 0,
+          "end_line": 42,
+          "header_line": 3,
+          "header_page": 9,
+          "line": 40,
+          "page": 9,
+          "period_end": "2022-03-31",
+          "period_start": "2022-01-01",
+          "role": "current",
+          "table": "CFO",
+          "token": "-6,876,059,093.79"
+        },
+        {
+          "column": 0,
+          "end_line": 3,
+          "header_line": 40,
+          "header_page": 6,
+          "line": 3,
+          "page": 8,
+          "period_end": "2022-03-31",
+          "period_start": "2022-01-01",
+          "role": "current",
+          "table": "NP",
+          "token": "17,952,116,145.80"
+        }
+      ],
+      "cash_sustainability": "UNKNOWN"
+    },
+    {
+      "report_period": "2023Q1",
+      "source_sha256": "70cc980307009fad33d485d6bd570dc1e7f03507b5e13dc56d7fad652d8d7f73",
+      "parser_version": "cash_q1_table.v1",
+      "native_result": "PENDING_REVIEW",
+      "matched_original_values": 4,
+      "existing_supplier_payload_count": 2,
+      "native_rows": [
+        {
+          "column": 1,
+          "end_line": 38,
+          "header_line": 7,
+          "header_page": 9,
+          "line": 38,
+          "page": 9,
+          "period_end": "2022-03-31",
+          "period_start": "2022-01-01",
+          "role": "comparative",
+          "table": "CFO",
+          "token": "-6,876,059,093.79"
+        },
+        {
+          "column": 1,
+          "end_line": 6,
+          "header_line": 39,
+          "header_page": 6,
+          "line": 6,
+          "page": 8,
+          "period_end": "2022-03-31",
+          "period_start": "2022-01-01",
+          "role": "comparative",
+          "table": "NP",
+          "token": "17,952,116,145.80"
+        },
+        {
+          "column": 0,
+          "end_line": 38,
+          "header_line": 7,
+          "header_page": 9,
+          "line": 38,
+          "page": 9,
+          "period_end": "2023-03-31",
+          "period_start": "2023-01-01",
+          "role": "current",
+          "table": "CFO",
+          "token": "5,244,796,293.93"
+        },
+        {
+          "column": 0,
+          "end_line": 6,
+          "header_line": 39,
+          "header_page": 6,
+          "line": 6,
+          "page": 8,
+          "period_end": "2023-03-31",
+          "period_start": "2023-01-01",
+          "role": "current",
+          "table": "NP",
+          "token": "21,524,725,630.16"
+        }
+      ],
+      "cash_sustainability": "UNKNOWN"
+    },
+    {
+      "report_period": "2024Q1",
+      "source_sha256": "b706e237e25ff54a0bde7070a13b019a5e1eec7f412eb9d0baf33e750a7c32e2",
+      "parser_version": "cash_q1_table.v1",
+      "native_result": "LOCAL_NUMERIC_CONSISTENT",
+      "matched_original_values": 4,
+      "existing_supplier_payload_count": 4,
+      "native_rows": [
+        {
+          "column": 1,
+          "end_line": 23,
+          "header_line": 34,
+          "header_page": 9,
+          "line": 22,
+          "page": 10,
+          "period_end": "2023-03-31",
+          "period_start": "2023-01-01",
+          "role": "comparative",
+          "table": "CFO",
+          "token": "5,244,796,293.93"
+        },
+        {
+          "column": 1,
+          "end_line": 33,
+          "header_line": 21,
+          "header_page": 7,
+          "line": 33,
+          "page": 8,
+          "period_end": "2023-03-31",
+          "period_start": "2023-01-01",
+          "role": "comparative",
+          "table": "NP",
+          "token": "21,524,725,630.16"
+        },
+        {
+          "column": 0,
+          "end_line": 23,
+          "header_line": 34,
+          "header_page": 9,
+          "line": 22,
+          "page": 10,
+          "period_end": "2024-03-31",
+          "period_start": "2024-01-01",
+          "role": "current",
+          "table": "CFO",
+          "token": "9,187,422,415.09"
+        },
+        {
+          "column": 0,
+          "end_line": 33,
+          "header_line": 21,
+          "header_page": 7,
+          "line": 33,
+          "page": 8,
+          "period_end": "2024-03-31",
+          "period_start": "2024-01-01",
+          "role": "current",
+          "table": "NP",
+          "token": "24,882,347,326.74"
+        }
+      ],
+      "cash_sustainability": "UNKNOWN"
+    }
+  ]
+}

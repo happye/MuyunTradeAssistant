@@ -353,3 +353,47 @@ def test_concurrent_first_proofs_merge_on_read_without_overwrite(tmp_path, monke
     assert len(read["proofs"]) == 1
     assert set(read["proofs"][0]["storage_references"]) == {r["reference"] for r in results}
     assert tree(app.store.dir) == before
+
+
+def test_three_line_q1_cash_total_preserves_original_span(tmp_path):
+    """2022Q1 original official PDF exposes a 3-line wrap; verify the bounded shape."""
+    pages = synthetic_pages()
+    pages[-1]["text"] = "经营活动产生的现金流量净\n额 \n20.00 20.00"
+    app, receipt, _, _ = setup_material(tmp_path, pages=pages)
+    proof = app.verify_cash_material("000001", receipt["material_id"], as_of=NOW,
+                                     extractor=lambda *a: pages)
+    assert proof["result"] == "LOCAL_NUMERIC_CONSISTENT"
+    assert proof["parser_version"] == "cash_q1_table.v2"
+    assert {(r["period_end"], r["role"], r["line"], r["end_line"])
+            for r in proof["locations"] if r["table"] == "CFO"} == {
+                ("2023-03-31", "comparative", 0, 2), ("2024-03-31", "current", 0, 2)}
+    read = service(app.store.dir).get_cash_observations("000001", as_of=NOW)["cash_numeric_proofs"]
+    assert read["read_errors"] == []
+    assert read["proofs"][0]["proof_id"] == proof["proof_id"]
+    assert read["cash_sustainability"] == "UNKNOWN"
+
+
+@pytest.mark.parametrize("suffix", [
+    "二、投资活动产生的现金流量： 20.00 20.00",
+    "20.00 20.00 20.00",
+    "\n20.00 20.00"
+])
+def test_three_line_cash_parser_does_not_borrow_unrelated_values(suffix):
+    pages = synthetic_pages()
+    pages[-1]["text"] = "经营活动产生的现金流量净\n额\n" + suffix
+    for partial in (False, True):
+        rows, gaps, _ = numeric._parse(pages, "000001", partial=partial)
+        assert not any(row["table"] == "CFO" for row in rows)
+        assert gaps == ["CFO:target_row"] if partial else gaps == ["target_row"]
+
+
+def test_normal_q1_proof_retains_legacy_identity(tmp_path):
+    app, receipt, pages, _ = setup_material(tmp_path)
+    first = app.verify_cash_material("000001", receipt["material_id"], as_of=NOW,
+                                     extractor=lambda *a: pages)
+    second = app.verify_cash_material("000001", receipt["material_id"], as_of=NOW,
+                                      extractor=lambda *a: pages)
+    assert first["result"] == "LOCAL_NUMERIC_CONSISTENT"
+    assert first["parser_version"] == "cash_q1_table.v1"
+    assert second["proof_id"] == first["proof_id"] and second["reference"] == first["reference"]
+    assert len(app.store.list_cash_numeric_proofs()) == 1
