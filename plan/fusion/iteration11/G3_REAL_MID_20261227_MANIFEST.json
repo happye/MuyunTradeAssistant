@@ -1,0 +1,184 @@
+{
+  "task": "V1-G3-REAL-MID",
+  "sample": "002957",
+  "as_of": "2026-10-15T19:42:03.441465+08:00",
+  "sources": {
+    "H1": {
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519666.PDF",
+      "sha256": "551627686806bedefda32c6f22db3e668937fb777c016a1d7c1c8b980ddc6ab3",
+      "pages": 203,
+      "bytes": 1271333,
+      "title": "2026年半年度报告",
+      "published_at": "2026-08-27T16:00:00+00:00",
+      "publication_precision": "official announcement epoch"
+    },
+    "ISSUE": {
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-09-23/1225577767.PDF",
+      "sha256": "4a02b99a6dacba9ae6ad84da5a01b4b8ab06eec1e5940269d5ae96d1cf98e21d",
+      "pages": 40,
+      "bytes": 453606,
+      "title": "2026年度向特定对象发行股票预案",
+      "published_at": "2026-09-22T16:00:00+00:00",
+      "publication_precision": "official announcement epoch"
+    },
+    "IR": {
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-05-08/1225285119.PDF",
+      "sha256": "f9e50ccdc240ae0f0454a616740911c40046a91f075a395c6683be5c2ad2f89a",
+      "pages": 7,
+      "bytes": 148735,
+      "title": "2025年度网络业绩说明会交流活动记录表",
+      "published_at": null,
+      "publication_precision": "activity/official URL date; exact publication not obtained"
+    }
+  },
+  "metadata_response_sha256": "4f8e68957a7e0e911c4e4270ec7046a64696ff26de8d6802162359034173ea42",
+  "typed_verification": [
+    {
+      "claim_id": "002957_h1_parts_exposure",
+      "level": "EXCERPT_GROUNDED",
+      "checks": [
+        "parsed",
+        "no_future_date",
+        "source_resolved",
+        "excerpt_grounded",
+        "numeric_consistent"
+      ],
+      "failures": [
+        "数值前文存在跨句范围限定，有限语法不推断其继承关系——需人工核对"
+      ],
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519666.PDF#page=16",
+      "body_sha256": "9a388cbd5ba95558cb8fc36146fca82ad88a88c66038feeb62071133786a1723"
+    },
+    {
+      "claim_id": "002957_h1_equipment_revenue",
+      "level": "EXCERPT_GROUNDED",
+      "checks": [
+        "parsed",
+        "no_future_date",
+        "source_resolved",
+        "excerpt_grounded",
+        "numeric_consistent"
+      ],
+      "failures": [
+        "数值与主张谓词未绑定到同一原文局部（数值可能属于同句其他指标/主体）——需人工核对"
+      ],
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519666.PDF#page=16",
+      "body_sha256": "9a388cbd5ba95558cb8fc36146fca82ad88a88c66038feeb62071133786a1723"
+    },
+    {
+      "claim_id": "002957_h1_recognition_mechanism",
+      "level": "EXCERPT_GROUNDED",
+      "checks": [
+        "parsed",
+        "no_future_date",
+        "source_resolved",
+        "excerpt_grounded"
+      ],
+      "failures": [
+        "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+      ],
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519666.PDF#page=105",
+      "body_sha256": "71cadf7f0a800f04f6980a1016a94bd9801dd97c19c2e83eac46bd1c6f765a73"
+    },
+    {
+      "claim_id": "002957_ir_delivering",
+      "level": "EXCERPT_GROUNDED",
+      "checks": [
+        "parsed",
+        "source_resolved",
+        "excerpt_grounded"
+      ],
+      "failures": [
+        "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+      ],
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-05-08/1225285119.PDF#page=2",
+      "body_sha256": "82cce4a0f69580b856a158a7b679c51c4ccf2e8c041c96e8baf6b799dd88a41c"
+    },
+    {
+      "claim_id": "002957_issue_demand",
+      "level": "EXCERPT_GROUNDED",
+      "checks": [
+        "parsed",
+        "no_future_date",
+        "source_resolved",
+        "excerpt_grounded"
+      ],
+      "failures": [
+        "主张无确定性核验类型（自由文本）——摘录真实存在但结论不被自动支持，需人工核验"
+      ],
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-09-23/1225577767.PDF#page=12",
+      "body_sha256": "31444133ea04f69b36c60d0fa5a0575d4ac47b02975ee7c31e3adf00359b39c9"
+    },
+    {
+      "claim_id": "002957_issue_risk",
+      "level": "REJECTED",
+      "checks": [
+        "parsed",
+        "no_future_date",
+        "source_resolved",
+        "excerpt_grounded"
+      ],
+      "failures": [
+        "与摘录正文相反：支撑摘录含否定表述而主张为肯定性事实（否定丢失）"
+      ],
+      "uri": "https://static.cninfo.com.cn/finalpage/2026-09-23/1225577767.PDF#page=27",
+      "body_sha256": "bfb9e7915c5ea61e5f11eaf43c9549854517b47e9289e4379691db4d6e23629a"
+    }
+  ],
+  "run_id": "run_908f31b5e1155b21",
+  "assessment_ids": {
+    "MID": "asm_395fae97cbd4a8a7",
+    "LONG": "asm_35495e02e9b47fb0"
+  },
+  "mid": {
+    "status": "UNESTABLISHED",
+    "gaps": [
+      "公司哪个业务真实受益、暴露依据可查证（仅概念标签不达标）——命题无任何依据（无证据引用、无能力要求）",
+      "需求/价格/订单/供给变化如何进入收入或利润、当前处于预期/签约/交付/收入确认哪个阶段——命题无任何依据（无证据引用、无能力要求）",
+      "何时验证、什么事实出现会推翻、到期未兑现如何处理——user_confirmed 风险意愿未显式确认；evidence_refs 引用未全部核实"
+    ],
+    "checkpoint_results": [
+      {
+        "condition": {
+          "condition_id": "cp_166d0653fc660101",
+          "security_id": "002957",
+          "horizon": "MID",
+          "proposition_type": "window_and_refutation",
+          "description": "历史样板暂拟：按深交所上市规则2026版5.2.2，在前三季度报告披露窗口核可归属光模块/半导体的订单交付、收入确认和利润影响。",
+          "evidence_refs": [
+            "002957_h1_equipment_revenue",
+            "002957_h1_parts_exposure"
+          ],
+          "derived_from": "disclosure_schedule",
+          "user_confirmed": false,
+          "review_at": "2026-10-31T23:59:59+08:00",
+          "refute_if": "后续公司正式披露明确证实前期相关订单取消或延期、相应收入验收未兑现；若只披露总公司利润而无业务归属信息，保留待复核，不推定产业逻辑证实或证伪。",
+          "expiry_action": "REVIEW_REQUIRED"
+        },
+        "evaluation": "UNKNOWN",
+        "reasons": [
+          "user_confirmed 风险意愿未显式确认",
+          "evidence_refs 引用未全部核实"
+        ]
+      }
+    ]
+  },
+  "long_status": "UNESTABLISHED",
+  "verified_claims": 0,
+  "unverified_claims": 6,
+  "read_only_restart": {
+    "read_only_hashes_unchanged": true,
+    "assessment_ids": {
+      "MID": "asm_395fae97cbd4a8a7",
+      "LONG": "asm_35495e02e9b47fb0"
+    },
+    "statuses": {
+      "MID": "UNESTABLISHED",
+      "LONG": "UNESTABLISHED"
+    }
+  },
+  "network_attempts": 0,
+  "user_risk_confirmed": false,
+  "score_delta": 0,
+  "result": "NO_VALID"
+}
