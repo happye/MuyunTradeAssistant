@@ -42,6 +42,16 @@ def main(manifest=None, pdf_root=None, results_path=None) -> dict:
     if (not isinstance(m, dict) or m.get("schema") != "k3_evidence_manifest_v1"
             or not isinstance(m.get("points"), list) or not m["points"]):
         raise ValueError("不是可复验的 K3 原件清单：清单必须包含正确版本及至少一个点位")
+    keys, identities = set(), set()
+    for point in m["points"]:
+        key = point["key"]
+        identity = tuple(point.get(name) for name in ("security_id", "period_end", "field"))
+        if key in keys or (all(identity) and identity in identities):
+            raise ValueError(f"原件清单包含重复点位：{key}（同一证券、报告期、字段只能计一次）")
+        keys.add(key)
+        # Failed extraction rows are recorded with just a key, without a full identity.
+        if all(identity):
+            identities.add(identity)
     out_points = []
     for p in m["points"]:
         if p.get("status") == "SELF_CHECK_FAILED":

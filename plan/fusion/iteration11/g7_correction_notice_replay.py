@@ -178,6 +178,8 @@ def main(source):
             assert Decimal(version["value"]) == expected
             assert version["verification_id"] == item["verification_id"]
             assert version["evidence_id"] == record.evidence_id
+            assert version["verification_level"] == item["verification_level"] == "pending"
+            assert version["correction_search_status"] == item["correction_search_status"]
             assert version["source_url"] == record.source_uri
         assert {p.relative_to(root): sha256(p.read_bytes()).hexdigest()
                 for p in root.rglob("*") if p.is_file()} == names

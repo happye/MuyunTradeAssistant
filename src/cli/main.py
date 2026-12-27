@@ -6733,6 +6733,8 @@ def _research_corrections(rest: list[str]) -> None:
             "file_hash": row.get("file_hash"),
             "value": row.get("raw_value", row.get("issuer_value")),
             "unit": row.get("unit"),
+            "verification_level": row.get("verification_level"),
+            "correction_search_status": row.get("correction_search_status"),
         }
 
     rows = ResearchStore().list_original_verifications(security_id=code)
@@ -6766,6 +6768,19 @@ def _research_corrections(rest: list[str]) -> None:
             console.print(Text(
                 f"{label} {item['disclosure_date'] or '日期未记录'} ｜ {value} {item['unit'] or ''} ｜ "
                 f"登记 {item['verification_id']} ｜ 证据 {item['evidence_id'] or '未记录'}"))
+            level = item["verification_level"]
+            search = item["correction_search_status"]
+            level_text = {
+                "pending": "待人工核定",
+                "cross_checked_pending_original": "供应商已交叉对照，原件待核定",
+                "verified_against_original": "已按发行人原件核定",
+                "unregistered": "未登记",
+            }.get(level, level or "未记录")
+            search_text = {
+                "not_performed": "未执行更正检索",
+                "verified_notice_found": "已找到更正公告",
+            }.get(search, search or "未记录")
+            console.print(Text(f"核定：{level_text} ｜ 更正检索：{search_text}"))
             console.print(Text(f"来源 {item['source_url'] or '未记录'}"))
 
 

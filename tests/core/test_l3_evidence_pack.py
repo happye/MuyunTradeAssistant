@@ -314,3 +314,30 @@ def test_offline_verifier_rejects_empty_manifest(ov, tmp_path):
     with pytest.raises(ValueError, match="不是可复验的 K3 原件清单"):
         ov.main(manifest=empty, pdf_root=REPO, results_path=tmp_path / "result.json")
     assert not (tmp_path / "result.json").exists()
+
+
+@pytest.mark.parametrize("same_key", [True, False])
+def test_offline_verifier_rejects_duplicate_real_points(ov, tmp_path, same_key):
+    frozen = (K3 / "evidence_manifest.json").read_bytes()
+    m = json.loads(frozen)
+    first = m["points"][0]
+    copy = dict(first)
+    if not same_key:
+        copy["key"] = first["key"] + "_duplicate"
+    m["points"] = [first, copy]
+    duplicate = tmp_path / "duplicated.json"
+    duplicate.write_text(json.dumps(m), encoding="utf-8")
+    results = tmp_path / "result.json"
+    with pytest.raises(ValueError, match="重复点位"):
+        ov.main(manifest=duplicate, pdf_root=REPO, results_path=results)
+    assert not results.exists()
+    assert (K3 / "evidence_manifest.json").read_bytes() == frozen
+
+
+def test_offline_verifier_accepts_single_real_point(ov, tmp_path):
+    m = json.loads((K3 / "evidence_manifest.json").read_bytes())
+    m["points"] = m["points"][:1]
+    manifest = tmp_path / "one-point.json"
+    manifest.write_text(json.dumps(m), encoding="utf-8")
+    summary = ov.main(manifest=manifest, pdf_root=REPO)
+    assert summary["total"] == summary["passed"] == 1 and summary["failed"] == 0

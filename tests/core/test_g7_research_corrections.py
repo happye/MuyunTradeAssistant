@@ -21,12 +21,12 @@ def store_bytes(path):
     return {p.relative_to(path): p.read_bytes() for p in path.rglob("*") if p.is_file()}
 
 
-def add(store, code, day, amount, *, supersedes_ref=None, period="2024-03-31"):
+def add(store, code, day, amount, *, supersedes_ref=None, period="2024-03-31", **status):
     payload = f"{code}:{day}:{period}:{amount}"
     digest = sha256(payload.encode()).hexdigest()
     entry = dict(security_id=code, period_end=period, file_hash=digest, field="revenue",
                  issuer_value=amount, unit="元", disclosure_date=day,
-                 source_url=f"https://example.test/{code}/{day}.pdf", raw_evidence_ref=digest)
+                 source_url=f"https://example.test/{code}/{day}.pdf", raw_evidence_ref=digest, **status)
     if supersedes_ref:
         entry["supersedes_ref"] = supersedes_ref
     return store.save_original_verification(entry)
@@ -102,3 +102,41 @@ def test_wrong_period_old_reference_is_reported_missing(isolated_store, capsys):
     assert correction["previous"] is None
     assert correction["previous_id"] == old["verification_id"]
     assert store_bytes(root) == saved
+
+def test_correction_query_retains_known_verification_and_search_status(isolated_store, capsys, monkeypatch):
+    root, store = isolated_store
+    old = add(store, "603322", "2024-04-30", "10.00", verification_level="pending",
+              correction_search_status="not_performed")
+    add(store, "603322", "2025-05-01", "8.00", supersedes_ref=old["verification_id"],
+        verification_level="pending", correction_search_status="verified_notice_found")
+    saved = store_bytes(root)
+    run("research 603322 --corrections --json")
+    row, = json.loads(capsys.readouterr().out)["corrections"]
+    assert row["previous"]["verification_level"] == "pending"
+    assert row["current"]["verification_level"] == "pending"
+    assert row["previous"]["correction_search_status"] == "not_performed"
+    assert row["current"]["correction_search_status"] == "verified_notice_found"
+    text = StringIO()
+    monkeypatch.setattr(cli, "console", Console(file=text, width=220))
+    run("research 603322 --corrections")
+    output = text.getvalue()
+    assert output.count("待人工核定") == 2
+    assert "未执行更正检索" in output and "已找到更正公告" in output
+    assert store_bytes(root) == saved
+
+
+def test_missing_correction_status_is_explicitly_unrecorded(isolated_store, capsys, monkeypatch):
+    _, store = isolated_store
+    old = add(store, "603322", "2024-04-30", "10.00")
+    add(store, "603322", "2025-05-01", "8.00", supersedes_ref=old["verification_id"])
+    run("research 603322 --corrections --json")
+    row, = json.loads(capsys.readouterr().out)["corrections"]
+    for label in ("previous", "current"):
+        assert row[label]["verification_level"] is None
+        assert row[label]["correction_search_status"] is None
+    text = StringIO()
+    monkeypatch.setattr(cli, "console", Console(file=text, width=220))
+    run("research 603322 --corrections")
+    output = text.getvalue()
+    assert output.count("核定：未记录") == 2
+    assert output.count("更正检索：未记录") == 2
