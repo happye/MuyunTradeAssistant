@@ -1,0 +1,92 @@
+[
+  {
+    "id": "M01",
+    "target": "modifier",
+    "budget": 1500,
+    "query": "确认偏误 只寻找支持自己观点的证据 并自动忽略推翻证据",
+    "docid": "rz61_p2",
+    "witness_begin": 274,
+    "witness_end": 290,
+    "witness_sha256": "a0d8873b0eec23c24461995865a4eed0fb750bfc277bf93c4a24093e6d53ed23"
+  },
+  {
+    "id": "M02",
+    "target": "modifier",
+    "budget": 1500,
+    "query": "炒股连着几次亏钱就自卑，怎么把关注点从盈亏转到规则执行对错",
+    "docid": "rz57_p4",
+    "witness_begin": 297,
+    "witness_end": 311,
+    "witness_sha256": "7694bcb6dcc43b42e9ab0d8f403dd84261d154578f31d697c220206930305e7a"
+  },
+  {
+    "id": "M03",
+    "target": "modifier",
+    "budget": 1500,
+    "query": "连续盈利容易热手谬误，下一笔交易胜率会不会提高",
+    "docid": "rz66_p3",
+    "witness_begin": 345,
+    "witness_end": 370,
+    "witness_sha256": "f43e171688dc2eb6c14c853d31bd7c4d82906f70cad4821cbee884ccc9b019ad"
+  },
+  {
+    "id": "M04",
+    "target": "modifier",
+    "budget": 1500,
+    "query": "心理账户 本金不能动 赚来的利润可以拿去赌？",
+    "docid": "rz67_p1",
+    "witness_begin": 403,
+    "witness_end": 414,
+    "witness_sha256": "3c6c5140b094ecb36b14947c6cfd9b2b4c9877d997fdc85751dae62e28caaff5"
+  },
+  {
+    "id": "E01",
+    "target": "event",
+    "budget": 800,
+    "query": "盘中突破容易造假，收盘确认和回踩都有什么判断条件",
+    "docid": "rz16_p2",
+    "witness_begin": 346,
+    "witness_end": 364,
+    "witness_sha256": "1efdf60732aaea619cb84221d258685c1362aed1bf73fa01086523aa4b87c6bb"
+  },
+  {
+    "id": "E02",
+    "target": "event",
+    "budget": 800,
+    "query": "熊市抵抗期核心资产抗跌然后补跌，最危险信号是什么",
+    "docid": "qp451_p2",
+    "witness_begin": 456,
+    "witness_end": 487,
+    "witness_sha256": "c083c681dd9da583f704a4086ef5083dffa9531a20f092c4c63d1f8079a05be6"
+  },
+  {
+    "id": "E03",
+    "target": "event",
+    "budget": 800,
+    "query": "利好总是高开低走，破位个股数量持续走高。",
+    "docid": "qp451_p6",
+    "witness_begin": 355,
+    "witness_end": 365,
+    "witness_sha256": "36115e3e0aadfaea65ab1fcb2202566356122fd26425e8bd554cfc4b020c6117"
+  },
+  {
+    "id": "E04",
+    "target": "event",
+    "budget": 800,
+    "query": "绝望期卖方资金离场以后 好资产不跟随指数创新低",
+    "docid": "qp451_p8",
+    "witness_begin": 419,
+    "witness_end": 431,
+    "witness_sha256": "253ce29f34f0417c18bac4e662d4bf52aff56e958cffc63a3c809975bd56cb7f"
+  },
+  {
+    "id": "P01",
+    "target": "modifier",
+    "budget": 600,
+    "query": "热手谬误 连续盈利之后 下一笔交易 胜率不会提高",
+    "docid": "rz66_p3",
+    "witness_begin": 345,
+    "witness_end": 370,
+    "witness_sha256": "f43e171688dc2eb6c14c853d31bd7c4d82906f70cad4821cbee884ccc9b019ad"
+  }
+]

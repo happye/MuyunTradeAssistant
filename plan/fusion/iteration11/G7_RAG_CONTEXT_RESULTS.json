@@ -1,0 +1,320 @@
+{
+  "schema": "muyun-rag-non-chat-context-evidence/v1",
+  "task_id": "V1-G7-RAG-QUALITY",
+  "base_commit": "3d4ad40afcfece93d68f9b8fd75ff48d16758375",
+  "identity": {
+    "dev_sha": "89b6f2748f14141864089ef9ceec792fcef54ec5e71da9dd792deefb5d46424c",
+    "docs_sha": "73c29b7765bddc12188cbe7f2202bba9ce6efc5865303c8e3028cdb58c81aa9f",
+    "index_sha": "cfc2f5bc6be44bcb083bd49f590c11069365b181705d07c2d7582fc46edfdfd7",
+    "snapshot": "7999e1d3359715c523056ef9478215996d62a620"
+  },
+  "code": {
+    "src/rag/context.py": "4dfd176e3cb74b01c543a10a91e7a133af04fe0c80e2b85244412d19344ac143",
+    "tests/rag/test_non_chat_evidence_context.py": "20ae9f27ed6c93640ddb60bb4aaa58a130f58120fb96d3f6b0f17841de785e4a"
+  },
+  "dev_probes": [
+    {
+      "id": "M01",
+      "rank": [
+        "rz61_p6",
+        "rz61_p4",
+        "rz76_p3"
+      ],
+      "expected_retrieved": false,
+      "old_witness_visible": false,
+      "new_witness_visible": false,
+      "new_linked_witness": false,
+      "old_chars": 788,
+      "new_chars": 1264,
+      "budget": 1500,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": null
+    },
+    {
+      "id": "M02",
+      "rank": [
+        "rz57_p2",
+        "rz51_p4",
+        "rz64_p2"
+      ],
+      "expected_retrieved": false,
+      "old_witness_visible": false,
+      "new_witness_visible": false,
+      "new_linked_witness": false,
+      "old_chars": 801,
+      "new_chars": 1500,
+      "budget": 1500,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": null
+    },
+    {
+      "id": "M03",
+      "rank": [
+        "rz66_p3",
+        "rz66_p2",
+        "rz65_p4"
+      ],
+      "expected_retrieved": true,
+      "old_witness_visible": false,
+      "new_witness_visible": true,
+      "new_linked_witness": true,
+      "old_chars": 801,
+      "new_chars": 1475,
+      "budget": 1500,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": null
+    },
+    {
+      "id": "M04",
+      "rank": [
+        "rz67_p2",
+        "rz67_p4",
+        "rz51_p6"
+      ],
+      "expected_retrieved": false,
+      "old_witness_visible": false,
+      "new_witness_visible": false,
+      "new_linked_witness": false,
+      "old_chars": 750,
+      "new_chars": 1419,
+      "budget": 1500,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": null
+    },
+    {
+      "id": "E01",
+      "rank": [
+        "rz16_p2",
+        "rz16_p3",
+        "rz25_p3"
+      ],
+      "expected_retrieved": true,
+      "old_witness_visible": false,
+      "new_witness_visible": true,
+      "new_linked_witness": true,
+      "old_chars": 643,
+      "new_chars": 786,
+      "budget": 800,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": true
+    },
+    {
+      "id": "E02",
+      "rank": [
+        "qp451_p2",
+        "qp451_p5",
+        "qp456_p1"
+      ],
+      "expected_retrieved": true,
+      "old_witness_visible": false,
+      "new_witness_visible": true,
+      "new_linked_witness": true,
+      "old_chars": 655,
+      "new_chars": 789,
+      "budget": 800,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": true
+    },
+    {
+      "id": "E03",
+      "rank": [
+        "qp456_p6",
+        "rz45_p3",
+        "qp451_p6"
+      ],
+      "expected_retrieved": true,
+      "old_witness_visible": false,
+      "new_witness_visible": true,
+      "new_linked_witness": true,
+      "old_chars": 651,
+      "new_chars": 783,
+      "budget": 800,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": true
+    },
+    {
+      "id": "E04",
+      "rank": [
+        "qp451_p9",
+        "qp451_p10",
+        "rz44_p2"
+      ],
+      "expected_retrieved": false,
+      "old_witness_visible": true,
+      "new_witness_visible": false,
+      "new_linked_witness": false,
+      "old_chars": 651,
+      "new_chars": 783,
+      "budget": 800,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": true
+    },
+    {
+      "id": "P01",
+      "rank": [
+        "rz66_p3",
+        "rz65_p4",
+        "rz64_p3",
+        "rz66_p2",
+        "rz54_p6"
+      ],
+      "expected_retrieved": true,
+      "old_witness_visible": false,
+      "new_witness_visible": true,
+      "new_linked_witness": true,
+      "old_chars": 538,
+      "new_chars": 583,
+      "budget": 600,
+      "both_within_budget": true,
+      "both_eligible": true,
+      "native_event_caller_equal": null
+    }
+  ],
+  "dev_summary": {
+    "questions": 9,
+    "expected_blocks_retrieved": 5,
+    "old_expected_witness_visible": 0,
+    "new_expected_witness_linked": 5,
+    "old_total_chars": 6278,
+    "new_total_chars": 9382,
+    "same_rank": 9,
+    "budget_met": 9,
+    "all_target_layers": 9
+  },
+  "frozen_D4_readonly_replay": {
+    "qrank_unchanged": 25,
+    "chat_context_unchanged": 21,
+    "labels_sha256": "258cd55fb68f5c43755095177d00aff5037295c3d5958959eb75ea71722c8871",
+    "non_chat": [
+      {
+        "id": "q08",
+        "entry": "modifier",
+        "rank": [
+          "rz51_p2",
+          "rz60_p3",
+          "rz57_p1",
+          "rz58_p6",
+          "rz62_p7"
+        ],
+        "relevant": 2,
+        "old_visible": [
+          "rz51_p2"
+        ],
+        "new_linked_witness": [
+          "rz60_p3",
+          "rz51_p2"
+        ],
+        "old_chars": 1287,
+        "new_chars": 1991,
+        "new_explicit_reference_warning": true
+      },
+      {
+        "id": "q15",
+        "entry": "event",
+        "rank": [
+          "qp451_p13",
+          "qp451_p1",
+          "qp456_p1",
+          "rz37_p1",
+          "qp456_p3"
+        ],
+        "relevant": 4,
+        "old_visible": [],
+        "new_linked_witness": [
+          "qp451_p1",
+          "qp456_p1",
+          "qp456_p3",
+          "qp451_p13"
+        ],
+        "old_chars": 1079,
+        "new_chars": 1968,
+        "new_explicit_reference_warning": true
+      },
+      {
+        "id": "q24",
+        "entry": "event",
+        "rank": [
+          "qp456_p12",
+          "qp451_p3",
+          "rz17_p4"
+        ],
+        "relevant": 0,
+        "old_visible": [],
+        "new_linked_witness": [],
+        "old_chars": 651,
+        "new_chars": 1364,
+        "new_explicit_reference_warning": true
+      },
+      {
+        "id": "q25",
+        "entry": "modifier",
+        "rank": [
+          "qp91_p1",
+          "qp96_p3",
+          "rz78_p1",
+          "qp92_p2",
+          "qp88_p2"
+        ],
+        "relevant": 0,
+        "old_visible": [],
+        "new_linked_witness": [],
+        "old_chars": 1339,
+        "new_chars": 1974,
+        "new_explicit_reference_warning": true
+      }
+    ],
+    "q08_production_top3_1500": {
+      "old": {
+        "top": [
+          "rz51_p2",
+          "rz60_p3",
+          "rz57_p1"
+        ],
+        "expected_retrieved": true,
+        "witness_visible": false,
+        "source_visible": false,
+        "chars": 801,
+        "within_budget": true
+      },
+      "new": {
+        "top": [
+          "rz51_p2",
+          "rz60_p3",
+          "rz57_p1"
+        ],
+        "expected_retrieved": true,
+        "witness_visible": true,
+        "source_visible": true,
+        "chars": 1499,
+        "within_budget": true
+      }
+    }
+  },
+  "old_new_newtests": {
+    "old": {
+      "failed": 7,
+      "passed": 2
+    },
+    "new": {
+      "passed": 9,
+      "failed": 0
+    }
+  },
+  "related_guarded": {
+    "pass": 216,
+    "skipped": 1,
+    "fail": 0,
+    "exit_code": 0,
+    "guard_attempts": {}
+  },
+  "production_model_run": false,
+  "progress_change": "none"
+}

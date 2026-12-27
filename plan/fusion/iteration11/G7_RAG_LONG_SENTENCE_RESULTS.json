@@ -1,0 +1,159 @@
+{
+  "before": {
+    "query": "市场暴跌 持仓风险 应对策略",
+    "snapshot": "7999e1d3359715c523056ef9478215996d62a620",
+    "embedding_shape": [
+      3,
+      512
+    ],
+    "docs": [
+      {
+        "id": "rz41_p1",
+        "chars": 275,
+        "allowed_layers": [
+          "Decision",
+          "AI_Modifier",
+          "Chat"
+        ],
+        "source_sha256": "35128c83de651394d2a3a362e2bd2f226c27940bed67ba9f730421c390cf6b96"
+      },
+      {
+        "id": "rz42_p1",
+        "chars": 278,
+        "allowed_layers": [
+          "Decision",
+          "AI_Modifier",
+          "Chat"
+        ],
+        "source_sha256": "c47c9bda3dfef17d4cd6b395899cd545e8567ead428ce2b74d0fc1310404db27"
+      },
+      {
+        "id": "rz43_p1",
+        "chars": 269,
+        "allowed_layers": [
+          "Decision",
+          "AI_Modifier",
+          "Chat"
+        ],
+        "source_sha256": "a3269d0b81253b8bfbdbe248ac9ac56bc7e3d4e61d08dba05bf68d56ef5ef957"
+      }
+    ],
+    "rank": [
+      "rz41_p1",
+      "rz43_p1",
+      "rz42_p1"
+    ],
+    "chars": 0,
+    "budget": 800,
+    "within_budget": true,
+    "same_native_consumer": true,
+    "excerpts": []
+  },
+  "after": {
+    "query": "市场暴跌 持仓风险 应对策略",
+    "snapshot": "7999e1d3359715c523056ef9478215996d62a620",
+    "embedding_shape": [
+      3,
+      512
+    ],
+    "docs": [
+      {
+        "id": "rz41_p1",
+        "chars": 275,
+        "allowed_layers": [
+          "Decision",
+          "AI_Modifier",
+          "Chat"
+        ],
+        "source_sha256": "35128c83de651394d2a3a362e2bd2f226c27940bed67ba9f730421c390cf6b96"
+      },
+      {
+        "id": "rz42_p1",
+        "chars": 278,
+        "allowed_layers": [
+          "Decision",
+          "AI_Modifier",
+          "Chat"
+        ],
+        "source_sha256": "c47c9bda3dfef17d4cd6b395899cd545e8567ead428ce2b74d0fc1310404db27"
+      },
+      {
+        "id": "rz43_p1",
+        "chars": 269,
+        "allowed_layers": [
+          "Decision",
+          "AI_Modifier",
+          "Chat"
+        ],
+        "source_sha256": "a3269d0b81253b8bfbdbe248ac9ac56bc7e3d4e61d08dba05bf68d56ef5ef957"
+      }
+    ],
+    "rank": [
+      "rz41_p1",
+      "rz43_p1",
+      "rz42_p1"
+    ],
+    "chars": 800,
+    "budget": 800,
+    "within_budget": true,
+    "same_native_consumer": true,
+    "excerpts": [
+      {
+        "id": "rz41_p1",
+        "file": "第41章 风险记录验收.txt",
+        "start": 0,
+        "end": 210,
+        "chars": 210,
+        "sha256": "4a2748cfc32e681a7fc6de0d2ade97e293f3dde343c5b294b0da43e9b88606e7",
+        "exact_source": true,
+        "excerpt_label": true
+      },
+      {
+        "id": "rz43_p1",
+        "file": "第43章 风险记录验收.txt",
+        "start": 0,
+        "end": 209,
+        "chars": 209,
+        "sha256": "1f3c4b8d9a2052262f39baf88790fd3d1d2b6b5d7271b5bf1c67034561f4b44e",
+        "exact_source": true,
+        "excerpt_label": true
+      },
+      {
+        "id": "rz42_p1",
+        "file": "第42章 风险记录验收.txt",
+        "start": 0,
+        "end": 209,
+        "chars": 209,
+        "sha256": "e1d11c22d756073cda10825cb012a6fae52e450f069e6e6f3b2f702547a7ca33",
+        "exact_source": true,
+        "excerpt_label": true
+      }
+    ]
+  },
+  "ranking_unchanged": true,
+  "frozen_development_replay": {
+    "dev_sha": "89b6f2748f14141864089ef9ceec792fcef54ec5e71da9dd792deefb5d46424c",
+    "docs_sha": "73c29b7765bddc12188cbe7f2202bba9ce6efc5865303c8e3028cdb58c81aa9f",
+    "index_sha": "cfc2f5bc6be44bcb083bd49f590c11069365b181705d07c2d7582fc46edfdfd7",
+    "cases": 9,
+    "entire_output_equal_to_previous_fix": true,
+    "expected_blocks_retrieved": 5,
+    "same_source_evidence_visible": 5
+  },
+  "tests": {
+    "red": {
+      "failed": 1,
+      "passed": 1
+    },
+    "green": {
+      "failed": 0,
+      "passed": 11
+    },
+    "related_offline": {
+      "failed": 0,
+      "passed": 218,
+      "skipped": 1,
+      "network_dns_subprocess_attempts": 0
+    }
+  }
+}
