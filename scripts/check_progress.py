@@ -17,6 +17,7 @@ import re
 import sys
 import tempfile
 import unittest
+import webbrowser
 from urllib.parse import quote, urlsplit
 
 
@@ -593,6 +594,40 @@ def self_test():
             with self.assertRaisesRegex(ValueError, "旧范围"):
                 validate(self.data, self.root)
 
+        def test_open_refreshes_stale_board_before_browser(self):
+            from unittest.mock import patch
+            source = self.root / SOURCE
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_text(json.dumps(self.data), encoding="utf-8")
+            board = self.root / OUTPUTS[1]
+            board.parent.mkdir(exist_ok=True)
+            board.write_text("old board", encoding="utf-8")
+
+            def opened(uri):
+                self.assertEqual(uri, board.as_uri())
+                self.assertIn('data-metric="closed-count"', board.read_text(encoding="utf-8"))
+                self.assertNotIn("old board", board.read_text(encoding="utf-8"))
+                return True
+
+            with patch.dict(globals(), {"ROOT": self.root}), patch.object(sys, "argv", ["check_progress.py", "--open"]), patch.object(webbrowser, "open", side_effect=opened) as browser:
+                self.assertEqual(main(), 0)
+                browser.assert_called_once()
+            with patch.dict(globals(), {"ROOT": self.root}), patch.object(sys, "argv", ["check_progress.py", "--check"]):
+                self.assertEqual(main(), 0)
+
+        def test_open_invalid_ledger_does_not_open_stale_board(self):
+            from unittest.mock import patch
+            source = self.root / SOURCE
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_text("{broken", encoding="utf-8")
+            board = self.root / OUTPUTS[1]
+            board.parent.mkdir(exist_ok=True)
+            board.write_text("old board", encoding="utf-8")
+            with patch.dict(globals(), {"ROOT": self.root}), patch.object(sys, "argv", ["check_progress.py", "--open"]), patch.object(webbrowser, "open") as browser:
+                self.assertEqual(main(), 1)
+                browser.assert_not_called()
+            self.assertEqual(board.read_text(encoding="utf-8"), "old board")
+
         def test_generated_catalog_bootstrap_is_restricted(self):
             self.data["plan_catalog"] = [dict(path=p.as_posix(), role="generated", purpose="view") for p in OUTPUTS]
             with self.assertRaisesRegex(ValueError, "引用文件不存在"):
@@ -620,23 +655,30 @@ def main():
     group.add_argument("--check", action="store_true", help="校验事实源及已有生成文件是否一致；更新后先--render再--check")
     group.add_argument("--render", action="store_true", help="校验并只重写PROGRESS.md与开发进度看板.html")
     group.add_argument("--self-test", action="store_true", help="运行隔离临时目录内建自测，不写正式生成文件")
+    group.add_argument("--open", action="store_true", help="从当前账本重新生成进度视图，并打开开发进度看板")
     args = parser.parse_args()
     if args.self_test:
         return 0 if self_test() else 1
+    write_outputs = args.render or args.open
     try:
         data = validate(json.loads((ROOT / SOURCE).read_text(encoding="utf-8-sig"), object_pairs_hook=no_duplicate_keys),
-                        ROOT, allow_generated_missing=args.render)
+                        ROOT, allow_generated_missing=write_outputs)
         rendered = (render_markdown(data), render_html(data))
         for path, content in zip(OUTPUTS, rendered):
             target = ROOT / path
-            if args.render:
+            if write_outputs:
                 target.write_text(content, encoding="utf-8", newline="\n")
             elif target.exists():
                 require(target.read_text(encoding="utf-8") == content, f"生成文件过期: {path.as_posix()}；请先--render再--check")
         m = metric(data["tasks"], data["metric_mix"])
         print(f'结构/计算/引用存在性校验通过；{len(data["tasks"])}条，权重{sum(t["weight"] for t in data["tasks"])}；V1合同进度指数 {interval(m["lower"], m["upper"])}；required门 {"已闭合" if m["closed"] else "未闭合"}。')
-        print("已生成两个视图。" if args.render else "已有视图已比对；尚未生成的视图可用--render创建。")
+        print("已生成两个视图。" if write_outputs else "已有视图已比对；尚未生成的视图可用--render创建。")
         print("此校验不验证证据内容，不代表产品验收或发布通过。")
+        if args.open:
+            board = ROOT / OUTPUTS[1]
+            if not webbrowser.open(board.as_uri()):
+                print(f"看板已更新，未能打开浏览器，请手动打开：{board}", file=sys.stderr)
+                return 1
         return 0
     except (ValueError, KeyError, TypeError, OSError) as exc:
         print(f"进度校验失败: {exc}", file=sys.stderr)
