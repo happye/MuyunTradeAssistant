@@ -1,0 +1,4 @@
+# G4/G7 官方替代源初查（2026-12-27）
+监督代理低频只读核验。证监会历史行业分类网页 https://www.csrc.gov.cn/csrc/c100103/common_list.shtml 最新历史项2021Q3；2021-11-10官方发布 https://www.csrc.gov.cn/csrc/c100103/c1558619/content.shtml 原PDF一次请求HTTP200，1888804B，SHA256 0e8af6662353037135bb8e8a08a409dcebea9c47f71e7e25b48fe66a24f8c62b，实际第7页命中600519。仅历史前置锚，无连续2022–24行业分类；协会原件此前403/503，不绕过。
+万科02202 港交所披露易可区分境外报告与大陆原报。已实际读到2024Q1 https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0429/2024042904571.pdf 、H1 https://www.hkexnews.hk/listedco/listconews/sehk/2024/0830/2024083002207_c.pdf 、Q3 https://www.hkexnews.hk/listedco/listconews/sehk/2024/1030/2024103001648_c.pdf 首页，IFRS/IAS34及报告期明确；H1报告日8/30比大陆目录8/31早，不替代大陆报表、时点。中文筛选入口一次GET HTTP403，已停止，未获得逐期更正覆盖。万科官网滑块不绕过。不能把未取得或未找到公告写成没有更正。
+贵州茅台发行人公告库 https://www.moutaichina.com/mtgf/tzzgx/gsgg/index.html 实读383条/26页，财报目录 https://www.moutaichina.com/mtgf/tzzgx/cwbg/index.html 确认2024Q1 4/27、H1 8/9、Q3 10/26；第13、14页不同。后续有界官方目录审核正在进行，覆盖以实际可见时间为准。
