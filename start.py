@@ -95,7 +95,7 @@ def show_help():
     L.append(_cmd("today", "今日工作台（待办/持仓/等待——建议≠成交）"))
     L.append(_cmd("shadow", "影子对照报告（legacy vs fusion 决策表差异观察）"))
     L.append(_cmd("plan2 <代码> mid|long <意图>", "立中期/长期投资计划（影子出真判断的前提）"))
-    L.append(_cmd("research <代码>", "研究工作台：--cash-materials 清单.json 导入材料；--cash-verify 回执ID 核对数字，加 --source-check 核官方字段，再加 --industry-check 查询SSE行业适用性并比较现金；--capture 采财务；--claims/--checkpoint 绑证据"))
+    L.append(_cmd("research <代码>", "研究工作台：--corrections 查本机已登记更正；--cash-materials 清单.json 导入材料；--cash-verify 回执ID 核对数字，加 --source-check 核官方字段，再加 --industry-check 查询SSE行业适用性并比较现金；--capture 采财务；--claims/--checkpoint 绑证据"))
     L.append(_row())
     L.append(_row("● 分析"))
     L.append(_cmd("l <代码>", "实时深分析（证据卡+本地只读研究状态）"))
@@ -1273,7 +1273,7 @@ _COMMAND_HINTS = {
     "today": "today 今日工作台：待确认建议/继续持有/等待条件——建议≠成交",
     "shadow": "shadow 影子对照报告：legacy 终态 vs fusion_mid/long 决策表差异（分原因）",
     "plan2": "plan2 列出计划 | plan2 <代码> mid|long <意图> [--facts a,b] [--until 日期] | plan2 accept/rm <代码>",
-    "research": "research <代码> --cash-materials 位置清单.json [--json]（归档材料） | research <代码> --cash-verify 回执ID [--source-check [--industry-check]] [--json]（默认离线核对；source-check核官方字段，另加industry-check合计PDF一次/SSE一次形成当前条件化观察；历史资格仍待核；两种材料操作单独使用，不生成研究草稿）；普通研究：[--capture] [--claims 主张.json --checkpoint 描述 --confirm-risk [--ref 证据ID] [--review-at 带时区时间 --refute-if 推翻事实 --on-expiry REVIEW_REQUIRED]]",
+    "research": "research <代码> --corrections [--json]（只查本机已登记更正，不联网、不写入） | research <代码> --cash-materials 位置清单.json [--json]（归档材料） | research <代码> --cash-verify 回执ID [--source-check [--industry-check]] [--json]（默认离线核对；source-check核官方字段，另加industry-check合计PDF一次/SSE一次形成当前条件化观察；历史资格仍待核；两种材料操作单独使用，不生成研究草稿）；普通研究：[--capture] [--claims 主张.json --checkpoint 描述 --confirm-risk [--ref 证据ID] [--review-at 带时区时间 --refute-if 推翻事实 --on-expiry REVIEW_REQUIRED]]",
     "events": "events 事后事件复盘",
     "chat": "chat 进入 AI 对话模式",
     "help": "h 或 ? 查看全部命令用法",

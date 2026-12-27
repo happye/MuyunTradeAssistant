@@ -6700,6 +6700,69 @@ if __name__ == "__main__":
     main()
 
 
+def _research_corrections(rest: list[str]) -> None:
+    """Read the existing original-version links without starting research."""
+    from rich.text import Text
+    from src.data.research_store import ResearchStore
+
+    as_json = "--json" in rest
+    flags = [p for p in rest if p.startswith("--")]
+    codes = [p for p in rest if not p.startswith("--")]
+    code = normalize_stock_code(codes[0]) if len(codes) == 1 else ""
+    if (not re.fullmatch(r"[0-9]{6}", code) or flags.count("--corrections") != 1
+            or flags.count("--json") > 1 or set(flags) - {"--corrections", "--json"}):
+        reason = "请单独运行 research <代码> --corrections [--json]，不要混用采集或其他研究参数。"
+        if as_json:
+            print(json.dumps({"result": "FAILED", "reason": reason}, ensure_ascii=False))
+        else:
+            console.print(Text(reason))
+        return
+
+    def version(row):
+        return {
+            "verification_id": row["verification_id"],
+            "evidence_id": row.get("raw_evidence_ref"),
+            "disclosure_date": row.get("publication_date") or row.get("disclosure_date"),
+            "source_url": row.get("source_url"),
+            "file_hash": row.get("file_hash"),
+            "value": row.get("raw_value", row.get("issuer_value")),
+            "unit": row.get("unit"),
+        }
+
+    rows = ResearchStore().list_original_verifications(security_id=code)
+    by_id = {(row["verification_id"], row.get("period_end")): row for row in rows}
+    corrections = []
+    for row in rows:
+        old_id = row.get("supersedes_ref")
+        if not old_id:
+            continue
+        period = row.get("period_end")
+        previous = by_id.get((old_id, period))
+        corrections.append({
+            "period_end": period, "metric": row.get("metric") or row.get("field"),
+            "previous_id": old_id, "previous": version(previous) if previous else None,
+            "current": version(row),
+        })
+    scope = "只查本机已登记的版本，未联网；没有记录不代表没有公开更正。"
+    if as_json:
+        print(json.dumps({"security_id": code, "scope": scope,
+                          "corrections": corrections}, ensure_ascii=False))
+        return
+
+    console.print(Text(f"{code} 更正与修订记录：{len(corrections)} 条。{scope}"))
+    for row in corrections:
+        console.print(Text(f"报告期 {row['period_end']} ｜ 指标 {row['metric'] or '未记录'}"))
+        for label, item in (("原版", row["previous"]), ("更正版", row["current"])):
+            if item is None:
+                console.print(Text(f"原版 {row['previous_id']}：本机未找到该期记录"))
+                continue
+            value = item["value"] if item["value"] is not None else "未记录"
+            console.print(Text(
+                f"{label} {item['disclosure_date'] or '日期未记录'} ｜ {value} {item['unit'] or ''} ｜ "
+                f"登记 {item['verification_id']} ｜ 证据 {item['evidence_id'] or '未记录'}"))
+            console.print(Text(f"来源 {item['source_url'] or '未记录'}"))
+
+
 def research_command(rest: list):
     """research 单股研究工作台（plan/fusion iteration2 R8 + iteration3 J3 接线）。
 
@@ -6709,6 +6772,7 @@ def research_command(rest: list):
       research <代码>            研究链（归档证据优先；无归档给具体缺口）
       research <代码> --capture  缺失季度联网补采（baostock，真实网络；已归档零重复抓取）
       research <代码> --json     输出机器可读结果（跨入口一致的数据源）
+      research <代码> --corrections [--json] 只读查询本机已登记的更正与修订版本
       research <代码> --cash-materials 位置清单.json [--json]
                                  本地原件与供应商留样独立归档待核，不生成研究草稿
       research <代码> --cash-verify 材料ID [--source-check [--industry-check]] [--json]
@@ -6724,6 +6788,9 @@ def research_command(rest: list):
     from rich.console import Console as _C
     from datetime import datetime
     rest = [p for p in (rest or []) if p.strip()]
+    if "--corrections" in rest:
+        _research_corrections(rest)
+        return
     if "--cash-verify" in rest or "--source-check" in rest or "--industry-check" in rest:
         from rich.text import Text
         from src.core.research_application import ResearchApplicationService
