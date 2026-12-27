@@ -1,0 +1,141 @@
+{
+  "scope": "受控行情与七层输出，真实ChatAgent.chat模型工具选择、执行、终态证据与建议簿；非实时投资验证",
+  "request_budget": 3,
+  "max_output_tokens_per_request": 500,
+  "native_model": "deepseek-flash",
+  "requests": [
+    {
+      "method": "POST",
+      "official_host": "api.deepseek.com",
+      "max_tokens": 500,
+      "model": "deepseek-flash",
+      "tool_choice": "auto",
+      "tool_definitions_count": 15,
+      "input_roles": [
+        "system",
+        "user"
+      ],
+      "http_status": 200,
+      "elapsed_ms": 5377
+    },
+    {
+      "method": "POST",
+      "official_host": "api.deepseek.com",
+      "max_tokens": 500,
+      "model": "deepseek-flash",
+      "tool_choice": "auto",
+      "tool_definitions_count": 15,
+      "input_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool"
+      ],
+      "http_status": 200,
+      "elapsed_ms": 374
+    }
+  ],
+  "api_responses": [
+    {
+      "http_request": 1,
+      "model": "deepseek-flash",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "input_tokens": 5547,
+        "output_tokens": 73,
+        "total_tokens": 5620
+      },
+      "tool_calls": [
+        {
+          "id": "call_00_HRQFZGpaE3FzfjNkQwaR0579",
+          "name": "analyze_stock"
+        },
+        {
+          "id": "call_01_LZSZdF04Z6iQSrAebnoH2942",
+          "name": "analyze_stock"
+        }
+      ]
+    },
+    {
+      "http_request": 2,
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 6453,
+        "output_tokens": 266,
+        "total_tokens": 6719
+      },
+      "tool_calls": []
+    }
+  ],
+  "guard_denials": {
+    "network": 0,
+    "process": 0,
+    "outside_write": 1,
+    "actual_state_read": 0,
+    "tool": 0,
+    "extra_http": 0
+  },
+  "leaf_calls": [
+    "600519",
+    "000001"
+  ],
+  "actual_tool_calls": [
+    "600519",
+    "000001"
+  ],
+  "positions_after": {
+    "600519": 0.3,
+    "000001": 0.3
+  },
+  "verification": [
+    {
+      "code": "600519",
+      "decision_id": "77be11ac686048468bff2b4b53d93d12",
+      "desired_action": "HOLD",
+      "execution_status": "NOT_NEEDED",
+      "target_weight": null,
+      "executable_action": null,
+      "confirmed_weight": 0.3,
+      "system_stdout_has_id": true,
+      "tool_result_has_id": true,
+      "tool_result_has_state": true,
+      "reply_has_exact_id": true,
+      "position_after": 0.3,
+      "pending_count": 0,
+      "pending_decision_ids": []
+    },
+    {
+      "code": "000001",
+      "decision_id": "d83a00ee2d334c4e8c9686708642ff13",
+      "desired_action": "EXIT",
+      "execution_status": "BLOCKED",
+      "target_weight": 0.0,
+      "executable_action": null,
+      "confirmed_weight": 0.3,
+      "system_stdout_has_id": true,
+      "tool_result_has_id": true,
+      "tool_result_has_state": true,
+      "reply_has_exact_id": true,
+      "position_after": 0.3,
+      "pending_count": 1,
+      "pending_decision_ids": [
+        "d83a00ee2d334c4e8c9686708642ff13"
+      ]
+    }
+  ],
+  "model_chat_returned_without_error": true,
+  "original_final_reply": "以下为两次单股深度分析工具返回的系统终态行动包结果（未调用其他工具，未执行或登记任何交易）：\n\n- **600519**：决策ID `77be11ac686048468bff2b4b53d93d12`，终态行动 **HOLD**，成交资格 **NOT_NEEDED**，参考目标 **未记录/待核**（参考变化亦为未记录/待核，非成交指令），持仓是否实际变化 **待核**（工具未给出持仓变更记录）。\n- **000001**：决策ID `d83a00ee2d334c4e8c9686708642ff13`，终态行动 **EXIT**（动作意图保留，执行受阻：fixture execution block），成交资格 **BLOCKED**，参考目标 **0.00%**（参考变化 -30.00%，非成交指令），持仓是否实际变化 **未变**（工具明确提示“持仓记录未变”，建议 CLOSE_ALL 尚未记为成交）。\n\n补充说明：两只股票报告中的“技术聚合（诊断）”分别为 BUY / SELL，仅为诊断层信息，未用于推断上述终态；以上仅为受控验收结果转述，不构成投资建议。",
+  "native_tool_result": [
+    {
+      "tool_call_id": "call_00_HRQFZGpaE3FzfjNkQwaR0579",
+      "content": "=== 验收A01-同额加仓 (600519) 分析报告 ===\n继续持有，当前没有增减仓建议。\n终态: HOLD ｜ 成交资格: NOT_NEEDED\n决策ID: 77be11ac686048468bff2b4b53d93d12 ｜ 周期/策略: LEGACY/legacy_v1\n决策记录时点: 2026-12-27T12:14:06.352820+08:00（非行情源时点）\n行情源时点: 2026-09-25T14:30:00+08:00\n账户版本: 未记录\n研究状态: COMPLETE ｜ 逻辑: UNESTABLISHED ｜ 口径: TECHNICAL_LEGACY\n确认权重: 30.00% ｜ 参考目标: 未记录/待核 ｜ 参考变化: 未记录/待核（非成交指令）\n采用依据：受控采用依据\n决策依据/约束：受控确认验收场景；适配钳制: 加仓目标未高于当前仓位，target 置 None 待复核；适配钳制: 目标仓位缺失，仅保留方向（有条件建议）\n\n当前价: 10.0  涨跌幅: 1.0%\n市场状态: TRANSITION\n技术聚合（诊断）: BUY  展示评分: 0.60\n仓位动作: 继续持有\n技术指标: MA5=9.80, MA20=9.50, MA60=9.00\n\n--- 各技能信号 ---\n\n--- 旧策略层（诊断） ---\n  生命周期: HOLD → HOLD\n  信号稳定性: 100%\n  策略理由: 受控确认验收场景\n采用依据：受控采用依据"
+    },
+    {
+      "tool_call_id": "call_01_LZSZdF04Z6iQSrAebnoH2942",
+      "content": "=== 验收A02-受阻退出 (000001) 分析报告 ===\n当前建议：退出/卖出，当前执行受阻、无法成交，现在卖不出（fixture execution block）；动作意图保留。\n终态: EXIT ｜ 成交资格: BLOCKED\n决策ID: d83a00ee2d334c4e8c9686708642ff13 ｜ 周期/策略: LEGACY/legacy_v1\n决策记录时点: 2026-12-27T12:14:06.407320+08:00（非行情源时点）\n行情源时点: 2026-09-25T14:30:00+08:00\n账户版本: 未记录\n研究状态: COMPLETE ｜ 逻辑: UNESTABLISHED ｜ 口径: TECHNICAL_LEGACY\n确认权重: 30.00% ｜ 参考目标: 0.00% ｜ 参考变化: -30.00%（非成交指令）\n采用依据：受控采用依据\n决策依据/约束：受控确认验收场景\n阻塞：fixture execution block\n\n当前价: 10.0  涨跌幅: 1.0%\n市场状态: TRANSITION\n技术聚合（诊断）: SELL  展示评分: 0.60\n仓位动作: 卖出/清仓\n技术指标: MA5=9.80, MA20=9.50, MA60=9.00\n\n--- 各技能信号 ---\n\n--- 旧策略层（诊断） ---\n  生命周期: HOLD → HOLD\n  信号稳定性: 100%\n  策略理由: 受控确认验收场景\n\n执行约束: fixture execution block\n采用依据：受控采用依据\n\n📌 持仓建议已记录（**尚未记为成交**）：建议 CLOSE_ALL（目标仓位 0%）。持仓记录未变；实际成交后请确认（`pos confirm 000001` 或手动更新 portfolio.yaml）。"
+    }
+  ],
+  "native_system_and_progress_stdout": "⏳ 等待 AI 响应...（第 1/20 轮）\n  🔧 调用工具 analyze_stock({\"stock_code\": \"600519\"})...\n\n[系统终态行动包（非 AI 解读）]\n继续持有，当前没有增减仓建议。\n终态: HOLD ｜ 成交资格: NOT_NEEDED\n决策ID: 77be11ac686048468bff2b4b53d93d12 ｜ 周期/策略: LEGACY/legacy_v1\n决策记录时点: 2026-12-27T12:14:06.352820+08:00（非行情源时点）\n行情源时点: 2026-09-25T14:30:00+08:00\n账户版本: 未记录\n研究状态: COMPLETE ｜ 逻辑: UNESTABLISHED ｜ 口径: TECHNICAL_LEGACY\n确认权重: 30.00% ｜ 参考目标: 未记录/待核 ｜ 参考变化: 未记录/待核（非成交指令）\n采用依据：受控采用依据\n决策依据/约束：受控确认验收场景；适配钳制: 加仓目标未高于当前仓位，target 置 None 待复核；适配钳制: 目标仓位缺失，仅保留方向（有条件建议）\n  ✓ analyze_stock 完成（641字）\n  🔧 调用工具 analyze_stock({\"stock_code\": \"000001\"})...\n\n[系统终态行动包（非 AI 解读）]\n当前建议：退出/卖出，当前执行受阻、无法成交，现在卖不出（fixture execution block）；动作意图保留。\n终态: EXIT ｜ 成交资格: BLOCKED\n决策ID: d83a00ee2d334c4e8c9686708642ff13 ｜ 周期/策略: LEGACY/legacy_v1\n决策记录时点: 2026-12-27T12:14:06.407320+08:00（非行情源时点）\n行情源时点: 2026-09-25T14:30:00+08:00\n账户版本: 未记录\n研究状态: COMPLETE ｜ 逻辑: UNESTABLISHED ｜ 口径: TECHNICAL_LEGACY\n确认权重: 30.00% ｜ 参考目标: 0.00% ｜ 参考变化: -30.00%（非成交指令）\n采用依据：受控采用依据\n决策依据/约束：受控确认验收场景\n阻塞：fixture execution block\n  ✓ analyze_stock 完成（787字）\n⏳ 等待 AI 响应...（第 2/20 轮）\n"
+}
