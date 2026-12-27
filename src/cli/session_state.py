@@ -124,6 +124,18 @@ def save_last_scan(items: list[dict], source: str) -> ScanSaveResult:
     return ScanSaveResult(snap_ok, hist_ok, data["timestamp"])
 
 
+def _append_jsonl_record(path: Path, record: dict) -> None:
+    """Separate a previous incomplete line before appending; preserve its bytes."""
+    payload = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+    with path.open("a+b") as f:
+        f.seek(0, os.SEEK_END)
+        if f.tell():
+            f.seek(-1, os.SEEK_END)
+            if f.read(1) not in (b"\n", b"\r"):
+                payload = b"\n" + payload
+        f.write(payload)
+
+
 def append_scan_history(items: list[dict], source: str,
                         timestamp: Optional[str] = None) -> bool:
     """追加一条扫描历史（JSONL，一行一条，scan review 复盘用）。
@@ -142,8 +154,7 @@ def append_scan_history(items: list[dict], source: str,
             "count": len(items),
             "items": items,
         }
-        with _SCAN_HISTORY_FILE.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        _append_jsonl_record(_SCAN_HISTORY_FILE, rec)
         return True
     except (OSError, TypeError, ValueError) as e:
         logger.warning(f"复盘历史追加失败: {e}")
@@ -370,8 +381,7 @@ def append_watch_event(action: str, items: list[dict], source: str) -> bool:
             "source": source,
             "items": items,
         }
-        with _WATCH_FILE.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        _append_jsonl_record(_WATCH_FILE, rec)
         return True
     except (OSError, TypeError, ValueError) as e:
         logger.debug(f"watchlist.jsonl 写入失败: {e}")

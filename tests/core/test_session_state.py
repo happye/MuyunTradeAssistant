@@ -5,8 +5,11 @@
 （v0.8.11 起 save_last_scan 同时追加历史，重定向必须两者都盖）。
 """
 
+import json
 from datetime import datetime, timedelta
 from pathlib import Path
+
+import pytest
 
 from src.cli import session_state
 
@@ -356,3 +359,28 @@ def test_batch_tasks_survives_bad_encoding_line(monkeypatch, tmp_path):
     (tmp_path / "batch_tasks.json").write_bytes(b"\xff\xfe\xff")
     session_state.batch_task_start("l all", "k", ["A"])   # 不抛
     assert len(session_state.get_recent_batch_tasks()) == 1
+
+
+@pytest.mark.parametrize("tail", [b'\n{"incomplete":', b"\n\xe4\xb8", b"", b"\n"])
+@pytest.mark.parametrize("kind", ["watch", "scan"])
+def test_append_after_abnormal_exit_preserves_old_and_new(monkeypatch, tmp_path, tail, kind):
+    _redirect_all(monkeypatch, tmp_path)
+    monkeypatch.setattr(session_state, "_STATE_DIR", tmp_path)
+    old = {"timestamp": "2026-12-25T10:00:00", "source": "old", "items": [{"code": "600519"}]}
+    if kind == "watch":
+        old["action"] = "add"
+        path = tmp_path / "watchlist.jsonl"
+        write = lambda: session_state.append_watch_event("add", [{"code": "000001"}], "after")
+        read = session_state.get_watch_events
+    else:
+        old["count"] = 1
+        path = tmp_path / "scan_history.jsonl"
+        write = lambda: session_state.append_scan_history([{"code": "000001"}], "after")
+        read = session_state.get_scan_history
+    prefix = json.dumps(old).encode("utf-8") + tail
+    path.write_bytes(prefix)
+    assert write() is True
+    assert path.read_bytes().startswith(prefix)
+    assert {r["source"] for r in read()} == {"old", "after"}
+    if kind == "watch":
+        assert {r["items"][0]["code"] for r in session_state.get_watch_active()} == {"600519", "000001"}
