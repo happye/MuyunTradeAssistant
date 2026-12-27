@@ -1520,3 +1520,31 @@ def test_help_lists_scan_market_deep_budget_line(capsys):
     start.show_banner()
     banner = capsys.readouterr().out
     assert "scan market deep --budget 600" in banner
+
+
+def test_scan_market_partial_theme_result_visible(env, monkeypatch, tmp_path):
+    # Native fallback adapter and CLI consumer are used; candidate/market I/O controlled.
+    import pandas as pd
+    from src.core.benzong import theme_locator as tl, auto_scorer
+    FakeEngine.quick_result = ([], {"fallback_unfiltered": True, "total_stocks": 2,
+                                    "elapsed_seconds": 0.1})
+    partial = '[{"code":"002475","name":"立讯精密","term":"消费电子","why":"测试输入"}, {"code":"603322"'
+    calls = []
+    def create(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(
+            message=SimpleNamespace(content=partial), finish_reason="length")])
+    ai = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(tl, "_CACHE_DIR", tmp_path / "theme-cache")
+    monkeypatch.setattr(tl, "_verify_code", lambda code, name: {"code": code, "name": name})
+    monkeypatch.setattr(auto_scorer, "_build_ai_client", lambda config: (ai, "controlled"))
+    monkeypatch.setattr(FakeCache, "get_all_stocks", lambda self: pd.DataFrame({"代码": ["002475"]}), raising=False)
+    monkeypatch.setattr(FakeEngine, "rules", {"rules": {}}, raising=False)
+    monkeypatch.setattr(FakeEngine, "_df_to_candidates",
+                        lambda self, df, rule: [Candidate(c) for c in df["代码"]], raising=False)
+    monkeypatch.setattr(FakeEngine, "_enrich_trend_data", lambda self, cand: cand, raising=False)
+    monkeypatch.setattr(builtins, "input", lambda *a: "")
+    out = env.run_market(market_query="消费电子")
+    assert "部分覆盖" in out
+    assert len(calls) == 2
+    assert "法C覆盖待核" in FakeSaves.saves[0][1] == FakeSaves.reports[0][1]

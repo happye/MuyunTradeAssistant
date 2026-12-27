@@ -1773,6 +1773,7 @@ def run_benzong_scan(args: dict):
         return
 
     located_stocks = None  # 法C结果（有主题词时填充）
+    theme_coverage_gap = ""
     if theme:
         # ── 双通道选股（去龙头偏向）──
         # 通道A 法C：AI 报股，覆盖细分材料（THS 无对应板块的，如 PBO树脂）
@@ -1792,6 +1793,9 @@ def run_benzong_scan(args: dict):
 
         # 通道A：法C（v0.8.7.9 起同主题词当日走文件缓存，--refresh 强刷）
         located = locate_theme_stocks(terms, config=config, use_cache=not force_refresh)
+        theme_coverage_gap = located.get("coverage_gap", "")
+        if theme_coverage_gap:
+            print(f"  ⚠ 法C：{theme_coverage_gap}")
         if located.get("cached"):
             print("  ♻ 法C结果命中今日缓存（同主题词，加 --refresh 强刷）")
         a_stocks = [s for s in located.get("stocks", [])
@@ -2108,6 +2112,8 @@ def run_benzong_scan(args: dict):
                 "invalidate": _it.get("invalidate", False),
             })
         _src = f"bz scan {theme}".strip()
+        if theme_coverage_gap:
+            _src += "（法C覆盖待核）"
         _saved = None
         _save_error = None
         try:

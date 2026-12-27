@@ -1108,3 +1108,46 @@ def test_f1r2_budget_import_entry_clock_no_reset(env, monkeypatch):
     assert FakeScorer.calls == [] and FakeSaves.saves == []
     assert FakeBacktest.inits == []
     assert "启动预算已到期" in out
+
+
+def test_bz_scan_shows_native_locator_partial_coverage(env, monkeypatch, tmp_path):
+    """Use actual locator + parser + cache, controlling only model/market boundaries."""
+    from src.core.benzong import theme_locator as tl, auto_scorer
+    # Fixture replaced public locator; recover module function from its original definition
+    # via a copy loaded before fixture use in the test module below.
+    locator = _G5_NATIVE_LOCATOR
+    valid = '[{"code":"002475","name":"立讯精密","term":"消费电子","why":"测试输入"}'
+    partial = valid + ', {"code":"603322","name":"超讯'
+    calls = []
+    def create(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=partial), finish_reason="length")])
+    ai = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(tl, "locate_theme_stocks", locator)
+    monkeypatch.setattr(tl, "_CACHE_DIR", tmp_path / "theme-cache")
+    monkeypatch.setattr(tl, "_verify_code", lambda code, name: {"code": code, "name": name})
+    monkeypatch.setattr(auto_scorer, "_build_ai_client", lambda config: (ai, "controlled"))
+    import json
+    import src.cli.session_state as ss
+    monkeypatch.setattr(ss, "save_last_scan", _G5_NATIVE_SAVE)
+    monkeypatch.setattr(ss, "persist_scan_report", _G5_NATIVE_REPORT)
+    monkeypatch.setattr(ss, "_STATE_DIR", tmp_path / "state")
+    monkeypatch.setattr(ss, "_LAST_SCAN_FILE", tmp_path / "state" / "last.json")
+    monkeypatch.setattr(ss, "_SCAN_HISTORY_FILE", tmp_path / "state" / "history.jsonl")
+    monkeypatch.setattr(ss, "_REPORT_DIR", tmp_path / "reports")
+    FakeEngine.scan_results = {"theme_members": ["600519"]}
+    out = env.run_cli(scan_args("bz scan 消费电子"))
+    assert "法C" in out and "部分覆盖" in out
+    assert FakeScorer.calls[0]["codes"] == ["002475", "600519"]
+    assert len(calls) == 2
+    snap = json.loads(ss._LAST_SCAN_FILE.read_text(encoding="utf-8"))
+    hist = json.loads(ss._SCAN_HISTORY_FILE.read_text(encoding="utf-8"))
+    report, = ss._REPORT_DIR.glob("*.md")
+    assert "法C覆盖待核" in snap["source"] and hist["source"] == snap["source"]
+    assert "法C覆盖待核" in report.read_text(encoding="utf-8")
+    second = env.run_cli(scan_args("bz scan 消费电子"))
+    assert "今日缓存" in second and "部分覆盖" in second and len(calls) == 2
+
+
+from src.core.benzong.theme_locator import locate_theme_stocks as _G5_NATIVE_LOCATOR
+from src.cli.session_state import save_last_scan as _G5_NATIVE_SAVE, persist_scan_report as _G5_NATIVE_REPORT

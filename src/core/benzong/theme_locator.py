@@ -55,6 +55,7 @@ def _load_today_cache(theme_terms: list[str]) -> Optional[dict]:
         result = data.get("result")
         if isinstance(result, dict) and result.get("stocks"):
             result["cached"] = True
+            result.setdefault("coverage_gap", "旧缓存未记录AI回答是否完整，覆盖情况待核。")
             return result
     except Exception as e:
         logger.debug(f"theme_locator 缓存读取失败: {e}")
@@ -204,7 +205,8 @@ def locate_theme_stocks(
             调用方传 use_cache=not force_refresh 即可接上 bz scan --refresh
 
     Returns:
-        {stocks: [{code,name,term,why}], invalid: [{code,name,reason}], terms: [...]}
+        {stocks: [{code,name,term,why}], invalid: [{code,name,reason}], terms: [...],
+         coverage_gap: ""（回答解析完整，不保证全市场覆盖）或实际缺口说明}
         命中缓存时额外带 cached=True
     """
     theme_terms = [t.strip() for t in theme_terms if t and t.strip()]
@@ -259,7 +261,12 @@ def locate_theme_stocks(
         return {"stocks": [], "invalid": [], "terms": theme_terms, "error": f"AI调用失败: {e}"}
 
     # 解析 JSON 数组
-    candidates = _parse_stock_list(text)
+    candidates, partial_parse = _parse_stock_list(text)
+    response_truncated = getattr(resp.choices[0], "finish_reason", None) == "length"
+    coverage_gap = (
+        "AI回答截断或格式未完整解析，法C仅保留可解析且经代码名称验证的候选（部分覆盖）。"
+        if response_truncated or partial_parse else ""
+    )
     logger.info(f"theme_locator AI 报 {len(candidates)} 个候选，开始验证")
 
     stocks = []
@@ -284,7 +291,8 @@ def locate_theme_stocks(
                             "reason": "代码不存在或名称不符（AI可能给错）"})
 
     logger.info(f"theme_locator 验证通过 {len(stocks)} / 丢弃 {len(invalid)}")
-    result = {"stocks": stocks, "invalid": invalid, "terms": theme_terms}
+    result = {"stocks": stocks, "invalid": invalid, "terms": theme_terms,
+              "coverage_gap": coverage_gap}
     # 只缓存验证通过非空的结果——空结果可能是 Baostock 登录失败等临时故障，
     # 缓存一整天会放大故障
     if stocks:
@@ -292,8 +300,8 @@ def locate_theme_stocks(
     return result
 
 
-def _parse_stock_list(text: str) -> list[dict]:
-    """从 AI 返回文本解析股票列表 JSON。容错 markdown 代码块与截断。
+def _parse_stock_list(text: str) -> tuple[list[dict], bool]:
+    """解析股票列表；第二项表示结果不能确认完整。容错 markdown 代码块与截断。
 
     v0.8.7.6 审计修复 B13：原贪婪 `\\[.*\\]` 匹配到最后一个 `]`，截断文本解析必败；
     现改为"首个 [ 起到文末 + 截断修复"——先按最后一个完整对象闭合重试。
@@ -307,7 +315,7 @@ def _parse_stock_list(text: str) -> list[dict]:
     # 找 JSON 数组起点（贪婪语义：到文本末尾，等价原 r"\[.*\]" 的起点行为）
     start = text.find("[")
     if start < 0:
-        return []
+        return [], True
     raw = text[start:]
     end = raw.rfind("]")
     if end >= 0:
@@ -315,7 +323,8 @@ def _parse_stock_list(text: str) -> list[dict]:
     try:
         data = json.loads(raw)
         if isinstance(data, list):
-            return data
+            rows = [row for row in data if isinstance(row, dict)]
+            return rows, len(rows) != len(data)
     except json.JSONDecodeError:
         pass
     # 截断容错：丢掉最后一个不完整对象，按最后一个 } 闭合数组重试
@@ -325,7 +334,7 @@ def _parse_stock_list(text: str) -> list[dict]:
             data = json.loads(raw[:last_brace + 1] + "]")
             if isinstance(data, list):
                 logger.warning(f"theme_locator: AI 输出疑似截断，修复解析出 {len(data)} 个完整候选")
-                return data
+                return [row for row in data if isinstance(row, dict)], True
         except json.JSONDecodeError:
             pass
-    return []
+    return [], True

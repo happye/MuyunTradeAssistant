@@ -3257,6 +3257,7 @@ def _scan_market_theme_fallback(engine, theme_query, resolved_rule, exclude_code
     meta = {
         "error": located.get("error"),
         "located_count": len(located.get("stocks", [])),
+        "coverage_gap": located.get("coverage_gap", ""),
         "invalid_count": len(located.get("invalid", [])),
         "has_quote": 0,
         "filtered_count": 0,
@@ -3620,6 +3621,9 @@ def scan_market(
                                        "invalid_count": 0, "has_quote": 0,
                                        "filtered_count": 0, "fallback_all": False, "stocks": []}
 
+        if theme_fallback_meta.get("coverage_gap"):
+            console.print(f"  [yellow]⚠ 法C：{theme_fallback_meta['coverage_gap']}[/yellow]")
+
         if deadline is not None and not _fallback_error and fb_candidates:
             candidates = fb_candidates
             # 法C 兜底成功：不再显示"回退全市场规则扫描"，total_stocks 改为法C 报股数
@@ -3751,6 +3755,8 @@ def scan_market(
         _cols = [("price", "价"), ("change_pct", "涨跌%"), ("turnover_rate", "换手%"),
                  ("volume_ratio", "量比"), ("amplitude", "振幅%"), ("amount_yi", "额(亿)")]
         _src = f"scan market {rule_display}"
+        if theme_fallback_meta and theme_fallback_meta.get("coverage_gap"):
+            _src += "（法C覆盖待核）"
         _saved = save_last_scan(_items, _src)
         _snapshot_ok = getattr(_saved, "snapshot", False) is True
         _history_ok = getattr(_saved, "history", False) is True

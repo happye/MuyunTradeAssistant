@@ -216,3 +216,67 @@ def test_deep_analyzed_corrupt_file_returns_empty(tmp_path, monkeypatch):
     f.write_text("{broken", encoding="utf-8")
     monkeypatch.setattr(ss, "_DEEP_ANALYZED_FILE", f)
     assert ss.get_deep_analyzed() == {}
+
+
+def test_theme_truncated_retry_preserves_gap_in_cache(cache_dir, monkeypatch):
+    # A controlled SDK response in the shape of the actual E1 truncation:
+    # one complete object, second object cut off. Never call a paid model.
+    from types import SimpleNamespace
+
+    partial = _JSON[:-1] + ', {"code": "603322", "name": "超讯'
+    ai = _ai_reply(partial)
+    seen = []
+    def create(**kwargs):
+        seen.append(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(
+            message=SimpleNamespace(content=partial), finish_reason="length")])
+    ai.chat.completions.create = create
+    monkeypatch.setattr(tl, "_verify_code", lambda code, name: {"code": code, "name": name})
+    result = tl.locate_theme_stocks(["消费电子"], ai_client=ai)
+    assert [row["code"] for row in result["stocks"]] == ["002475"]
+    assert len(seen) == 2
+    assert "部分覆盖" in result["coverage_gap"]
+    second = tl.locate_theme_stocks(["消费电子"], ai_client=ai)
+    assert second["cached"] and second["coverage_gap"] == result["coverage_gap"]
+    assert len(seen) == 2
+
+
+def test_theme_repaired_parser_without_provider_length_is_partial(cache_dir, monkeypatch):
+    ai = _ai_reply(_JSON[:-1] + ', {"code": "603322"')
+    monkeypatch.setattr(tl, "_verify_code", lambda code, name: {"code": code, "name": name})
+    result = tl.locate_theme_stocks(["消费电子"], ai_client=ai)
+    assert "部分覆盖" in result["coverage_gap"]
+    assert result["stocks"][0]["code"] == "002475"
+    assert ai.calls == 1
+
+
+def test_theme_old_cache_status_is_unknown_without_repeat_call(cache_dir, monkeypatch):
+    from datetime import datetime
+    import json
+
+    cache_dir.mkdir()
+    tl._cache_path(["消费电子"]).write_text(json.dumps({
+        "date": datetime.now().strftime("%Y-%m-%d"), "terms": ["消费电子"],
+        "result": {"stocks": [{"code": "002475", "name": "立讯精密", "term": "消费电子", "why": "主业"}],
+                   "invalid": [], "terms": ["消费电子"]},
+    }), encoding="utf-8")
+    ai = _ai_reply(_JSON)
+    result = tl.locate_theme_stocks(["消费电子"], ai_client=ai)
+    assert result["cached"] and "旧缓存" in result["coverage_gap"]
+    assert ai.calls == 0
+
+
+def test_theme_retried_but_complete_response_is_not_partial(cache_dir, monkeypatch):
+    from types import SimpleNamespace
+
+    ai = _ai_reply(_JSON)
+    replies = iter([(_JSON[:-1], "length"), (_JSON, "stop")])
+    def create(**kwargs):
+        text, reason = next(replies)
+        return SimpleNamespace(choices=[SimpleNamespace(
+            message=SimpleNamespace(content=text), finish_reason=reason)])
+    ai.chat.completions.create = create
+    monkeypatch.setattr(tl, "_verify_code", lambda code, name: {"code": code, "name": name})
+    result = tl.locate_theme_stocks(["消费电子"], ai_client=ai)
+    assert [row["code"] for row in result["stocks"]] == ["002475"]
+    assert result["coverage_gap"] == ""
