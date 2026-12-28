@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope_revision": "V1-progress-1",
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-28",
   "product_base_commit": "f07b74333c47af1ebe00a1c1b62fe9ba3e64c49b",
   "basis": "existing_contracts_and_acceptance_records_not_full_code_audit",
   "scope_fingerprint": "acac4bccdafe6b60e96c8c7e7ec05ba0a1093e33ea7c750f89317705a40d5dd1",
@@ -1199,6 +1199,10 @@
             "path": "plan/fusion/iteration11/G5_RECALL_COVERAGE_RECEIPT.md",
             "anchor": "实际故障形态受控复现，部分覆盖状态在缓存与用户入口持久化；召回增量未验。",
             "revision": "c66ff634d32ed68ee1a41fde94ced4e6dcc05bd5"
+          },
+          {
+            "path": "plan/fusion/iteration11/G5_DAILY_MARKET_SNAPSHOT_RECEIPT.md",
+            "anchor": "真实71页5584条、沪深5224、324待核线索，0请求复用；无行情日期/独立名册，固定预算召回增益未验。"
           }
         ],
         "basis": "current_plan_record"
@@ -1215,6 +1219,10 @@
             "path": "plan/fusion/iteration11/G5_RECALL_COVERAGE_RECEIPT.md",
             "anchor": "实际故障形态受控复现，部分覆盖状态在缓存与用户入口持久化；召回增量未验。",
             "revision": "c66ff634d32ed68ee1a41fde94ced4e6dcc05bd5"
+          },
+          {
+            "path": "plan/fusion/iteration11/G5_DAILY_MARKET_SNAPSHOT_RECEIPT.md",
+            "anchor": "真实71页5584条、沪深5224、324待核线索，0请求复用；无行情日期/独立名册，固定预算召回增益未验。"
           }
         ],
         "basis": "current_plan_record"
@@ -1222,14 +1230,14 @@
       "blockers": [
         {
           "type": "verification",
-          "reason": "旧法C历史截断形态受控重现；部分覆盖在UI/缓存/快照/历史/报告保留，重复缓存不新增调用，重试成功不误报，252代理/219集成测试；实际全市场召回增益未测。",
+          "reason": "旧法C历史截断形态受控重现；部分覆盖在UI/缓存/快照/历史/报告保留，重复缓存不新增调用，重试成功不误报，252代理/219集成测试；实际全市场召回增益未测。 2026-12-28单轮收盘扫描及跨进程复用真实运行；源估值时点和名单仍未核验，未将初筛线索当正式召回或收益证据。",
           "release_condition": "冻结预算、来源、去重和比较基线，以独立样本证明召回增量及误选/漏选和成本；不只增加扫描数量。"
         }
       ],
       "depends_on": [
         "V1-G5-CANDIDATES"
       ],
-      "next_action": "按同一冻结市场范围、来源、研究名额和实际预算、去重方式及独立正负标签对比召回/漏选/误选；等待合格真实市场快照和费用许可。"
+      "next_action": "核验同期名单、日期及估值口径；按同一冻结市场范围、来源、研究名额和实际预算、去重方式及独立正负标签对比召回/漏选/误选。"
     },
     {
       "id": "V1-G5-SNAPSHOT",
@@ -4191,6 +4199,57 @@
         "plan/fusion/iteration11/G4_INDUSTRY_PIT_HTTP_RECEIPT.json",
         "plan/fusion/iteration11/G4_INDUSTRY_PIT_BOUNDARY_REPLAY.py",
         "plan/fusion/iteration11/G4_INDUSTRY_PIT_DATED_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "PM-20261228-G5-DAILY-SNAPSHOT",
+      "date": "2026-12-28",
+      "type": "progress",
+      "scope_revision": "V1-progress-1",
+      "task_ids": [
+        "V1-G5-RECALL"
+      ],
+      "reason": "日报专用单轮采集、跨日复用与日期/范围资格验证，真实71页回执，原合同状态不变。",
+      "before": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 57,
+          "unknown": 2,
+          "lower": 51.351351351351354,
+          "upper": 53.153153153153156
+        },
+        "lower": 56.798124655267515,
+        "upper": 74.02555616841332,
+        "closed": false
+      },
+      "after": {
+        "engineering": {
+          "denominator": 98,
+          "met": 61,
+          "unknown": 32,
+          "lower": 62.244897959183675,
+          "upper": 94.89795918367346
+        },
+        "acceptance": {
+          "denominator": 111,
+          "met": 57,
+          "unknown": 2,
+          "lower": 51.351351351351354,
+          "upper": 53.153153153153156
+        },
+        "lower": 56.798124655267515,
+        "upper": 74.02555616841332,
+        "closed": false
+      },
+      "evidence": [
+        "plan/fusion/iteration11/G5_DAILY_MARKET_SNAPSHOT_RECEIPT.md"
       ]
     }
   ],

@@ -285,6 +285,8 @@ class MarketCache:
     _shared_concept_stocks: dict = {}
     _shared_concept_stocks_ts: dict = {}
     CONCEPT_STOCKS_TTL = 1800   # 30分钟
+    SINA_PAGE_SIZE = 80
+    SINA_TOTAL_PAGES = 73
     SINA_PARALLEL_TIMEOUT_S = 45.0  # 新浪并行分页总预算（秒），调用时读类属性，测试可缩小
 
     def __init__(self, ttl_seconds: int = 0):
@@ -457,6 +459,42 @@ class MarketCache:
         logger.warning("MarketCache: 全市场行情源均失败(新浪间歇失效+东财断连)，改用主题词/单股模式")
         return pd.DataFrame()
 
+    @staticmethod
+    def _new_sina_session():
+        import requests as _requests
+        session = _requests.Session()
+        session.trust_env = False
+        session.proxies = {"http": None, "https": None}
+        return session
+
+    def _fetch_sina_page(self, session, base_url, page: int, timeout: float = 30, *, no_redirect: bool = False) -> list:
+        import requests as _requests
+        COMMON_PARAMS = "&sort=changepercent&asc=0&node=hs_a&symbol=&_s_r_a=init"
+        HEADERS = {"Referer": "https://finance.sina.com.cn", "User-Agent": "Mozilla/5.0"}
+        try:
+            resp = session.get(
+                f"{base_url}?page={page}&num={self.SINA_PAGE_SIZE}{COMMON_PARAMS}",
+                timeout=timeout, headers=HEADERS,
+                **({'allow_redirects': False} if no_redirect else {}),
+            )
+        except _requests.exceptions.Timeout as exc:
+            raise _SinaSweepUnavailable(f"第{page}页请求超时") from exc
+        except Exception as exc:
+            raise RuntimeError(f"第{page}页请求失败: {type(exc).__name__}") from exc
+        if resp.status_code in (403, 429, 503):
+            raise _SinaSweepUnavailable(f"第{page}页 HTTP {resp.status_code}")
+        if resp.status_code != 200:
+            raise RuntimeError(f"第{page}页 HTTP {resp.status_code}")
+        try:
+            rows = resp.json()
+        except ValueError as exc:
+            raise RuntimeError(f"第{page}页 JSON 解析失败") from exc
+        if rows is None:
+            return []  # 末页之外的 null 与空数组同样等待有序汇总校验
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise RuntimeError(f"第{page}页行情响应结构异常")
+        return rows
+
     def _fetch_sina_market(self) -> Optional[pd.DataFrame]:
         """通过新浪财经API获取全市场A股行情（并行分页）
 
@@ -467,45 +505,16 @@ class MarketCache:
         Returns:
             标准化后的DataFrame，其他失败返回None；明确限流/超时抛 _SinaSweepUnavailable。
         """
-        import requests as _requests
         from src.data.timeout_call import ParallelTimeout, run_parallel_with_deadline
 
         base_url = _get_sina_market_url()
-        COMMON_PARAMS = "&sort=changepercent&asc=0&node=hs_a&symbol=&_s_r_a=init"
-        HEADERS = {"Referer": "https://finance.sina.com.cn", "User-Agent": "Mozilla/5.0"}
-        PAGE_SIZE = 80
-
-        # 新浪API不走代理（直连更稳定）
-        session = _requests.Session()
-        session.trust_env = False
-        session.proxies = {"http": None, "https": None}
+        session = self._new_sina_session()
 
         def _fetch_page(page: int) -> list:
-            try:
-                resp = session.get(
-                    f"{base_url}?page={page}&num={PAGE_SIZE}{COMMON_PARAMS}",
-                    timeout=30, headers=HEADERS,
-                )
-            except _requests.exceptions.Timeout as exc:
-                raise _SinaSweepUnavailable(f"第{page}页请求超时") from exc
-            except Exception as exc:
-                raise RuntimeError(f"第{page}页请求失败: {type(exc).__name__}") from exc
-            if resp.status_code in (403, 429, 503):
-                raise _SinaSweepUnavailable(f"第{page}页 HTTP {resp.status_code}")
-            if resp.status_code != 200:
-                raise RuntimeError(f"第{page}页 HTTP {resp.status_code}")
-            try:
-                rows = resp.json()
-            except ValueError as exc:
-                raise RuntimeError(f"第{page}页 JSON 解析失败") from exc
-            if rows is None:
-                return []  # 末页之外的 null 与空数组同样等待有序汇总校验
-            if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
-                raise RuntimeError(f"第{page}页行情响应结构异常")
-            return rows
+            return self._fetch_sina_page(session, base_url, page)
 
         # 估算总页数（A股约5800只，每页80）
-        total_pages = 73
+        total_pages = self.SINA_TOTAL_PAGES
         all_stocks = []
 
         try:
@@ -562,6 +571,119 @@ class MarketCache:
         df = pd.DataFrame(unique)
         df = self._normalize_sina_columns(df)
         return df
+
+    def fetch_sina_daily_snapshot(self, *, page_interval_s: float = 1.0,
+                                  timeout_s: float = 180.0) -> tuple[pd.DataFrame, dict]:
+        """单轮、有界盘后采集。顺序分页，首错停止，无自动重试、备用源和缓存写入。
+
+        返回所取行情及采集回执（包括中途失败时仅供诊断的部分数据）。completed 仅指分页
+        正常结束；不能代替独立证券名册、行情有效时间和关键字段资格核验。
+        timeout_s 是后续请求启动预算，当前 HTTP 请求有自身超时，不承诺强杀连接。
+        原始日期/时间字段随行保留；没有行情时间就不填抓取时间冒充。
+        """
+        if not math.isfinite(page_interval_s) or page_interval_s <= 0:
+            raise ValueError("page_interval_s must be finite and positive")
+        if not math.isfinite(timeout_s) or timeout_s <= 0:
+            raise ValueError("timeout_s must be finite and positive")
+        receipt = {
+            "source": "sina_market", "pages_planned": self.SINA_TOTAL_PAGES,
+            "pages_completed": 0, "requests_started": 0, "page_counts": [],
+            "completed": False, "error": None, "terminal_reason": None,
+            "fetched_at_start": datetime.now().astimezone().isoformat(timespec="seconds"),
+        }
+        records = []
+        started = time.monotonic()
+        deadline = started + timeout_s
+        next_request = started
+        first_short = None
+        base_url = _get_sina_market_url()
+        session = self._new_sina_session()
+        try:
+            for page in range(1, self.SINA_TOTAL_PAGES + 1):
+                now = time.monotonic()
+                delay = max(0.0, next_request - now)
+                if delay >= deadline - now:
+                    raise _SinaSweepUnavailable("单轮分页启动预算耗尽")
+                if delay:
+                    time.sleep(delay)
+                now = time.monotonic()
+                remaining = deadline - now
+                if remaining <= 0:
+                    raise _SinaSweepUnavailable("单轮分页启动预算耗尽")
+                next_request = now + page_interval_s
+                receipt["requests_started"] += 1
+                rows = self._fetch_sina_page(session, base_url, page,
+                                            timeout=min(30.0, remaining), no_redirect=True)
+                receipt["pages_completed"] += 1
+                receipt["page_counts"].append(len(rows))
+                records.extend(rows)
+                if time.monotonic() > deadline:
+                    raise _SinaSweepUnavailable("单轮分页预算耗尽")
+                if len(rows) > self.SINA_PAGE_SIZE:
+                    raise RuntimeError(f"第{page}页超过约定容量")
+                if not rows:
+                    if page == 1:
+                        raise RuntimeError("第1页空行情")
+                    receipt["completed"] = True
+                    receipt["terminal_reason"] = "empty_page"
+                    break
+                if first_short is not None:
+                    raise RuntimeError(f"第{first_short}页未满但第{page}页仍有行情")
+                if len(rows) < self.SINA_PAGE_SIZE:
+                    first_short = page
+            else:
+                if first_short is not None:
+                    receipt["completed"] = True
+                    receipt["terminal_reason"] = "short_page_at_limit"
+                else:
+                    receipt["terminal_reason"] = "page_limit"
+                    receipt["error"] = "页数上限耗尽，未得到末页证据"
+        except Exception as exc:
+            receipt["terminal_reason"] = "error"
+            receipt["error"] = str(exc)
+        finally:
+            session.close()
+            receipt["fetched_at_end"] = datetime.now().astimezone().isoformat(timespec="seconds")
+
+        seen, duplicates = set(), set()
+        unique = []
+        invalid = 0
+        for row in records:
+            code = row.get("code")
+            if not isinstance(code, str) or len(code) != 6 or not code.isascii() or not code.isdecimal():
+                invalid += 1
+            elif code in seen:
+                duplicates.add(code)
+            else:
+                seen.add(code)
+                unique.append(row)
+        receipt.update(row_count=len(records), unique_codes=len(seen),
+                       duplicate_codes=sorted(duplicates), invalid_code_rows=invalid)
+        raw = pd.DataFrame(unique)
+        df = self._normalize_sina_columns(raw)
+        time_fields = sorted(k for k in raw.columns if isinstance(k, str)
+                             and ("date" in k.lower() or "time" in k.lower() or k.lower() == "day"))
+        for field in time_fields:
+            df[f"source_{field}"] = raw[field]
+        receipt["source_time_fields"] = time_fields
+        required = ("最新价", "市盈率-动态", "市净率", "换手率", "成交额")
+        receipt["missing_fields"] = [field for field in required if field not in df.columns]
+        counts = {}
+        for field in required:
+            if field not in df.columns:
+                counts[field] = 0
+                continue
+            values = pd.to_numeric(df[field], errors="coerce")
+            valid = values.notna() & (values.abs() < float("inf"))
+            if field == "最新价":
+                valid &= values > 0
+            elif field in ("换手率", "成交额"):
+                valid &= values >= 0
+            else:
+                valid &= values != 0
+            counts[field] = int(valid.sum())
+        receipt["field_valid_counts"] = counts
+        return df, receipt
 
     @staticmethod
     def _normalize_sina_columns(df: pd.DataFrame) -> pd.DataFrame:
